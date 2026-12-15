@@ -29,4 +29,6 @@ out/
 # Misc
 *.bak
 *.swp
-*.swo 
+*.swo
+__pycache__/
+*.pyc

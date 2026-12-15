@@ -1,7 +1,6 @@
 /* ==========================================================================
    Design System & Variables
    ========================================================================== */
-/* Modern Design System */
 :root {
     --primary: #4f46e5;
     --primary-dark: #4338ca;
@@ -13,7 +12,7 @@
     --danger: #ef4444;
     --warning: #f59e0b;
     --info: #3b82f6;
-    
+
     --gray-50: #f8fafc;
     --gray-100: #f1f5f9;
     --gray-200: #e2e8f0;
@@ -24,53 +23,30 @@
     --gray-700: #334155;
     --gray-800: #1e293b;
     --gray-900: #0f172a;
-    
+
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    
+
     --border-radius-sm: 0.375rem;
     --border-radius-md: 0.5rem;
     --border-radius-lg: 0.75rem;
     --border-radius-xl: 1rem;
     --border-radius-full: 9999px;
-    
+
     --transition-fast: 0.15s ease;
     --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
 }
 
 /* ==========================================================================
    Base & Layout Styles
    ========================================================================== */
-/* Base Styles */
 body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: #E6E9FF;
-    color: #333;
-    line-height: 1.6;
+    color: var(--gray-800);
+    line-height: 1.5;
     min-height: 100vh;
-}
-
-/* ==========================================================================
-   Components
-   ========================================================================== */
-/* Header Styles */
-header {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--gray-200);
-    padding: 1.5rem 0;
-    margin-bottom: 2rem;
-}
-
-header h1 {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800;
-    letter-spacing: -0.025em;
 }
 
 /* Glass Card Effect */
@@ -81,174 +57,1018 @@ header h1 {
     box-shadow: var(--shadow-lg);
 }
 
-/* ==========================================================================
-   Resume Preview Styles
-   ========================================================================== */
-/* Resume Preview Container */
-.preview-section {
-    background: #E6E9FF;
-    min-height: 100vh;
-    padding: 2rem;
+/* Hide scrollbars utility (used on horizontal wizard tabs) */
+.scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
 }
 
+/* ==========================================================================
+   Resume Preview Styles (A4 Sheet)
+   ========================================================================== */
 .resume-preview {
     background: white;
     width: 210mm;
+    min-width: 210mm;
     height: 297mm;
+    flex-shrink: 0;
+    overflow: hidden;
     margin: 0 auto;
-    padding: 3rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+    border-radius: 6px;
+    box-sizing: border-box;
+    position: relative;
+
+    /* Dynamic fitting variables with defaults */
+    --resume-base-font-size: 14px;
+    --resume-section-margin: 18px;
+    --resume-item-margin: 12px;
+    --resume-padding: 36px;
+    --resume-line-height: 1.45;
+
+    font-size: var(--resume-base-font-size);
+    line-height: var(--resume-line-height);
+    padding: var(--resume-padding) !important;
+    color: #1e293b;
 }
 
 /* Header Section */
 .resume-preview .header {
-    margin-bottom: 2rem;
+    margin-bottom: var(--resume-item-margin) !important;
     border: none;
     padding: 0;
     background: white;
 }
 
 .resume-preview .header h1 {
-    font-size: 2.5rem;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 0.5rem;
+    font-size: 2em !important;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+    margin-bottom: 0.2em;
+    letter-spacing: -0.02em;
 }
 
-.resume-preview .header h2 {
-    font-size: 1.25rem;
-    color: #666;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
+.resume-preview .header p {
+    font-size: 1.1em !important;
+    color: #4f46e5;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Profile Photo inside Preview */
+.resume-preview #previewPhoto,
+.resume-preview .preview-photo-box {
+    width: 6.2em;
+    height: 6.2em;
+    flex-shrink: 0;
 }
 
 /* Contact Information */
 .resume-preview .contact-info {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-    color: #4a5568;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35em 1.25em;
+    margin-bottom: var(--resume-section-margin) !important;
+    color: #475569;
+    font-size: 0.85em !important;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 0.65em;
+}
+
+.resume-preview .contact-info > div {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-width: 0;
+}
+
+.resume-preview .contact-info span {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .resume-preview .contact-info a {
-    color: #4169E1;
+    color: #4f46e5;
     text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.resume-preview .contact-info a:hover {
+    text-decoration: underline;
 }
 
 .resume-preview .contact-info i {
-    color: #4169E1;
-    width: 20px;
+    color: #4f46e5;
+    width: 1.1em;
+    flex-shrink: 0;
+    text-align: center;
 }
 
 /* Section Styles */
 .resume-preview .section-title {
-    color: #4169E1;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #4169E1;
+    color: #4f46e5;
+    font-size: 1em !important;
+    font-weight: 700;
+    margin-bottom: 0.5em !important;
+    padding-bottom: 0.2em;
+    border-bottom: 1.5px solid #4f46e5;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
-/* Summary Section */
-.resume-preview .summary {
-    margin-bottom: 2rem;
-    color: #4a5568;
-    line-height: 1.6;
+/* Resume Sections */
+.resume-preview .resume-section,
+.resume-preview .mb-6 {
+    margin-bottom: var(--resume-section-margin) !important;
 }
 
-/* Skills Section */
-.resume-preview .skills {
-    margin-bottom: 2rem;
+.resume-preview .resume-section:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Skills & Interests Tags */
+.resume-preview #previewSkills,
+.resume-preview #previewInterests,
+.resume-preview .preview-tags-list {
+    gap: 0.35em !important;
 }
 
 .resume-preview .skill-tag {
     display: inline-block;
-    background: #EEF2FF;
-    color: #4169E1;
-    padding: 0.25rem 1rem;
-    border-radius: 15px;
-    margin: 0.25rem;
-    font-size: 0.9rem;
-    border: 1px solid #4169E1;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 0.18em 0.6em;
+    border-radius: 9999px;
+    margin: 0;
+    font-size: 0.8em !important;
+    font-weight: 500;
+    border: 1px solid #cbd5e1;
+    line-height: 1.3;
 }
 
-/* Education Section */
-.resume-preview .education {
-    margin-bottom: 2rem;
-}
-
-.resume-preview .education-item {
-    margin-bottom: 1rem;
-}
-
-.resume-preview .education-item h3 {
+/* Headings & Subheadings inside sections */
+.resume-preview h3 {
+    font-size: 0.98em !important;
     font-weight: 600;
-    color: #333;
-    margin-bottom: 0.25rem;
+    color: #0f172a;
+    line-height: 1.3;
 }
 
-.resume-preview .education-item .institution {
-    color: #666;
-    margin-bottom: 0.25rem;
+.resume-preview .company,
+.resume-preview .institution,
+.resume-preview .project-tools {
+    color: #4f46e5;
+    font-weight: 500;
+    font-size: 0.88em !important;
+    line-height: 1.35;
 }
 
-.resume-preview .education-item .date {
-    color: #888;
-    font-size: 0.9rem;
-}
-
-/* Projects Section */
-.resume-preview .projects {
-    margin-bottom: 2rem;
-}
-
-.resume-preview .project-item {
-    margin-bottom: 1rem;
-}
-
-.resume-preview .project-item h3 {
+.resume-preview .project-tools {
     font-weight: 600;
-    color: #333;
-    margin-bottom: 0.5rem;
+    font-size: 0.82em !important;
 }
 
-.resume-preview .project-item p {
-    color: #666;
-    margin-bottom: 0.5rem;
+/* Override Tailwind rem-based font sizes inside preview with em-based font sizes for proportional scaling */
+.resume-preview .text-xs { font-size: 0.82em !important; }
+.resume-preview .text-sm { font-size: 0.9em !important; }
+.resume-preview .text-base { font-size: 1em !important; }
+.resume-preview .text-lg { font-size: 1.125em !important; }
+.resume-preview .text-xl { font-size: 1.25em !important; }
+.resume-preview .text-2xl { font-size: 1.5em !important; }
+.resume-preview .text-3xl { font-size: 1.875em !important; }
+.resume-preview .text-4xl { font-size: 2.25em !important; }
+
+/* Override Tailwind rem-based spacing inside preview with dynamic CSS variables for auto-fitting */
+.resume-preview .space-y-4 > * + * {
+    margin-top: var(--resume-item-margin) !important;
+}
+.resume-preview .space-y-3 > * + * {
+    margin-top: calc(var(--resume-item-margin) * 0.75) !important;
+}
+.resume-preview .gap-2 {
+    gap: 0.4em !important;
+}
+.resume-preview .mb-1 {
+    margin-bottom: 0.15em !important;
+}
+.resume-preview .mt-1 {
+    margin-top: 0.25em !important;
+}
+.resume-preview .mt-0\.5 {
+    margin-top: 0.15em !important;
+}
+.resume-preview .leading-relaxed {
+    line-height: var(--resume-line-height) !important;
+}
+.resume-preview .leading-normal {
+    line-height: var(--resume-line-height) !important;
 }
 
-/* Certifications Section */
-.resume-preview .certifications {
-    margin-bottom: 2rem;
+/* Image styling - hide alt text placeholders when loading/empty */
+#previewPhoto img {
+    color: transparent;
 }
 
-.resume-preview .certification-item {
-    margin-bottom: 1rem;
+/* ==========================================================================
+   Resume Templates / Styles
+   ========================================================================== */
+
+/* Two-Column Layout Wrapper */
+.resume-preview .preview-two-col {
+    display: flex;
+    align-items: stretch;
+    gap: 1.35em;
 }
 
-.resume-preview .certification-item h3 {
+.resume-preview .preview-left-col {
+    width: 34%;
+    flex-shrink: 0;
+}
+
+.resume-preview .preview-right-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-preview .preview-left-col .contact-info {
+    grid-template-columns: 1fr;
+    gap: 0.45em;
+}
+
+/* 1. Modern Indigo (Default - clean single-column modern style) */
+.resume-preview.template-modern-indigo {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Executive Formal (Centered Serif + Deep Navy Double Rule) */
+.resume-preview.template-executive-serif {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-executive-serif .header {
+    border-bottom: 3px double #1e3a5f;
+    padding-bottom: 0.7em;
+    margin-bottom: 0.85em !important;
+    text-align: center;
+}
+
+.resume-preview.template-executive-serif .header > div {
+    justify-content: center;
+}
+
+.resume-preview.template-executive-serif .header h1 {
+    font-family: 'Merriweather', Georgia, serif;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.resume-preview.template-executive-serif .header p {
+    color: #1e3a5f;
     font-weight: 600;
-    color: #333;
-    margin-bottom: 0.25rem;
 }
 
-.resume-preview .certification-item .date {
-    color: #888;
-    font-size: 0.9rem;
+.resume-preview.template-executive-serif .contact-info {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35em 1.2em;
+    border-bottom: 1px solid #cbd5e1;
+    color: #334155;
 }
 
-/* Interests Section */
-.resume-preview .interests {
-    color: #4a5568;
+.resume-preview.template-executive-serif .contact-info i,
+.resume-preview.template-executive-serif .contact-info a,
+.resume-preview.template-executive-serif .company,
+.resume-preview.template-executive-serif .institution,
+.resume-preview.template-executive-serif .project-tools {
+    color: #1e3a5f;
 }
 
-/* Print and PDF Styles */
+.resume-preview.template-executive-serif .section-title {
+    font-family: 'Merriweather', Georgia, serif;
+    color: #1e3a5f;
+    border-bottom: 1.5px solid #1e3a5f;
+    letter-spacing: 0.08em;
+    font-size: 0.94em !important;
+}
+
+.resume-preview.template-executive-serif .skill-tag {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 2px;
+    color: #1e293b;
+}
+
+/* 3. Minimal ATS (Monochrome Shaded Section Bars) */
+.resume-preview.template-minimal-ats {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #1f2937;
+}
+
+.resume-preview.template-minimal-ats .header {
+    border-top: 3px solid #111827;
+    border-bottom: 1.5px solid #111827;
+    padding: 0.55em 0;
+    margin-bottom: 0.75em !important;
+}
+
+.resume-preview.template-minimal-ats .header h1 {
+    color: #111827;
+    letter-spacing: -0.025em;
+}
+
+.resume-preview.template-minimal-ats .header p {
+    color: #4b5563;
+}
+
+.resume-preview.template-minimal-ats .contact-info {
+    border-bottom: none;
+    padding-bottom: 0.2em;
+    color: #374151;
+}
+
+.resume-preview.template-minimal-ats .contact-info i,
+.resume-preview.template-minimal-ats .contact-info a,
+.resume-preview.template-minimal-ats .company,
+.resume-preview.template-minimal-ats .institution,
+.resume-preview.template-minimal-ats .project-tools {
+    color: #111827;
+}
+
+.resume-preview.template-minimal-ats .section-title {
+    color: #111827;
+    background: #f3f4f6;
+    border-bottom: none;
+    padding: 0.25em 0.55em;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+}
+
+.resume-preview.template-minimal-ats .skill-tag {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    color: #111827;
+}
+
+/* 4. Nordic Dark Sidebar (Full-Height Dark Slate Sidebar + Right Header/Main) */
+.resume-preview.template-nordic-dark-sidebar {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col {
+    width: 35%;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1.1em 1em;
+    border-radius: 8px;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .section-title {
+    color: #38bdf8;
+    border-bottom-color: rgba(56, 189, 248, 0.35);
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .contact-info {
+    color: #cbd5e1;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .contact-info i {
+    color: #38bdf8;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .contact-info a {
+    color: #7dd3fc;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col h3 {
+    color: #f8fafc;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-left-col .skill-tag {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+    border-radius: 4px;
+}
+
+.resume-preview.template-nordic-dark-sidebar .header {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 0.65em;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-nordic-dark-sidebar .header h1 {
+    color: #0f172a;
+}
+
+.resume-preview.template-nordic-dark-sidebar .header p,
+.resume-preview.template-nordic-dark-sidebar .preview-right-col .section-title,
+.resume-preview.template-nordic-dark-sidebar .company,
+.resume-preview.template-nordic-dark-sidebar .institution,
+.resume-preview.template-nordic-dark-sidebar .project-tools {
+    color: #0284c7;
+}
+
+.resume-preview.template-nordic-dark-sidebar .preview-right-col .section-title {
+    border-bottom-color: #0284c7;
+}
+
+/* 5. Sidebar Slate (2-Column Teal Accent & Soft Slate Sidebar) */
+.resume-preview.template-sidebar-pro {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-sidebar-pro .header {
+    border-left: 4px solid #0f766e;
+    padding-left: 0.9em;
+    padding-bottom: 0.2em;
+    margin-bottom: 1.1em !important;
+}
+
+.resume-preview.template-sidebar-pro .header h1 {
+    color: #0f172a;
+}
+
+.resume-preview.template-sidebar-pro .header p {
+    color: #0f766e;
+}
+
+.resume-preview.template-sidebar-pro .preview-left-col {
+    background: #f1f5f9;
+    padding: 0.95em;
+    border-radius: 6px;
+}
+
+.resume-preview.template-sidebar-pro .contact-info {
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 0.7em;
+}
+
+.resume-preview.template-sidebar-pro .contact-info i,
+.resume-preview.template-sidebar-pro .contact-info a,
+.resume-preview.template-sidebar-pro .company,
+.resume-preview.template-sidebar-pro .institution,
+.resume-preview.template-sidebar-pro .project-tools {
+    color: #0f766e;
+}
+
+.resume-preview.template-sidebar-pro .section-title {
+    color: #0f766e;
+    border-bottom: 1.5px solid #0f766e;
+}
+
+.resume-preview.template-sidebar-pro .skill-tag {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 4px;
+}
+
+/* 6. Swiss Right-Rail (Asymmetric Right Sidebar + Cobalt Blue) */
+.resume-preview.template-right-rail {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-right-rail .preview-two-col {
+    flex-direction: row-reverse;
+}
+
+.resume-preview.template-right-rail .preview-left-col {
+    width: 33%;
+    border-left: 1.5px solid #e2e8f0;
+    padding-left: 1.1em;
+}
+
+.resume-preview.template-right-rail .header {
+    border-bottom: 2.5px solid #2563eb;
+    padding-bottom: 0.65em;
+    margin-bottom: 1.05em !important;
+}
+
+.resume-preview.template-right-rail .header h1 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 2.15em !important;
+    letter-spacing: -0.03em;
+}
+
+.resume-preview.template-right-rail .header p,
+.resume-preview.template-right-rail .contact-info i,
+.resume-preview.template-right-rail .contact-info a,
+.resume-preview.template-right-rail .company,
+.resume-preview.template-right-rail .institution,
+.resume-preview.template-right-rail .project-tools,
+.resume-preview.template-right-rail .section-title {
+    color: #2563eb;
+}
+
+.resume-preview.template-right-rail .section-title {
+    border-bottom: 1px solid #bfdbfe;
+}
+
+.resume-preview.template-right-rail .skill-tag {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+    border-radius: 4px;
+}
+
+/* 7. Editorial Gold (Playfair Display + Warm Gold Rules) */
+.resume-preview.template-editorial-classic {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #292524;
+}
+
+.resume-preview.template-editorial-classic .header {
+    border-bottom: 1.5px solid #b45309;
+    padding-bottom: 0.65em;
+    margin-bottom: 0.8em !important;
+}
+
+.resume-preview.template-editorial-classic .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.25em !important;
+    color: #1c1917;
+}
+
+.resume-preview.template-editorial-classic .header p {
+    color: #b45309;
+    font-style: italic;
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 1em !important;
+}
+
+.resume-preview.template-editorial-classic .contact-info {
+    border-bottom: 1px solid #fde68a;
+    color: #57534e;
+}
+
+.resume-preview.template-editorial-classic .contact-info i,
+.resume-preview.template-editorial-classic .contact-info a,
+.resume-preview.template-editorial-classic .company,
+.resume-preview.template-editorial-classic .institution,
+.resume-preview.template-editorial-classic .project-tools {
+    color: #b45309;
+}
+
+.resume-preview.template-editorial-classic .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #78350f;
+    border-bottom: 1px solid #d97706;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 1.12em !important;
+}
+
+.resume-preview.template-editorial-classic .skill-tag {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    border-radius: 2px;
+}
+
+/* 8. Timeline Career (Modern Vertical Rail & Accent Dots) */
+.resume-preview.template-timeline-pro {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-timeline-pro .header {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 0.6em;
+}
+
+.resume-preview.template-timeline-pro .header p,
+.resume-preview.template-timeline-pro .contact-info i,
+.resume-preview.template-timeline-pro .contact-info a,
+.resume-preview.template-timeline-pro .company,
+.resume-preview.template-timeline-pro .institution,
+.resume-preview.template-timeline-pro .project-tools,
+.resume-preview.template-timeline-pro .section-title {
+    color: #0284c7;
+}
+
+.resume-preview.template-timeline-pro .section-title {
+    border-bottom: 1.5px solid #bae6fd;
+}
+
+.resume-preview.template-timeline-pro #previewExperience,
+.resume-preview.template-timeline-pro #previewEducation,
+.resume-preview.template-timeline-pro #previewProjects,
+.resume-preview.template-timeline-pro .timeline-list {
+    border-left: 2px solid #bae6fd;
+    padding-left: 1em;
+    margin-left: 0.35em;
+}
+
+.resume-preview.template-timeline-pro #previewExperience > div,
+.resume-preview.template-timeline-pro #previewEducation > div,
+.resume-preview.template-timeline-pro #previewProjects > div,
+.resume-preview.template-timeline-pro .timeline-list > div {
+    position: relative;
+}
+
+.resume-preview.template-timeline-pro #previewExperience > div::before,
+.resume-preview.template-timeline-pro #previewEducation > div::before,
+.resume-preview.template-timeline-pro #previewProjects > div::before,
+.resume-preview.template-timeline-pro .timeline-list > div::before {
+    content: '';
+    position: absolute;
+    left: -1.33em;
+    top: 0.35em;
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 9999px;
+    background: #0284c7;
+    border: 2px solid #ffffff;
+}
+
+.resume-preview.template-timeline-pro .skill-tag {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0369a1;
+}
+
+/* 9. Developer Mono (Tech / Engineering Monospace Accents) */
+.resume-preview.template-tech-mono {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-tech-mono .header {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #059669;
+    border-radius: 6px;
+    padding: 0.85em 1.05em;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-tech-mono .header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.8em !important;
+    color: #0f172a;
+}
+
+.resume-preview.template-tech-mono .header p {
+    font-family: 'JetBrains Mono', monospace;
+    color: #059669;
+    font-size: 0.98em !important;
+}
+
+.resume-preview.template-tech-mono .contact-info {
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.resume-preview.template-tech-mono .contact-info i,
+.resume-preview.template-tech-mono .contact-info a,
+.resume-preview.template-tech-mono .company,
+.resume-preview.template-tech-mono .institution,
+.resume-preview.template-tech-mono .project-tools {
+    color: #059669;
+}
+
+.resume-preview.template-tech-mono .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    color: #0f172a;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 0.92em !important;
+}
+
+.resume-preview.template-tech-mono .section-title::before {
+    content: '// ';
+    color: #059669;
+}
+
+.resume-preview.template-tech-mono .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    color: #065f46;
+    font-size: 0.76em !important;
+}
+
+/* 10. Warm Casual (Terracotta & Friendly Rounded Accents) */
+.resume-preview.template-casual-coral {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #292524;
+}
+
+.resume-preview.template-casual-coral .header {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    padding: 0.95em 1.2em;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-casual-coral .header h1 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #7c2d12;
+}
+
+.resume-preview.template-casual-coral .header p {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #ea580c;
+}
+
+.resume-preview.template-casual-coral .contact-info {
+    border-bottom: 1.5px dashed #fed7aa;
+    color: #57534e;
+}
+
+.resume-preview.template-casual-coral .contact-info i,
+.resume-preview.template-casual-coral .contact-info a,
+.resume-preview.template-casual-coral .company,
+.resume-preview.template-casual-coral .institution,
+.resume-preview.template-casual-coral .project-tools {
+    color: #ea580c;
+}
+
+.resume-preview.template-casual-coral .section-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #9a3412;
+    border-bottom: none;
+    border-left: 3.5px solid #ea580c;
+    padding-left: 0.55em;
+    padding-bottom: 0;
+    letter-spacing: 0.04em;
+}
+
+.resume-preview.template-casual-coral .skill-tag {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 9999px;
+}
+
+/* 11. Creative Studio (Dark Hero Banner + Mint 2-Column) */
+.resume-preview.template-creative-mint {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-creative-mint .header {
+    background: #1e1b4b;
+    border-radius: 10px;
+    padding: 1em 1.25em;
+    margin-bottom: 1.1em !important;
+}
+
+.resume-preview.template-creative-mint .header h1 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #ffffff !important;
+}
+
+.resume-preview.template-creative-mint .header p {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #34d399 !important;
+}
+
+.resume-preview.template-creative-mint #previewPhoto,
+.resume-preview.template-creative-mint .preview-photo-box {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.resume-preview.template-creative-mint .preview-left-col {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 0.9em;
+    border-radius: 8px;
+}
+
+.resume-preview.template-creative-mint .contact-info {
+    border-bottom: 1px solid #bbf7d0;
+    padding-bottom: 0.7em;
+}
+
+.resume-preview.template-creative-mint .contact-info i,
+.resume-preview.template-creative-mint .contact-info a,
+.resume-preview.template-creative-mint .company,
+.resume-preview.template-creative-mint .institution,
+.resume-preview.template-creative-mint .project-tools {
+    color: #059669;
+}
+
+.resume-preview.template-creative-mint .section-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #1e1b4b;
+    border-bottom: 1.5px solid #10b981;
+}
+
+.resume-preview.template-creative-mint .skill-tag {
+    background: #ffffff;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    border-radius: 6px;
+}
+
+/* 12. Bento Cards (Casual Violet Boxed Cards) */
+.resume-preview.template-bento-casual {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-bento-casual .header {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 0.9em 1.15em;
+    margin-bottom: 0.85em !important;
+}
+
+.resume-preview.template-bento-casual .header h1 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #4c1d95;
+}
+
+.resume-preview.template-bento-casual .header p {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #7c3aed;
+}
+
+.resume-preview.template-bento-casual .contact-info {
+    background: #fafafb;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.55em 0.85em;
+    margin-bottom: calc(var(--resume-section-margin) * 0.75) !important;
+}
+
+.resume-preview.template-bento-casual .resume-section {
+    background: #fafafb;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.65em 0.9em;
+    margin-bottom: calc(var(--resume-section-margin) * 0.75) !important;
+}
+
+.resume-preview.template-bento-casual .contact-info i,
+.resume-preview.template-bento-casual .contact-info a,
+.resume-preview.template-bento-casual .company,
+.resume-preview.template-bento-casual .institution,
+.resume-preview.template-bento-casual .project-tools {
+    color: #7c3aed;
+}
+
+.resume-preview.template-bento-casual .section-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #5b21b6;
+    border-bottom: 1.5px solid #ddd6fe;
+}
+
+.resume-preview.template-bento-casual .skill-tag {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #5b21b6;
+}
+
+/* ==========================================================================
+   Style Picker Cards & Scaled Live A4 Miniatures
+   ========================================================================== */
+.style-option-card {
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.style-option-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.style-option-card.active {
+    border-color: var(--primary);
+    background: #eef2ff;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.style-mini-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 210 / 297;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.03);
+}
+
+.style-mini-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 794px !important;
+    min-width: 794px !important;
+    height: 1123px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform-origin: top left;
+    pointer-events: none;
+    user-select: none;
+    --resume-base-font-size: 13.5px;
+    --resume-section-margin: 15px;
+    --resume-item-margin: 10px;
+    --resume-padding: 34px;
+    --resume-line-height: 1.42;
+}
+
+/* Optional Typography Pairing Overrides */
+.resume-preview.font-sans-modern {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+}
+
+.resume-preview.font-sans-modern .header h1,
+.resume-preview.font-sans-modern .section-title {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif !important;
+}
+
+.resume-preview.font-serif-editorial {
+    font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.resume-preview.font-serif-editorial .header h1,
+.resume-preview.font-serif-editorial .section-title {
+    font-family: 'Merriweather', Georgia, serif !important;
+}
+
+.resume-preview.font-mono-tech .header h1,
+.resume-preview.font-mono-tech .section-title,
+.resume-preview.font-mono-tech .skill-tag {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Bullet Lists inside Descriptions */
+.resume-preview .resume-bullets {
+    list-style: disc;
+    padding-left: 1.25em;
+    margin-top: 0.25em;
+    margin-bottom: 0;
+}
+
+.resume-preview .resume-bullets li {
+    margin-bottom: 0.15em;
+    line-height: var(--resume-line-height);
+}
+
+.resume-preview .resume-bullets li:last-child {
+    margin-bottom: 0;
+}
+
+/* Custom Accent Color Override */
+.resume-preview.has-custom-accent .header p,
+.resume-preview.has-custom-accent .contact-info i,
+.resume-preview.has-custom-accent .contact-info a,
+.resume-preview.has-custom-accent .company,
+.resume-preview.has-custom-accent .institution,
+.resume-preview.has-custom-accent .project-tools,
+.resume-preview.has-custom-accent .section-title {
+    color: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent .section-title,
+.resume-preview.has-custom-accent .header {
+    border-color: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent.template-creative-mint .header p {
+    color: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .section-title,
+.resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .contact-info i,
+.resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .contact-info a {
+    color: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent.template-timeline-pro .timeline-list > div::before,
+.resume-preview.has-custom-accent.template-timeline-pro #previewExperience > div::before,
+.resume-preview.has-custom-accent.template-timeline-pro #previewEducation > div::before,
+.resume-preview.has-custom-accent.template-timeline-pro #previewProjects > div::before {
+    background: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent.template-tech-mono .section-title::before {
+    color: var(--resume-accent) !important;
+}
+
+/* ==========================================================================
+   Print and PDF Styles
+   ========================================================================== */
 @page {
     size: 210mm 297mm;
     margin: 0;
@@ -263,24 +1083,43 @@ header h1 {
         background: white !important;
     }
 
-    /* Hide UI elements */
     body * {
         visibility: hidden;
     }
-    
+
+    #previewSection,
+    #previewContainer,
+    #resumePreviewWrapper {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
     .resume-preview,
     .resume-preview * {
         visibility: visible;
     }
-    
+
+    #previewEmptyState {
+        display: none !important;
+    }
+
     .resume-preview {
-        position: absolute;
+        position: fixed;
         left: 0;
         top: 0;
-        width: 210mm;
-        height: 297mm;
-        padding: 25mm 25mm;
-        margin: 0;
+        width: 210mm !important;
+        height: 297mm !important;
+        padding: var(--resume-padding) !important;
+        margin: 0 !important;
+        transform: none !important;
         overflow: hidden;
         background: white !important;
         box-shadow: none !important;
@@ -288,286 +1127,172 @@ header h1 {
         border-radius: 0 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        color-adjust: exact !important;
     }
 
-    /* Header styles */
-    .resume-preview h1 {
-        font-size: 32px !important;
-        color: #333 !important;
-        margin-bottom: 4px !important;
-        font-weight: 600 !important;
-        line-height: 1.2 !important;
+    .resume-preview.multi-page-mode {
+        position: static !important;
+        height: auto !important;
+        min-height: 297mm !important;
+        overflow: visible !important;
     }
 
-    .resume-preview h2 {
-        font-size: 18px !important;
-        color: #666 !important;
-        font-weight: normal !important;
-        margin-bottom: 24px !important;
-        line-height: 1.4 !important;
+    .resume-preview.multi-page-mode::after {
+        display: none !important;
     }
 
-    /* Contact info */
-    .resume-preview .contact-info {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px !important;
-        margin-bottom: 24px !important;
-        font-size: 14px !important;
-        line-height: 1.5 !important;
+    body.printing-cover-letter .resume-preview,
+    body.printing-cover-letter .resume-preview * {
+        visibility: hidden !important;
     }
 
-    .resume-preview .contact-info a {
-        color: #4169E1 !important;
-        text-decoration: none !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 8px !important;
+    body.printing-cover-letter #coverLetterModal,
+    body.printing-cover-letter #coverLetterBox,
+    body.printing-cover-letter #coverLetterPreviewStage,
+    body.printing-cover-letter #coverLetterSheet,
+    body.printing-cover-letter #coverLetterSheet * {
+        visibility: visible !important;
     }
 
-    /* Section titles */
-    .resume-preview .section-title {
-        color: #4169E1 !important;
-        font-size: 20px !important;
-        font-weight: normal !important;
-        margin-bottom: 16px !important;
-        padding-bottom: 4px !important;
-        border-bottom: 1px solid #4169E1 !important;
-        line-height: 1.4 !important;
+    body.printing-cover-letter #coverLetterModal {
+        position: static !important;
+        background: white !important;
+        padding: 0 !important;
     }
 
-    /* Skills */
-    .resume-preview .skill-tag {
-        display: inline-block !important;
-        background: #EEF2FF !important;
-        color: #4169E1 !important;
-        padding: 4px 12px !important;
-        border-radius: 15px !important;
-        margin: 4px !important;
-        font-size: 14px !important;
-        border: 1px solid #4169E1 !important;
-        line-height: 1.4 !important;
-    }
-
-    /* Education */
-    .resume-preview .education-item {
-        margin-bottom: 16px !important;
-    }
-
-    .resume-preview .education-item h3 {
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        color: #333 !important;
-        margin-bottom: 4px !important;
-        line-height: 1.4 !important;
-    }
-
-    .resume-preview .education-item .institution {
-        color: #666 !important;
-        font-size: 14px !important;
-        margin-bottom: 4px !important;
-        line-height: 1.4 !important;
-    }
-
-    .resume-preview .education-item .date {
-        color: #888 !important;
-        font-size: 14px !important;
-        text-align: right !important;
-        line-height: 1.4 !important;
-    }
-
-    /* Summary and other text */
-    .resume-preview p {
-        color: #4a5568 !important;
-        line-height: 1.6 !important;
-        font-size: 14px !important;
-        margin-bottom: 16px !important;
-    }
-
-    /* Projects */
-    .resume-preview .project-item {
-        margin-bottom: 16px !important;
-    }
-
-    .resume-preview .project-item h3 {
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        color: #333 !important;
-        margin-bottom: 4px !important;
-        line-height: 1.4 !important;
-    }
-
-    /* Ensure proper font rendering */
-    .resume-preview * {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-        -webkit-font-smoothing: antialiased !important;
-        -moz-osx-font-smoothing: grayscale !important;
-    }
-
-    /* Fix spacing between sections */
-    .resume-preview section {
-        margin-bottom: 24px !important;
-    }
-
-    /* Remove any transforms or scaling */
-    .resume-preview,
-    .resume-preview * {
+    body.printing-cover-letter #coverLetterSheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
         transform: none !important;
-        zoom: 1 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
 
-/* Hide/Back Buttons */
-.hide-preview-btn,
-.back-btn {
-    background: #4169E1;
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 500;
-    transition: background-color 0.2s;
+/* Multi-Page Preview Mode & Page Break Guide */
+.resume-preview.multi-page-mode {
+    height: auto !important;
+    min-height: 297mm;
+    overflow: visible;
 }
 
-.hide-preview-btn:hover,
-.back-btn:hover {
-    background: #3154c4;
+.resume-preview.multi-page-mode::after {
+    content: 'Page 2 starts below';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 297mm;
+    border-top: 2px dashed rgba(99, 102, 241, 0.55);
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    padding: 2px 10px;
+    background: rgba(238, 242, 255, 0.85);
+    pointer-events: none;
+}
+
+/* Grouped Skills Row inside A4 Preview */
+.resume-preview .skill-group-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3em 0.45em;
+    margin-bottom: 0.35em;
+}
+
+.resume-preview .skill-group-label {
+    font-weight: 700;
+    font-size: 0.82em;
+    color: #334155;
+    margin-right: 0.25em;
+}
+
+/* Drag & Drop Handles */
+.drag-handle {
+    cursor: grab;
+    touch-action: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.dragging-item {
+    opacity: 0.48;
+}
+
+.drag-over-target {
+    outline: 2px dashed #6366f1 !important;
+    outline-offset: 2px;
+}
+
+/* Cover Letter A4 Preview Sheet */
+.cover-letter-sheet {
+    width: 210mm;
+    min-width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 38px 44px;
+    box-sizing: border-box;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    border-radius: 6px;
+    transform-origin: top center;
 }
 
 /* ==========================================================================
    Form & Input Styles
    ========================================================================== */
-/* Form Section */
-.form-section {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    padding: 2rem;
-    margin-bottom: 1.5rem;
-    border: none;
-}
-
-.form-section:hover {
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
-    transition: all 0.3s ease;
-}
-
-.section-title {
-    color: #4169E1;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #4169E1;
-    background: none;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: unset;
-}
-
-/* Form Controls */
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
 .form-group label {
     display: block;
     font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: #4a5568;
-    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: var(--gray-700);
+    font-size: 0.8125rem;
 }
 
-.form-input,
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="url"],
-input[type="date"],
-input[type="month"],
-textarea {
+.form-input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
     background: white;
-    color: #333;
-    font-size: 1rem;
-    transition: all 0.2s ease;
+    color: var(--gray-800);
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-input:focus,
-input:focus,
-textarea:focus {
+.form-input:focus {
     outline: none;
-    border-color: #4169E1;
-    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
-/* Buttons */
-.btn,
-button[type="button"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    gap: 0.5rem;
-}
-
-.btn-primary,
-button.add-item {
-    background: #4169E1;
-    color: white;
-    border: none;
-}
-
-.btn-primary:hover,
-button.add-item:hover {
-    background: #3154c4;
-    transform: translateY(-1px);
-}
-
-.btn-danger,
-button.remove {
-    background: #ff4757;
-    color: white;
-    border: none;
-}
-
-.btn-danger:hover,
-button.remove:hover {
-    background: #ff3748;
-    transform: translateY(-1px);
-}
-
-/* Skill Tags Input */
-.skill-tag {
+/* Skill Tags Input Form */
+.skill-tag-form {
     display: inline-flex;
     align-items: center;
     background: #EEF2FF;
-    color: #4169E1;
-    padding: 0.4rem 1rem;
-    border-radius: 15px;
-    margin: 0.25rem;
-    font-size: 0.9rem;
-    border: 1px solid #4169E1;
+    color: var(--primary);
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid #c7d2fe;
     gap: 0.5rem;
 }
 
-.skill-tag button {
+.skill-tag-form button {
     background: none;
     border: none;
-    color: #4169E1;
+    color: var(--primary);
     cursor: pointer;
     padding: 0;
     display: flex;
@@ -577,228 +1302,903 @@ button.remove:hover {
     transition: opacity 0.2s;
 }
 
-.skill-tag button:hover {
+.skill-tag-form button:hover {
     opacity: 1;
 }
 
-/* Add Item Buttons */
-button.add-item {
-    background: #4169E1;
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 500;
-    margin-top: 1rem;
-    transition: all 0.2s;
-}
-
-button.add-item:hover {
-    background: #3154c4;
-    transform: translateY(-1px);
-}
-
-/* Remove Buttons */
-button.remove {
-    background: #ff4757;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-}
-
-button.remove:hover {
-    background: #ff3748;
-    transform: translateY(-1px);
-}
-
-/* Date Inputs */
-input[type="month"] {
-    color: #4a5568;
-    cursor: pointer;
-}
-
-/* Textarea */
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-/* Container Layout */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-.row {
+/* ==========================================================================
+   Step Wizard & Navigation Indicators
+   ========================================================================== */
+.step-tab {
     display: flex;
-    gap: 2rem;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+    color: var(--gray-600);
+    border: 1px solid transparent;
+    text-align: left;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    background: none;
 }
 
-.col {
-    flex: 1;
+.step-tab:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
 }
 
-/* Photo Preview */
-#previewPhoto {
-    width: 120px;
-    height: 120px;
-    overflow: hidden;
-    border: 3px solid white;
-    box-shadow: var(--shadow-lg);
-    transition: all var(--transition-normal);
+.step-tab.active {
+    background: #EEF2FF;
+    color: var(--primary);
+    border: 1px solid rgba(79, 70, 229, 0.25);
 }
 
-#previewPhoto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: all var(--transition-normal);
-}
-
-#previewPhoto.rounded-full {
-    border-radius: 50%;
-}
-
-#previewPhoto.rounded-full img {
-    border-radius: 50%;
-}
-
-/* Modal Styles */
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.7);
-    backdrop-filter: blur(8px);
+.step-tab .step-number {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    z-index: 50;
-    opacity: 0;
-    visibility: hidden;
-    transition: all var(--transition-normal);
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-700);
+    font-size: 0.7rem;
+    font-weight: 700;
+    transition: all var(--transition-fast);
 }
 
-.modal.show {
-    opacity: 1;
-    visibility: visible;
+.step-tab.active .step-number {
+    background: var(--primary);
+    color: white;
 }
 
-.modal-content {
-    background: white;
-    border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-xl);
-    border: 1px solid var(--gray-200);
-    max-width: 90%;
-    width: 600px;
-    margin: 2rem auto;
-    position: relative;
-    transform: translateY(20px);
-    opacity: 0;
-    transition: all var(--transition-normal);
-}
-
-.modal.show .modal-content {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-/* ==========================================================================
-   Media Queries & Responsive Design
-   ========================================================================== */
-/* Print & Screen Breakpoints */
-@media (max-width: 1200px) {
-    .preview-section {
-        position: static;
-        width: 100%;
-        margin-top: 2rem;
-    }
-    
-    .resume-preview {
-        transform: scale(0.8);
-        transform-origin: top center;
-    }
-}
-
-@media (max-width: 768px) {
-    .row {
-        flex-direction: column;
-    }
-    
-    .form-section {
-        padding: 1.5rem;
-    }
-    
-    .btn,
-    button[type="button"] {
-        width: 100%;
-        margin-bottom: 0.5rem;
-    }
-    
-    .resume-preview {
-        transform: scale(0.7);
-    }
-}
-
-/* ==========================================================================
-   Utility Classes
-   ========================================================================== */
-/* Spacing, Layout & Display */
-.flex-1 {
-    flex: 1;
-}
-
-.text-right {
-    text-align: right;
-}
-
-.gap-2 {
-    gap: 0.5rem;
-}
-
-.gap-4 {
-    gap: 1rem;
-}
-
-.mb-2 {
-    margin-bottom: 0.5rem;
-}
-
-.mb-4 {
-    margin-bottom: 1rem;
-}
-
-.hidden {
+.step-panel {
     display: none;
 }
 
-.text-sm {
-    font-size: 0.875rem;
+.step-panel.active {
+    display: block;
+    animation: fadeInUp 0.25s ease-out;
 }
 
-.text-gray {
-    color: var(--gray-600);
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.bg-gray-50 {
-    background: var(--gray-50);
+/* ==========================================================================
+   Collapsible Accordion System
+   ========================================================================== */
+.accordion-header {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.rounded-lg {
-    border-radius: var(--border-radius-lg);
+.accordion-header:hover {
+    background-color: var(--gray-100);
 }
 
-.shadow-sm {
-    box-shadow: var(--shadow-sm);
+.accordion-content {
+    transition: all 0.2s ease-in-out;
 }
 
-    
+.accordion-content.collapsed {
+    display: none;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-item {
+    animation: toastSlideIn 0.25s ease-out;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Accessibility & Usability Highlights
+   ========================================================================== */
+.form-input:focus,
+button:focus-visible,
+a:focus-visible,
+input[type="radio"]:focus-visible + div {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+/* Modern styling for scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-100);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+}
+
+/* ==========================================================================
+   Editor Dark Mode (Keeps A4 Resume Preview Crisp White)
+   ========================================================================== */
+body.dark-editor {
+    background-color: #0b1120 !important;
+    color: #e2e8f0;
+    color-scheme: dark;
+}
+
+/* Custom Dark Scrollbar */
+body.dark-editor ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+body.dark-editor ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+body.dark-editor ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Main App Surfaces & Modals */
+body.dark-editor #appHeader {
+    background-color: rgba(15, 23, 42, 0.92) !important;
+    border-color: #1e293b !important;
+    color: #f1f5f9 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-editor #formSection,
+body.dark-editor #atsModalBox,
+body.dark-editor #savedResumesBox,
+body.dark-editor #saveResumeBox,
+body.dark-editor #styleGalleryBox {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #previewContainer {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+/* Headings, Labels & Muted Text Inside Editor/Modals */
+body.dark-editor #appHeader h1,
+body.dark-editor #formSection h2,
+body.dark-editor #formSection h3,
+body.dark-editor #atsModalBox h2,
+body.dark-editor #savedResumesBox h2,
+body.dark-editor #saveResumeBox h2,
+body.dark-editor #styleGalleryBox h2 {
+    color: #f8fafc !important;
+}
+
+body.dark-editor #appHeader p,
+body.dark-editor #formSection .text-slate-500,
+body.dark-editor #formSection .text-slate-400,
+body.dark-editor #atsModalBox .text-slate-500,
+body.dark-editor #atsModalBox .text-slate-400,
+body.dark-editor #savedResumesBox .text-slate-500,
+body.dark-editor #savedResumesBox .text-slate-400,
+body.dark-editor #styleGalleryBox > div .text-slate-500,
+body.dark-editor #styleGalleryBox > div .text-slate-400,
+body.dark-editor .style-option-card > div:last-child .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor #formSection .text-slate-800,
+body.dark-editor #formSection .text-slate-700,
+body.dark-editor #atsModalBox .text-slate-800,
+body.dark-editor #atsModalBox .text-slate-700,
+body.dark-editor #savedResumesBox .text-slate-800,
+body.dark-editor #saveResumeBox .text-slate-700,
+body.dark-editor #saveResumeBox .text-slate-600 {
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #formSection .text-slate-600,
+body.dark-editor #savedResumesBox .text-slate-600,
+body.dark-editor #styleGalleryBox > div .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #formSection label,
+body.dark-editor #saveResumeBox label,
+body.dark-editor #atsModalBox label {
+    color: #cbd5e1 !important;
+}
+
+/* Internal Borders & Dividers */
+body.dark-editor #formSection [class*="border-slate-100"],
+body.dark-editor #formSection [class*="border-slate-200"],
+body.dark-editor #atsModalBox [class*="border-slate-100"],
+body.dark-editor #atsModalBox [class*="border-slate-200"],
+body.dark-editor #savedResumesBox [class*="border-slate-100"],
+body.dark-editor #savedResumesBox [class*="border-slate-200"],
+body.dark-editor #styleGalleryBox > div[class*="border-slate-100"],
+body.dark-editor #styleGalleryBox > div[class*="border-slate-200"] {
+    border-color: #293548 !important;
+}
+
+/* Clean Monochrome Header Action Controls */
+body.dark-editor .toolbar-ghost-btn,
+body.dark-editor #saveSplitGroup {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor .toolbar-ghost-btn:hover,
+body.dark-editor .toolbar-seg-btn:hover {
+    background-color: #263348 !important;
+    color: #ffffff !important;
+}
+
+body.dark-editor .toolbar-seg-btn {
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-editor #themeToggleBtn {
+    background-color: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fbbf24 !important;
+}
+
+body.dark-editor #themeToggleBtn:hover {
+    background-color: rgba(245, 158, 11, 0.24) !important;
+}
+
+body.dark-editor #clPrintBtn {
+    background-color: #1e293b !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+    color: #a5b4fc !important;
+}
+
+body.dark-editor #clPrintBtn:hover {
+    background-color: #263348 !important;
+    color: #c7d2fe !important;
+}
+
+/* Header Dropdown Menus & Undo/Redo */
+body.dark-editor #sampleMenuDropdown,
+body.dark-editor #manageMenuDropdown,
+body.dark-editor #toolsMenuDropdown,
+body.dark-editor #exportMenuDropdown {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #sampleMenuDropdown button:hover,
+body.dark-editor #manageMenuDropdown button:hover,
+body.dark-editor #toolsMenuDropdown button:hover,
+body.dark-editor #exportMenuDropdown button:hover {
+    background-color: #1e293b !important;
+}
+
+body.dark-editor #sampleMenuDropdown .text-slate-800,
+body.dark-editor #manageMenuDropdown .text-slate-800,
+body.dark-editor #toolsMenuDropdown .text-slate-800,
+body.dark-editor #exportMenuDropdown .text-slate-800,
+body.dark-editor #toolsMenuDropdown .text-slate-700 {
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #sampleMenuDropdown .text-slate-500,
+body.dark-editor #manageMenuDropdown .text-slate-500,
+body.dark-editor #toolsMenuDropdown .text-slate-500,
+body.dark-editor #exportMenuDropdown .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor #sampleMenuDropdown .border-slate-100,
+body.dark-editor #toolsMenuDropdown .border-slate-100,
+body.dark-editor #exportMenuDropdown .border-slate-100 {
+    border-color: #293548 !important;
+}
+
+body.dark-editor #prevStepBtn {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #prevStepBtn:hover:not(:disabled) {
+    background-color: #263348 !important;
+    color: #f8fafc !important;
+}
+
+/* Profile Type Radio Cards */
+body.dark-editor #stepPanel1 input[name="userType"] + div {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #stepPanel1 input[name="userType"] + div:hover {
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+body.dark-editor #stepPanel1 input[name="userType"]:checked + div {
+    background-color: rgba(79, 70, 229, 0.22) !important;
+    border-color: #818cf8 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor #stepPanel1 input[name="userType"] + div i {
+    color: #818cf8 !important;
+}
+
+/* Sub-cards (Photo, QR, Section Order rows, Modal Info Boxes) */
+body.dark-editor #formSection [class*="bg-slate-50"],
+body.dark-editor #atsModalBox [class*="bg-slate-50"],
+body.dark-editor #savedResumesBox [class*="bg-slate-50"],
+body.dark-editor #styleGalleryBox > div[class*="bg-slate-50"] {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+}
+
+body.dark-editor #formSection .bg-slate-200 {
+    background-color: #334155 !important;
+}
+
+body.dark-editor #formSection input:checked + .bg-slate-200 {
+    background-color: #4f46e5 !important;
+}
+
+/* Dashed Add Section Buttons */
+body.dark-editor #addExperienceBtn,
+body.dark-editor #addEducationBtn,
+body.dark-editor #addProjectBtn,
+body.dark-editor #addCertificationBtn,
+body.dark-editor #addCustomSectionBtn {
+    background-color: rgba(30, 41, 59, 0.55) !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #addExperienceBtn:hover,
+body.dark-editor #addEducationBtn:hover,
+body.dark-editor #addProjectBtn:hover,
+body.dark-editor #addCertificationBtn:hover,
+body.dark-editor #addCustomSectionBtn:hover {
+    background-color: #1e293b !important;
+    border-color: #818cf8 !important;
+    color: #f8fafc !important;
+}
+
+/* Form Inputs, File Upload Button & Skill Chips */
+body.dark-editor .form-input {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor .form-input:focus {
+    border-color: #818cf8 !important;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2) !important;
+}
+
+body.dark-editor .form-input::placeholder {
+    color: #64748b !important;
+}
+
+body.dark-editor #profilePhoto::file-selector-button {
+    background-color: #312e81 !important;
+    color: #e0e7ff !important;
+    border: 1px solid rgba(129, 140, 248, 0.35) !important;
+}
+
+body.dark-editor #profilePhoto::file-selector-button:hover {
+    background-color: #3730a3 !important;
+}
+
+body.dark-editor #removePhotoBtn {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    color: #fca5a5 !important;
+}
+
+body.dark-editor #removePhotoBtn:hover {
+    background-color: rgba(239, 68, 68, 0.28) !important;
+}
+
+body.dark-editor .skill-tag-form {
+    background-color: rgba(79, 70, 229, 0.22) !important;
+    border-color: rgba(129, 140, 248, 0.38) !important;
+    color: #c7d2fe !important;
+}
+
+body.dark-editor .skill-tag-form button {
+    color: #a5b4fc !important;
+}
+
+body.dark-editor .skill-tag-form button:hover {
+    color: #ffffff !important;
+}
+
+/* Accordions & Repeatable Item Cards */
+body.dark-editor .accordion-header {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-editor .accordion-header:hover {
+    background-color: #263348 !important;
+}
+
+body.dark-editor .accordion-title-text {
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor .experience-item,
+body.dark-editor .education-item,
+body.dark-editor .project-item,
+body.dark-editor .certification-item,
+body.dark-editor .custom-section-item {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+body.dark-editor #sectionOrderList button {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #sectionOrderList button:hover:not(:disabled) {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor #resetSectionOrderBtn {
+    color: #818cf8 !important;
+}
+
+/* Wizard Step Tabs */
+body.dark-editor .step-tab {
+    color: #94a3b8;
+}
+
+body.dark-editor .step-tab:hover {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-editor .step-tab.active {
+    background-color: rgba(79, 70, 229, 0.22);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.4);
+}
+
+body.dark-editor .step-tab .step-number {
+    background-color: #1e293b;
+    color: #cbd5e1;
+}
+
+body.dark-editor .step-tab.active .step-number {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+/* Style Gallery Modal & Accent Picker */
+body.dark-editor .style-option-card {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-editor .style-option-card .style-mini-frame {
+    border-color: #334155 !important;
+}
+
+body.dark-editor .style-option-card:hover {
+    border-color: #475569 !important;
+}
+
+body.dark-editor .style-option-card span.font-bold {
+    color: #f8fafc !important;
+}
+
+body.dark-editor .style-option-card > div:last-child span:last-child {
+    background-color: rgba(148, 163, 184, 0.16) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+body.dark-editor .style-option-card.active {
+    border-color: #818cf8 !important;
+    background-color: rgba(79, 70, 229, 0.24) !important;
+}
+
+body.dark-editor #styleFilterBar,
+body.dark-editor #modalStyleFilterBar {
+    background-color: #1e293b !important;
+}
+
+body.dark-editor .modal-style-filter-btn {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor .modal-style-filter-btn:hover {
+    color: #f8fafc !important;
+}
+
+body.dark-editor .modal-style-filter-btn.bg-white {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+body.dark-editor #accentColorBar button[data-accent=""] {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #accentColorBar button[data-accent=""].text-indigo-700 {
+    background-color: rgba(79, 70, 229, 0.28) !important;
+    border-color: #818cf8 !important;
+    color: #e0e7ff !important;
+}
+
+body.dark-editor #accentColorBar .accent-swatch-btn {
+    border-color: #111827 !important;
+}
+
+/* ATS Modal & Saved Resumes Modal Details */
+body.dark-editor #atsModalBox .bg-slate-100 {
+    background-color: #1e293b !important;
+}
+
+body.dark-editor #atsModalBox .text-indigo-600 {
+    color: #818cf8 !important;
+}
+
+body.dark-editor #atsJdMatchResults .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    color: #6ee7b7 !important;
+}
+
+body.dark-editor #atsJdMatchResults .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fcd34d !important;
+}
+
+body.dark-editor #savedResumesBox [class*="bg-indigo-50"] {
+    background-color: rgba(79, 70, 229, 0.14) !important;
+    border-color: rgba(129, 140, 248, 0.28) !important;
+}
+
+body.dark-editor #modalImportJsonBtn,
+body.dark-editor #savedResumesList button[data-action="export"],
+body.dark-editor #cancelSaveBtn {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #modalImportJsonBtn:hover,
+body.dark-editor #savedResumesList button[data-action="export"]:hover,
+body.dark-editor #cancelSaveBtn:hover {
+    background-color: #263348 !important;
+    color: #ffffff !important;
+}
+
+/* Font Pairing Pills & Quick-Add Chips in Dark Mode */
+body.dark-editor #fontPairingBar .font-pair-btn,
+body.dark-editor .quick-chip-btn {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #fontPairingBar .font-pair-btn:hover,
+body.dark-editor .quick-chip-btn:hover {
+    background-color: #263348 !important;
+    border-color: #818cf8 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor #fontPairingBar .font-pair-btn.active {
+    background-color: rgba(79, 70, 229, 0.28) !important;
+    border-color: #818cf8 !important;
+    color: #e0e7ff !important;
+}
+
+body.dark-editor #resumeCompletionTrack {
+    background-color: #1e293b !important;
+}
+
+body.dark-editor #liveAtsMiniScore.text-emerald-700 {
+    color: #6ee7b7 !important;
+}
+
+body.dark-editor #liveAtsMiniScore.text-amber-700 {
+    color: #fcd34d !important;
+}
+
+body.dark-editor #liveAtsMiniScore.text-violet-700 {
+    color: #ddd6fe !important;
+}
+
+/* Dark Mode for New Modals, Popovers, & Header Power Controls */
+body.dark-editor #coverLetterBox,
+body.dark-editor #importTextBox,
+body.dark-editor #sampleMenuDropdown,
+body.dark-editor #layoutPopover {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #coverLetterBox h2,
+body.dark-editor #importTextBox h2 {
+    color: #f8fafc !important;
+}
+
+body.dark-editor #coverLetterBox label,
+body.dark-editor #importTextBox label,
+body.dark-editor #layoutPopover span,
+body.dark-editor #layoutPopover label {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #coverLetterBox .text-slate-500,
+body.dark-editor #importTextBox .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor #undoBtn,
+body.dark-editor #redoBtn {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #undoBtn:hover:not(:disabled),
+body.dark-editor #redoBtn:hover:not(:disabled) {
+    background-color: #263348 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor #layoutPopover .layout-density-btn,
+body.dark-editor #layoutPopover .layout-pagemode-btn,
+body.dark-editor #layoutPopover #skimTestBtn,
+body.dark-editor #layoutPopover #privacyModeBtn {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #layoutPopover .border-slate-100 {
+    border-color: #293548 !important;
+}
+
+body.dark-editor #layoutPopover .layout-density-btn.active,
+body.dark-editor #layoutPopover .layout-pagemode-btn.active {
+    background-color: #4f46e5 !important;
+    border-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+/* 6-Second Recruiter F-Pattern Skim Overlay */
+.resume-preview.skim-mode #previewSummary,
+.resume-preview.skim-mode .resume-bullets,
+.resume-preview.skim-mode p:not(.company):not(.institution):not(.project-tools):not(#previewJobTitle),
+.resume-preview.skim-mode #previewCustomSections p,
+.resume-preview.skim-mode #previewCustomSections li {
+    filter: blur(2.4px);
+    opacity: 0.34;
+    transition: all 0.25s ease;
+}
+
+.resume-preview.skim-mode .header h1,
+.resume-preview.skim-mode #previewJobTitle,
+.resume-preview.skim-mode .section-title,
+.resume-preview.skim-mode h3,
+.resume-preview.skim-mode .company,
+.resume-preview.skim-mode .institution,
+.resume-preview.skim-mode .skill-tag {
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.24);
+    border-radius: 3px;
+}
+
+/* Voice Recording Pulse */
+.voice-recording {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+    animation: pulseVoice 1.2s infinite;
+}
+
+@keyframes pulseVoice {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+
+/* Safe Word Wrapping for Long Unbroken Strings Across Previews & Modals */
+.resume-preview p,
+.resume-preview li,
+.resume-preview h1,
+.resume-preview h3,
+#versionDiffOutput p,
+#versionDiffOutput div,
+#interviewQuestionsList h3,
+#interviewQuestionsList p,
+#savedResumesList h3,
+#atsScoreDetails p,
+#atsImpactResults p,
+#atsClicheResults p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Dark Mode for Expanded Modals & Studio Controls */
+body.dark-editor #interviewPrepBox,
+body.dark-editor #emailSigBox,
+body.dark-editor #versionDiffBox,
+body.dark-editor #photoCropBox {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Clean Dark Theme for All Tool & Authoring Modals */
+body.dark-editor #versionDiffBox label,
+body.dark-editor #interviewPrepBox label,
+body.dark-editor #importTextBox label,
+body.dark-editor #photoCropBox label,
+body.dark-editor #coverLetterBox .form-group label {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #versionDiffBox .text-slate-800,
+body.dark-editor #versionDiffBox .text-slate-700,
+body.dark-editor #versionDiffBox strong,
+body.dark-editor #interviewPrepBox .text-slate-800,
+body.dark-editor #interviewPrepBox .text-slate-700,
+body.dark-editor #interviewPrepBox strong,
+body.dark-editor #importTextBox .text-slate-800,
+body.dark-editor #importTextBox .text-slate-700,
+body.dark-editor #photoCropBox .text-slate-800,
+body.dark-editor #photoCropBox .text-slate-700,
+body.dark-editor #atsClicheResults .text-slate-700 {
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #versionDiffBox .text-slate-600,
+body.dark-editor #interviewPrepBox .text-slate-600,
+body.dark-editor #importTextBox .text-slate-600,
+body.dark-editor #photoCropBox .text-slate-600,
+body.dark-editor #coverLetterBox > div:first-child p {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #versionDiffBox .text-slate-500,
+body.dark-editor #versionDiffBox .text-slate-400,
+body.dark-editor #interviewPrepBox .text-slate-500,
+body.dark-editor #interviewPrepBox .text-slate-400,
+body.dark-editor #importTextBox .text-slate-500,
+body.dark-editor #photoCropBox .text-slate-500,
+body.dark-editor #atsClicheResults .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor #versionDiffBox [class*="border-slate-100"],
+body.dark-editor #versionDiffBox [class*="border-slate-200"],
+body.dark-editor #interviewPrepBox [class*="border-slate-100"],
+body.dark-editor #interviewPrepBox [class*="border-slate-200"],
+body.dark-editor #importTextBox [class*="border-slate-100"],
+body.dark-editor #importTextBox [class*="border-slate-200"],
+body.dark-editor #coverLetterBox > div:first-child,
+body.dark-editor #emailSigBox > div:first-child,
+body.dark-editor #photoCropBox [class*="border-slate-100"] {
+    border-color: #293548 !important;
+}
+
+body.dark-editor #interviewPrepBox [class*="bg-slate-50"],
+body.dark-editor #versionDiffBox [class*="bg-slate-50"],
+body.dark-editor #photoCropBox [class*="bg-slate-50"],
+body.dark-editor #importTextBox #importDropZone,
+body.dark-editor #githubFetcherBox,
+body.dark-editor #atsClicheResults {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #githubFetchUsername {
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #versionDiffBox .bg-slate-100,
+body.dark-editor #cancelImportTextBtn,
+body.dark-editor #cancelPhotoCropBtn,
+body.dark-editor #copyHtmlSigBtn {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #cancelImportTextBtn:hover,
+body.dark-editor #cancelPhotoCropBtn:hover,
+body.dark-editor #copyHtmlSigBtn:hover {
+    background-color: #263348 !important;
+}
+
+body.dark-editor #emailSigPreviewBox {
+    background-color: #ffffff !important;
+    border-color: #334155 !important;
+    color: #1e293b !important;
+}
+
+body.dark-editor [role="dialog"] .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    color: #6ee7b7 !important;
+}
+
+body.dark-editor [role="dialog"] .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.16) !important;
+    border-color: rgba(244, 63, 94, 0.35) !important;
+    color: #fda4af !important;
+}
+
+body.dark-editor [role="dialog"] .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fcd34d !important;
+}
+
+body.dark-editor [role="dialog"] .bg-sky-50 {
+    background-color: rgba(14, 165, 233, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    color: #7dd3fc !important;
+}
+
+body.dark-editor #savedResumesBox .bg-zinc-100,
+body.dark-editor #savedResumesBox .bg-slate-100 {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #interviewPrepBox .bg-indigo-50,
+body.dark-editor #importParseStatus .bg-indigo-50,
+body.dark-editor #refreshInterviewPrepBtn {
+    background-color: rgba(99, 102, 241, 0.18) !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+    color: #c7d2fe !important;
+}

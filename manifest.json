@@ -1,0 +1,17 @@
+{
+  "name": "Modern Resume Builder",
+  "short_name": "Resume Studio",
+  "description": "Private, ATS-ready resume and cover letter studio with 12 templates, A4 auto-fit, and offline support.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
