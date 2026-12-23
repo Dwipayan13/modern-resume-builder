@@ -468,6 +468,72 @@
         return `Hi ${name}! I can analyze your live resume (${doctor.healthScore}/100 prose health, ${skillsCount} listed skills), identify skill gaps for ${role} (${gaps.readinessPercent}% readiness), rewrite weak bullets safely without inventing claims, or suggest interview stories. Try asking: "Review my resume", "What skills am I missing?", or "How should I prep for interviews?"`;
     }
 
+    const AI_BOT_CONFIG_KEY = 'career_ai_bot_config_v1';
+
+    const AI_PROVIDERS = {
+        local: { id: 'local', label: 'Built-in Local Engine', defaultModel: 'deterministic', defaultUrl: '', needsKey: false },
+        gemini: { id: 'gemini', label: 'Google Gemini (Live LLM)', defaultModel: 'gemini-2.5-flash', defaultUrl: 'https://generativelanguage.googleapis.com/v1beta', needsKey: true },
+        groq: { id: 'groq', label: 'Groq Cloud (Live Llama)', defaultModel: 'llama-3.3-70b-versatile', defaultUrl: 'https://api.groq.com/openai/v1', needsKey: true },
+        openai: { id: 'openai', label: 'OpenAI / Custom API', defaultModel: 'gpt-4o-mini', defaultUrl: 'https://api.openai.com/v1', needsKey: true },
+        ollama: { id: 'ollama', label: 'Local Ollama (Zero Key)', defaultModel: 'llama3.2', defaultUrl: 'http://localhost:11434/v1', needsKey: false }
+    };
+
+    function getAiBotConfig() {
+        try {
+            const raw = global.localStorage ? global.localStorage.getItem(AI_BOT_CONFIG_KEY) : null;
+            const parsed = raw ? JSON.parse(raw) : {};
+            const provider = AI_PROVIDERS[parsed.provider] ? parsed.provider : 'local';
+            return {
+                provider,
+                apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey.trim() : '',
+                model: typeof parsed.model === 'string' && parsed.model.trim() ? parsed.model.trim() : AI_PROVIDERS[provider].defaultModel,
+                baseUrl: typeof parsed.baseUrl === 'string' && parsed.baseUrl.trim() ? parsed.baseUrl.trim().replace(/\/+$/, '') : AI_PROVIDERS[provider].defaultUrl
+            };
+        } catch (_) {
+            return { provider: 'local', apiKey: '', model: 'deterministic', baseUrl: '' };
+        }
+    }
+
+    function saveAiBotConfig(cfg) {
+        const provider = AI_PROVIDERS[cfg?.provider] ? cfg.provider : 'local';
+        const normalized = {
+            provider,
+            apiKey: String(cfg?.apiKey || '').trim(),
+            model: String(cfg?.model || '').trim() || AI_PROVIDERS[provider].defaultModel,
+            baseUrl: String(cfg?.baseUrl || '').trim().replace(/\/+$/, '') || AI_PROVIDERS[provider].defaultUrl
+        };
+        try {
+            if (global.localStorage) {
+                global.localStorage.setItem(AI_BOT_CONFIG_KEY, JSON.stringify(normalized));
+            }
+        } catch (_) {}
+        return normalized;
+    }
+
+    function compactResumeForPrompt(resumeData, targetRoleObj) {
+        const p = resumeData?.personalInfo || {};
+        return {
+            targetRole: targetRoleObj?.name || p.jobTitle || '',
+            name: p.fullName || '',
+            title: p.jobTitle || '',
+            summary: String(resumeData?.summary || '').slice(0, 600),
+            skills: (resumeData?.skills || []).slice(0, 25),
+            experience: (resumeData?.experience || []).filter(e => e.jobTitle || e.company).slice(0, 5).map(e => ({
+                role: e.jobTitle,
+                company: e.company,
+                dates: [e.startDate, e.endDate].filter(Boolean).join(' - '),
+                bullets: String(e.description || '').slice(0, 450)
+            })),
+            projects: (resumeData?.projects || []).filter(pr => pr.title).slice(0, 4).map(pr => ({
+                title: pr.title,
+                tools: pr.tools,
+                details: String(pr.description || '').slice(0, 300)
+            })),
+            education: (resumeData?.education || []).filter(ed => ed.degree || ed.institution).slice(0, 3),
+            certifications: (resumeData?.certifications || []).filter(c => c.name).slice(0, 4)
+        };
+    }
+
     async function callOptionalServerAi(action, payload) {
         try {
             const resp = await fetch('/api/ai/assist', {
@@ -483,7 +549,124 @@
         }
     }
 
+    async function askRealAiBot({ message, history = [], resumeData = {}, targetRoleObj = null, action = 'career_chat', jdText = '', serverAiConfigured = false }) {
+        const cleanMsg = String(message || '').trim();
+        const cfg = getAiBotConfig();
+        const resumeSnapshot = compactResumeForPrompt(resumeData, targetRoleObj);
+
+        const systemInstruction = [
+            'You are an honest, expert AI Career Coach & Resume Strategist inside Modern Resume Studio 2.0.',
+            'STRICT HONESTY RULES:',
+            '1. Improve clarity, impact, and structure using ONLY the verified facts in the user resume JSON.',
+            '2. NEVER invent companies, dates, certifications, skills, or fake numerical metrics.',
+            '3. Keep advice concise, scannable (short bullets), and directly tailored to the user resume.',
+            jdText ? `Target Job Description Context:\n${String(jdText).slice(0, 1800)}` : '',
+            `Active Resume Context:\n${JSON.stringify(resumeSnapshot)}`
+        ].filter(Boolean).join('\n\n');
+
+        // 1. User-configured browser LLM provider (works on static GitHub Pages & localhost)
+        if (cfg.provider !== 'local') {
+            if (AI_PROVIDERS[cfg.provider]?.needsKey && !cfg.apiKey) {
+                return {
+                    ok: false,
+                    providerUsed: cfg.provider,
+                    error: `${AI_PROVIDERS[cfg.provider].label} is selected, but no API key is entered yet. Click Settings inside the AI Bot to add your key (or switch to Ollama / Local Engine).`
+                };
+            }
+
+            const recentTurns = Array.isArray(history) ? history.slice(-8) : [];
+
+            if (cfg.provider === 'gemini') {
+                const contents = recentTurns
+                    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && m.text)
+                    .map(m => ({
+                        role: m.role === 'assistant' ? 'model' : 'user',
+                        parts: [{ text: String(m.text).slice(0, 1500) }]
+                    }));
+                contents.push({ role: 'user', parts: [{ text: cleanMsg }] });
+
+                const endpoint = `${cfg.baseUrl}/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+                try {
+                    const resp = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemInstruction }] },
+                            contents,
+                            generationConfig: { temperature: 0.3, maxOutputTokens: 750 }
+                        })
+                    });
+                    const json = await resp.json();
+                    if (!resp.ok) {
+                        throw new Error(json?.error?.message || `Gemini HTTP ${resp.status}`);
+                    }
+                    const reply = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!reply) throw new Error('Gemini returned an empty response.');
+                    return { ok: true, providerUsed: `gemini (${cfg.model})`, reply: reply.trim() };
+                } catch (err) {
+                    return { ok: false, providerUsed: 'gemini', error: `Gemini error: ${err.message}` };
+                }
+            }
+
+            // OpenAI / Groq / Ollama compatible /chat/completions
+            const messages = [
+                { role: 'system', content: systemInstruction },
+                ...recentTurns
+                    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && m.text)
+                    .map(m => ({ role: m.role, content: String(m.text).slice(0, 1500) })),
+                { role: 'user', content: cleanMsg }
+            ];
+            const headers = { 'Content-Type': 'application/json' };
+            if (cfg.apiKey) headers.Authorization = `Bearer ${cfg.apiKey}`;
+
+            try {
+                const resp = await fetch(`${cfg.baseUrl}/chat/completions`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        model: cfg.model,
+                        temperature: 0.3,
+                        max_tokens: 750,
+                        messages
+                    })
+                });
+                const json = await resp.json();
+                if (!resp.ok) {
+                    throw new Error(json?.error?.message || `HTTP ${resp.status}`);
+                }
+                const reply = json?.choices?.[0]?.message?.content;
+                if (!reply) throw new Error('LLM returned an empty response.');
+                return { ok: true, providerUsed: `${cfg.provider} (${cfg.model})`, reply: reply.trim() };
+            } catch (err) {
+                return { ok: false, providerUsed: cfg.provider, error: `${AI_PROVIDERS[cfg.provider].label} error: ${err.message}` };
+            }
+        }
+
+        // 2. Flask Backend Server Proxy when server has GEMINI_API_KEY or OPENAI_API_KEY configured
+        if (serverAiConfigured) {
+            const serverRes = await callOptionalServerAi(action, {
+                message: cleanMsg,
+                history: Array.isArray(history) ? history.slice(-8) : [],
+                resume: resumeSnapshot,
+                targetRole: targetRoleObj?.name || ''
+            });
+            if (serverRes && serverRes.reply) {
+                return { ok: true, providerUsed: serverRes.mode || 'server-proxy', reply: serverRes.reply };
+            }
+        }
+
+        // 3. Built-in Local Deterministic Career Engine Fallback
+        return {
+            ok: true,
+            providerUsed: 'local-deterministic',
+            reply: generateConversationalGuidance(cleanMsg, resumeData, targetRoleObj)
+        };
+    }
+
     global.CAREER_AI_ENGINE = {
+        AI_PROVIDERS,
+        getAiBotConfig,
+        saveAiBotConfig,
         rewriteBulletSafely,
         analyzeResumeDoctor,
         analyzeAtsDeep,
@@ -491,6 +674,7 @@
         analyzeCareerGaps,
         evaluateInterviewAnswer,
         generateConversationalGuidance,
-        callOptionalServerAi
+        callOptionalServerAi,
+        askRealAiBot
     };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -417,47 +417,85 @@ def ai_assist():
     if not check_rate_limit(f'ai:{ip}', limit=30, window_seconds=60):
         return jsonify({'error': 'AI rate limit reached. Please slow down.'}), 429
 
-    api_key = os.environ.get('OPENAI_API_KEY') or ''
-    if not api_key:
+    openai_key = os.environ.get('OPENAI_API_KEY') or ''
+    gemini_key = os.environ.get('GEMINI_API_KEY') or ''
+    if not openai_key and not gemini_key:
         return jsonify({
             'configured': False,
             'mode': 'local-deterministic',
-            'message': 'OPENAI_API_KEY is not configured in server environment variables. Client-side deterministic engine handles analysis locally without fabricating facts.'
+            'message': 'Neither GEMINI_API_KEY nor OPENAI_API_KEY is configured in server environment variables.'
         })
 
     body = request.get_json(silent=True) or {}
     action = str(body.get('action') or 'assist')[:40]
     payload = body.get('payload') or {}
+    preferred = str(body.get('provider') or '').lower()
     system_prompt = (
-        'You are a strict, honest career editor. Improve clarity and impact using ONLY facts present in the user payload. '
-        'Never invent metrics, dates, companies, certifications, or experience.'
+        'You are an honest, practical career coach and resume editor. '
+        'Only use facts, companies, dates, skills, projects, and certifications present in the user resume payload. '
+        'Never invent metrics, employers, degrees, or unverified claims.'
     )
-    user_prompt = f'Task: {action}\nInput:\n{json.dumps(payload)[:6000]}'
 
+    history = payload.get('history') if isinstance(payload, dict) else None
+    clean_history = []
+    if isinstance(history, list):
+        for turn in history[-8:]:
+            if isinstance(turn, dict) and turn.get('role') in ('user', 'assistant'):
+                clean_history.append({'role': turn['role'], 'content': str(turn.get('text') or turn.get('content') or '')[:1500]})
+
+    resume_ctx = json.dumps(payload.get('resume') if isinstance(payload, dict) and 'resume' in payload else payload)[:5000]
+    message_txt = str(payload.get('message') or '')[:1500] if isinstance(payload, dict) else ''
+    user_prompt = f'Task: {action}\nResume Context:\n{resume_ctx}\n\nUser Message: {message_txt}'.strip()
+
+    use_gemini = bool(gemini_key and (preferred == 'gemini' or not openai_key))
+
+    if use_gemini:
+        gemini_model = os.environ.get('GEMINI_MODEL') or 'gemini-2.5-flash'
+        g_contents = [
+            {'role': 'model' if t['role'] == 'assistant' else 'user', 'parts': [{'text': t['content']}]}
+            for t in clean_history
+        ]
+        g_contents.append({'role': 'user', 'parts': [{'text': user_prompt}]})
+        req = urllib.request.Request(
+            f'https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}',
+            data=json.dumps({
+                'systemInstruction': {'parts': [{'text': system_prompt}]},
+                'contents': g_contents,
+                'generationConfig': {'temperature': 0.25, 'maxOutputTokens': 700}
+            }).encode('utf-8'),
+            headers={'Content-Type': 'application/json'},
+            method='POST'
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                parsed = json.loads(resp.read().decode('utf-8'))
+                reply = parsed['candidates'][0]['content']['parts'][0]['text']
+                return jsonify({'configured': True, 'mode': 'server-gemini', 'reply': reply})
+        except (urllib.error.URLError, KeyError, IndexError, ValueError) as exc:
+            return jsonify({'configured': True, 'error': f'Gemini server proxy failed: {str(exc)[:140]}'}), 502
+
+    messages = [{'role': 'system', 'content': system_prompt}] + clean_history + [{'role': 'user', 'content': user_prompt}]
     req = urllib.request.Request(
         'https://api.openai.com/v1/chat/completions',
         data=json.dumps({
             'model': os.environ.get('OPENAI_MODEL') or 'gpt-4o-mini',
-            'temperature': 0.2,
-            'max_tokens': 650,
-            'messages': [
-                {'role': 'system', 'content': system_prompt},
-                {'role': 'user', 'content': user_prompt}
-            ]
+            'temperature': 0.25,
+            'max_tokens': 700,
+            'messages': messages
         }).encode('utf-8'),
         headers={
             'Content-Type': 'application/json',
-            'Authorization': f'Bearer {api_key}'
+            'Authorization': f'Bearer {openai_key}'
         },
         method='POST'
     )
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=18) as resp:
             parsed = json.loads(resp.read().decode('utf-8'))
             text = parsed['choices'][0]['message']['content']
-            return jsonify({'configured': True, 'mode': 'openai', 'reply': text})
-    except (urllib.error.URLError, KeyError, ValueError) as exc:
-        return jsonify({'configured': True, 'error': f'Upstream AI request failed cleanly: {str(exc)[:120]}'}), 502
+            return jsonify({'configured': True, 'mode': 'server-openai', 'reply': text})
+    except (urllib.error.URLError, KeyError, IndexError, ValueError) as exc:
+        return jsonify({'configured': True, 'error': f'Upstream AI request failed cleanly: {str(exc)[:140]}'}), 502
 
 
 # ---------------------------------------------------------------------------

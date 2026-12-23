@@ -158,45 +158,146 @@
             if (btn) setView(btn.dataset.view);
         });
 
-        // Conversational AI Career Assistant Drawer
+        // Conversational Real AI Bot Drawer
         const aiDrawer = document.getElementById('aiAssistantDrawer');
         const aiMessages = document.getElementById('aiChatMessages');
+        const aiConfigPanel = document.getElementById('aiConfigPanel');
+        const aiProviderBadge = document.getElementById('aiProviderBadge');
+        const aiProviderSel = document.getElementById('aiProviderSelect');
+        const aiModelInp = document.getElementById('aiModelInput');
+        const aiKeyInp = document.getElementById('aiApiKeyInput');
+        const aiBaseUrlInp = document.getElementById('aiBaseUrlInput');
+        const aiKeyRow = document.getElementById('aiKeyRow');
+        const aiBaseUrlRow = document.getElementById('aiBaseUrlRow');
         const aiChatHistory = [];
+        let isAiBusy = false;
 
-        function appendAiMsg(role, text) {
-            aiChatHistory.push({ role, text });
-            aiMessages.innerHTML = aiChatHistory.map(m => `
+        function renderSafeBotMarkdown(text) {
+            const escaped = escapeHtml(text || '');
+            return escaped
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-indigo-700 font-mono text-[11px]">$1</code>');
+        }
+
+        function syncAiConfigUi() {
+            const cfg = AI.getAiBotConfig();
+            if (aiProviderSel) aiProviderSel.value = cfg.provider;
+            if (aiModelInp) aiModelInp.value = cfg.model;
+            if (aiKeyInp) aiKeyInp.value = cfg.apiKey;
+            if (aiBaseUrlInp) aiBaseUrlInp.value = cfg.baseUrl;
+            const meta = AI.AI_PROVIDERS[cfg.provider] || AI.AI_PROVIDERS.local;
+            if (aiKeyRow) aiKeyRow.style.display = meta.needsKey ? 'block' : 'none';
+            if (aiBaseUrlRow) aiBaseUrlRow.style.display = (cfg.provider === 'openai' || cfg.provider === 'ollama') ? 'block' : 'none';
+            if (aiProviderBadge) {
+                if (cfg.provider !== 'local') {
+                    aiProviderBadge.textContent = `Live: ${meta.label} (${cfg.model})`;
+                } else if (aiConfigured) {
+                    aiProviderBadge.textContent = 'Live: Server Proxy Active';
+                } else {
+                    aiProviderBadge.textContent = 'Built-in Local Engine (Click Connect AI for LLM)';
+                }
+            }
+        }
+
+        function renderChatLog(thinking = false) {
+            const bubbles = aiChatHistory.map(m => `
                 <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
-                    <div class="max-w-[85%] px-3 py-2 rounded-xl whitespace-pre-line leading-relaxed ${m.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">${escapeHtml(m.text)}</div>
+                    <div class="max-w-[88%] px-3 py-2 rounded-xl whitespace-pre-line leading-relaxed ${m.role === 'user' ? 'bg-indigo-600 text-white' : (m.isError ? 'bg-rose-50 border border-rose-200 text-rose-800' : 'bg-white border border-slate-200 text-slate-700')}">
+                        ${m.role === 'user' ? escapeHtml(m.text) : renderSafeBotMarkdown(m.text)}
+                        ${m.meta ? `<div class="text-[9px] opacity-65 mt-1 font-semibold">${escapeHtml(m.meta)}</div>` : ''}
+                    </div>
                 </div>
             `).join('');
+            const loader = thinking
+                ? '<div class="flex justify-start"><div class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-500 text-xs"><i class="fas fa-spinner fa-spin mr-1.5 text-indigo-500"></i>Thinking...</div></div>'
+                : '';
+            aiMessages.innerHTML = bubbles + loader;
             aiMessages.scrollTop = aiMessages.scrollHeight;
         }
 
+        function appendAiMsg(role, text, meta = '', isError = false) {
+            aiChatHistory.push({ role, text, meta, isError });
+            renderChatLog(false);
+        }
+
+        syncAiConfigUi();
+
+        aiProviderSel?.addEventListener('change', () => {
+            const p = AI.AI_PROVIDERS[aiProviderSel.value] || AI.AI_PROVIDERS.local;
+            if (aiModelInp) aiModelInp.value = p.defaultModel;
+            if (aiBaseUrlInp) aiBaseUrlInp.value = p.defaultUrl;
+            if (aiKeyRow) aiKeyRow.style.display = p.needsKey ? 'block' : 'none';
+            if (aiBaseUrlRow) aiBaseUrlRow.style.display = (p.id === 'openai' || p.id === 'ollama') ? 'block' : 'none';
+        });
+
+        document.getElementById('aiConfigToggleBtn')?.addEventListener('click', () => {
+            aiConfigPanel?.classList.toggle('hidden');
+            syncAiConfigUi();
+        });
+
+        document.getElementById('aiConfigSaveBtn')?.addEventListener('click', () => {
+            AI.saveAiBotConfig({
+                provider: aiProviderSel?.value,
+                apiKey: aiKeyInp?.value,
+                model: aiModelInp?.value,
+                baseUrl: aiBaseUrlInp?.value
+            });
+            syncAiConfigUi();
+            aiConfigPanel?.classList.add('hidden');
+            bridge.showToast(`AI Bot connected to ${AI.AI_PROVIDERS[AI.getAiBotConfig().provider].label}!`, 'success');
+        });
+
+        document.getElementById('aiConfigClearBtn')?.addEventListener('click', () => {
+            AI.saveAiBotConfig({ provider: 'local', apiKey: '', model: 'deterministic', baseUrl: '' });
+            syncAiConfigUi();
+            bridge.showToast('Cleared API key and switched to Local Engine.', 'info');
+        });
+
+        document.getElementById('aiClearChatBtn')?.addEventListener('click', () => {
+            aiChatHistory.length = 0;
+            renderChatLog(false);
+        });
+
         document.getElementById('aiAssistantToggleBtn')?.addEventListener('click', () => {
             const wasHidden = aiDrawer.classList.toggle('hidden');
+            syncAiConfigUi();
             if (!wasHidden && aiChatHistory.length === 0) {
                 const roleId = localStorage.getItem(KEYS.TARGET_ROLE) || 'software-developer';
-                appendAiMsg('assistant', AI.generateConversationalGuidance('hello', bridge.getData(), DATA.CAREER_ROLES[roleId]));
+                appendAiMsg('assistant', AI.generateConversationalGuidance('hello', bridge.getData(), DATA.CAREER_ROLES[roleId]), 'Ready');
             }
         });
         document.getElementById('closeAiDrawerBtn')?.addEventListener('click', () => aiDrawer.classList.add('hidden'));
 
         async function submitAiPrompt(text) {
             const clean = String(text || '').trim();
-            if (!clean) return;
-            appendAiMsg('user', clean);
+            if (!clean || isAiBusy) return;
             const roleId = localStorage.getItem(KEYS.TARGET_ROLE) || 'software-developer';
             const data = bridge.getData();
-            let reply = null;
-            if (aiConfigured) {
-                const serverRes = await AI.callOptionalServerAi('career_chat', { message: clean, resume: data, targetRole: roleId });
-                if (serverRes && serverRes.reply) reply = serverRes.reply;
+            const sendBtn = document.getElementById('aiSendBtn');
+
+            appendAiMsg('user', clean);
+            isAiBusy = true;
+            if (sendBtn) sendBtn.disabled = true;
+            renderChatLog(true);
+
+            try {
+                const res = await AI.askRealAiBot({
+                    message: clean,
+                    history: aiChatHistory.slice(0, -1),
+                    resumeData: data,
+                    targetRoleObj: DATA.CAREER_ROLES[roleId],
+                    jdText: lastJdResult ? lastJdResult.rawJd : '',
+                    serverAiConfigured: aiConfigured
+                });
+                if (res.ok) {
+                    appendAiMsg('assistant', res.reply, `Source: ${res.providerUsed}`);
+                } else {
+                    appendAiMsg('assistant', `${res.error}\n\nFallback note: Switch Provider to "Built-in Local Engine" anytime for instant offline analysis.`, res.providerUsed, true);
+                }
+            } finally {
+                isAiBusy = false;
+                if (sendBtn) sendBtn.disabled = false;
             }
-            if (!reply) {
-                reply = AI.generateConversationalGuidance(clean, data, DATA.CAREER_ROLES[roleId]);
-            }
-            appendAiMsg('assistant', reply);
         }
 
         document.getElementById('aiChatForm')?.addEventListener('submit', e => {
@@ -211,8 +312,16 @@
             if (chip) submitAiPrompt(chip.dataset.aiPrompt);
         });
 
-        // Probe backend availability silently
-        async function refreshBackendStatus() {
+        // Probe optional Flask backend only on non-static hosts (prevents noisy 404s on github.io)
+        async function refreshBackendStatus(forceProbe = false) {
+            const host = global.location && global.location.hostname ? global.location.hostname : '';
+            const proto = global.location && global.location.protocol ? global.location.protocol : '';
+            const isStaticHost = proto === 'file:' || host.endsWith('.github.io');
+            if (isStaticHost && !forceProbe) {
+                backendOnline = false;
+                syncAiConfigUi();
+                return;
+            }
             try {
                 const h = await fetch('/api/health');
                 if (h.ok) {
@@ -232,6 +341,7 @@
                             : `<span class="sidebar-label truncate"><i class="fas fa-database text-emerald-500 mr-1"></i>${backendOnline ? 'Server Ready' : 'Local-First'}</span><button type="button" data-view="settings" class="text-[10px] font-bold text-indigo-600 hover:underline shrink-0">Sync</button>`;
                     }
                 }
+                syncAiConfigUi();
             } catch (_) {
                 backendOnline = false;
             }
@@ -495,10 +605,29 @@
                     </div>
                 `;
 
-                document.getElementById('runSmartBulletBtn')?.addEventListener('click', () => {
+                document.getElementById('runSmartBulletBtn')?.addEventListener('click', async () => {
+                    const btn = document.getElementById('runSmartBulletBtn');
+                    const outEl = document.getElementById('smartBulletText');
                     const txt = document.getElementById('smartBulletRawInput').value;
                     const sty = document.getElementById('bulletStyleSelect').value;
-                    document.getElementById('smartBulletText').textContent = AI.rewriteBulletSafely(txt, sty);
+                    const cfg = AI.getAiBotConfig();
+                    if (cfg.provider !== 'local' || aiConfigured) {
+                        btn.disabled = true;
+                        btn.textContent = 'Rewriting...';
+                        const res = await AI.askRealAiBot({
+                            action: 'bullet_rewrite',
+                            message: `Rewrite this single resume bullet in a "${sty}" style without inventing metrics or unverified claims. Return ONLY the improved sentence:\n\n${txt}`,
+                            resumeData: bridge.getData(),
+                            serverAiConfigured: aiConfigured
+                        });
+                        btn.disabled = false;
+                        btn.textContent = 'Rewrite Bullet';
+                        if (res.ok && res.reply) {
+                            outEl.textContent = res.reply.replace(/^[-*•"\s]+|["\s]+$/g, '');
+                            return;
+                        }
+                    }
+                    outEl.textContent = AI.rewriteBulletSafely(txt, sty);
                 });
                 document.getElementById('copySmartBulletBtn')?.addEventListener('click', () => {
                     navigator.clipboard?.writeText(document.getElementById('smartBulletText').textContent);

@@ -1,14 +1,14 @@
-const CACHE_NAME = 'modern-resume-studio-v4';
+const CACHE_NAME = 'modern-resume-studio-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './resume-editor.html',
   './redirect.html',
-  './css/main.css?v=34',
+  './css/main.css?v=35',
   './js/career-data.js?v=3',
-  './js/ai-engine.js?v=3',
+  './js/ai-engine.js?v=4',
   './js/exporter-docx.js?v=3',
-  './js/platform-views.js?v=3',
+  './js/platform-views.js?v=4',
   './favicon.svg',
   './manifest.json'
 ];

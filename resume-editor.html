@@ -16,10 +16,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <script src="js/career-data.js?v=3"></script>
-    <script src="js/ai-engine.js?v=3"></script>
+    <script src="js/ai-engine.js?v=4"></script>
     <script src="js/exporter-docx.js?v=3"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=34">
+    <link rel="stylesheet" href="css/main.css?v=35">
 </head>
 <body class="min-h-screen bg-slate-50 lg:overflow-hidden">
     <div class="max-w-[1760px] mx-auto px-3 md:px-4 py-2.5 lg:py-3 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
@@ -862,36 +862,75 @@
     </div>
 
     <!-- Floating Conversational AI Career Assistant -->
-    <button type="button" id="aiAssistantToggleBtn" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold shadow-xl hover:brightness-110 transition flex items-center gap-2" title="Open AI Career Assistant">
+    <button type="button" id="aiAssistantToggleBtn" class="fixed bottom-4 right-5 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold shadow-xl hover:brightness-110 transition flex items-center gap-2" title="Open Real AI Career Bot">
         <i class="fas fa-robot"></i>
-        <span class="hidden sm:inline">Career Assistant</span>
+        <span class="hidden sm:inline">AI Career Bot</span>
     </button>
 
-    <aside id="aiAssistantDrawer" class="hidden fixed bottom-16 right-5 z-50 w-[92vw] max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden" style="height: 480px;" aria-label="AI Career Assistant chat">
-        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-indigo-300 text-xs"><i class="fas fa-robot"></i></span>
-                <div>
-                    <div class="text-xs font-bold leading-tight">AI Career Assistant</div>
-                    <div class="text-[10px] text-slate-400 leading-tight">Reads your live resume • Zero fabrication</div>
+    <aside id="aiAssistantDrawer" class="hidden fixed bottom-16 right-5 z-50 w-[92vw] max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden" style="height: 520px;" aria-label="AI Career Assistant chat">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-indigo-300 text-xs shrink-0"><i class="fas fa-robot"></i></span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold leading-tight truncate">AI Career Bot</div>
+                    <div id="aiProviderBadge" class="text-[10px] text-emerald-300 font-semibold leading-tight truncate">Built-in Local Engine</div>
                 </div>
             </div>
-            <button type="button" id="closeAiDrawerBtn" class="text-slate-400 hover:text-white text-sm p-1" aria-label="Close Career Assistant"><i class="fas fa-times"></i></button>
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="aiConfigToggleBtn" class="text-slate-300 hover:text-white text-xs px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition" title="Connect Gemini, Groq, OpenAI or Ollama"><i class="fas fa-sliders mr-1"></i>Connect AI</button>
+                <button type="button" id="aiClearChatBtn" class="text-slate-400 hover:text-white text-xs p-1.5" title="Clear conversation" aria-label="Clear chat"><i class="fas fa-trash-can"></i></button>
+                <button type="button" id="closeAiDrawerBtn" class="text-slate-400 hover:text-white text-sm p-1" aria-label="Close Career Assistant"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div id="aiConfigPanel" class="hidden p-3 bg-slate-50 border-b border-slate-200 space-y-2 text-xs shrink-0">
+            <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">Real AI Provider Setup</span>
+                <span class="text-[10px] text-slate-500">Key stays in your browser only</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label for="aiProviderSelect" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Provider</label>
+                    <select id="aiProviderSelect" class="form-input text-[11px] py-1 px-2">
+                        <option value="local">Built-in Local Engine</option>
+                        <option value="gemini">Google Gemini (Free Key)</option>
+                        <option value="groq">Groq Cloud (Free Key)</option>
+                        <option value="openai">OpenAI / Custom API</option>
+                        <option value="ollama">Local Ollama (No Key)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="aiModelInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Model</label>
+                    <input type="text" id="aiModelInput" class="form-input text-[11px] py-1 px-2" placeholder="gemini-2.5-flash">
+                </div>
+            </div>
+            <div id="aiKeyRow">
+                <label for="aiApiKeyInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">API Key (never uploaded or committed)</label>
+                <input type="password" id="aiApiKeyInput" autocomplete="off" class="form-input text-[11px] py-1 px-2" placeholder="Paste Gemini / Groq / OpenAI key...">
+            </div>
+            <div id="aiBaseUrlRow" class="hidden">
+                <label for="aiBaseUrlInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Base URL</label>
+                <input type="text" id="aiBaseUrlInput" class="form-input text-[11px] py-1 px-2" placeholder="https://api.openai.com/v1">
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button type="button" id="aiConfigClearBtn" class="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-600 text-[11px] font-semibold hover:bg-slate-100">Reset Local</button>
+                <button type="button" id="aiConfigSaveBtn" class="px-3 py-1 rounded bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700">Save &amp; Connect Bot</button>
+            </div>
         </div>
         <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50 text-xs"></div>
-        <div class="px-3 py-1.5 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
-            <button type="button" data-ai-prompt="Review my resume" class="ai-quick-chip px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold hover:bg-indigo-100">Review Resume</button>
-            <button type="button" data-ai-prompt="What skills am I missing?" class="ai-quick-chip px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold hover:bg-emerald-100">Skill Gaps</button>
-            <button type="button" data-ai-prompt="How should I prep for interviews?" class="ai-quick-chip px-2 py-1 rounded-full bg-purple-50 text-purple-700 text-[10px] font-semibold hover:bg-purple-100">Interview Prep</button>
+        <div class="px-3 py-1.5 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" data-ai-prompt="Review my resume and list top 3 concrete fixes without inventing facts" class="ai-quick-chip px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold hover:bg-indigo-100">Review Resume</button>
+            <button type="button" data-ai-prompt="What core skills am I missing for my target role?" class="ai-quick-chip px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold hover:bg-emerald-100">Skill Gaps</button>
+            <button type="button" data-ai-prompt="Draft 2 honest interview STAR story outlines based only on my resume projects and work" class="ai-quick-chip px-2 py-1 rounded-full bg-purple-50 text-purple-700 text-[10px] font-semibold hover:bg-purple-100">Interview Stories</button>
+            <button type="button" data-ai-prompt="Write a 3-sentence professional summary tailored to my background" class="ai-quick-chip px-2 py-1 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold hover:bg-sky-100">Tailor Summary</button>
         </div>
-        <form id="aiChatForm" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
-            <input type="text" id="aiChatInput" class="form-input text-xs py-1.5" placeholder="Ask about your resume, gaps, or role...">
-            <button type="submit" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-xs font-semibold shrink-0"><i class="fas fa-paper-plane"></i></button>
+        <form id="aiChatForm" class="p-2.5 bg-white border-t border-slate-200 flex gap-2 shrink-0">
+            <input type="text" id="aiChatInput" class="form-input text-xs py-1.5" placeholder="Ask AI Bot to review bullets, gaps, or coach...">
+            <button type="submit" id="aiSendBtn" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-xs font-semibold shrink-0"><i class="fas fa-paper-plane"></i></button>
         </form>
     </aside>
 
     <!-- Toast Container -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toastContainer" class="fixed bottom-16 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Modals -->
     <!-- ATS Score Modal -->
@@ -6329,6 +6368,6 @@
             }
         });
     </script>
-    <script src="js/platform-views.js?v=3"></script>
+    <script src="js/platform-views.js?v=4"></script>
 </body>
 </html>
