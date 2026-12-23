@@ -3199,3 +3199,89 @@ body.dark-editor #refreshInterviewPrepBtn {
     border-color: rgba(129, 140, 248, 0.35) !important;
     color: #c7d2fe !important;
 }
+
+/* ==========================================================================
+   Career Platform 2.0 Sidebar, Layout Toggles & Dark Surfaces
+   ========================================================================== */
+.resume-preview.center-header .header {
+    text-align: center;
+}
+
+.resume-preview.center-header .header > div {
+    justify-content: center;
+}
+
+.resume-preview.hide-contact-icons .contact-info i {
+    display: none;
+}
+
+#appSidebar.sidebar-collapsed {
+    width: 3.75rem;
+}
+
+#appSidebar.sidebar-collapsed .sidebar-label {
+    display: none;
+}
+
+#appSidebar.sidebar-collapsed .sidebar-nav-btn {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+#appSidebar.mobile-drawer-open {
+    display: flex !important;
+    position: fixed;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: 15.5rem;
+}
+
+body.dark-editor #appSidebar,
+body.dark-editor #aiAssistantDrawer,
+body.dark-editor #platformViewContainer .platform-card {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #appSidebar .sidebar-nav-btn:not(.active) {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #appSidebar .sidebar-nav-btn:not(.active):hover {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+body.dark-editor #platformViewContainer .bg-white,
+body.dark-editor #aiChatMessages {
+    background-color: #0f172a !important;
+    border-color: #1f2937 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #platformViewContainer .bg-slate-50 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-editor #platformViewContainer .text-slate-800,
+body.dark-editor #platformViewContainer .text-slate-900 {
+    color: #f8fafc !important;
+}
+
+body.dark-editor #platformViewContainer .text-slate-500,
+body.dark-editor #platformViewContainer .text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+body.dark-editor #platformViewContainer input,
+body.dark-editor #platformViewContainer select,
+body.dark-editor #platformViewContainer textarea,
+body.dark-editor #aiChatInput {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}

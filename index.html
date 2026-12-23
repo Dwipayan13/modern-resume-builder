@@ -11,7 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=32">
+    <link rel="stylesheet" href="css/main.css?v=33">
     <style>
         html {
             scroll-behavior: smooth;
@@ -92,15 +92,17 @@
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600" aria-label="Landing sections">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Landing sections">
                 <a href="#templates" class="hover:text-indigo-600 transition">Templates</a>
                 <a href="#features" class="hover:text-indigo-600 transition">Features</a>
-                <a href="#workflow" class="hover:text-indigo-600 transition">How It Works</a>
+                <a href="#ai-platform" class="hover:text-indigo-600 transition">Career Suite</a>
+                <a href="#pricing" class="hover:text-indigo-600 transition">Plans</a>
+                <a href="#faq" class="hover:text-indigo-600 transition">FAQ</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
-                <a href="#templates" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
-                    Browse Styles
+                <a href="resume-editor.html?view=dashboard" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+                    Dashboard
                 </a>
                 <a href="resume-editor.html" class="btn-gradient px-4 py-2 text-white rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
                     <span>Open Editor</span>
@@ -367,6 +369,108 @@
                         <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>100% free Vector PDF export, Contact QR code &amp; portable .json saves</span></li>
                     </ul>
                 </div>
+            </div>
+        </section>
+
+        <!-- Career Platform 2.0 AI & Workspace Suite -->
+        <section id="ai-platform" class="mb-20" aria-labelledby="aiPlatformHeading">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="px-3 py-1 bg-emerald-50 border border-emerald-200/70 text-emerald-700 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">14 Integrated Career Modules</span>
+                <h2 id="aiPlatformHeading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">Built for Your Entire Job Search</h2>
+                <p class="text-slate-500 text-sm md:text-base">Launch directly into any workspace tool — from honest bullet upgrades and JD matching to interview practice and application tracking.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="resume-editor.html?view=doctor" class="glass-card p-5 rounded-2xl block group">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3"><i class="fas fa-stethoscope"></i></div>
+                    <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 transition text-sm">AI Resume Doctor</h3>
+                    <p class="text-xs text-slate-500 mt-1">Fix typos, weak verbs &amp; passive phrasing with 1-click honest rewrites — zero fabricated metrics.</p>
+                </a>
+                <a href="resume-editor.html?view=matcher" class="glass-card p-5 rounded-2xl block group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 transition text-sm">Job Description Matcher</h3>
+                    <p class="text-xs text-slate-500 mt-1">Extract required vs. preferred skills, uncover honest gaps, and inspect transparent ATS parser readiness.</p>
+                </a>
+                <a href="resume-editor.html?view=interview" class="glass-card p-5 rounded-2xl block group">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3"><i class="fas fa-microphone-lines"></i></div>
+                    <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 transition text-sm">Mock Interview &amp; Quizzes</h3>
+                    <p class="text-xs text-slate-500 mt-1">Timed STAR &amp; coding practice across 14 categories plus verified technical skill assessments.</p>
+                </a>
+                <a href="resume-editor.html?view=tracker" class="glass-card p-5 rounded-2xl block group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i class="fas fa-kanban"></i></div>
+                    <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 transition text-sm">Tracker, Portfolio &amp; Analytics</h3>
+                    <p class="text-xs text-slate-500 mt-1">Kanban/Calendar CRM across 9 statuses, Word (.docx) export, portfolio generator &amp; real funnel metrics.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Transparent Plans Architecture -->
+        <section id="pricing" class="mb-20" aria-labelledby="pricingHeading">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="px-3 py-1 bg-indigo-50 border border-indigo-200/70 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">Honest Pricing &amp; Architecture</span>
+                <h2 id="pricingHeading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">100% Free Local Studio + Open Cloud Mode</h2>
+                <p class="text-slate-500 text-sm md:text-base">Every core tool runs free in your browser right now. No hidden checkout walls or fake subscriptions.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white border-2 border-indigo-500 rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between"><span class="text-sm font-extrabold text-slate-900">Free Local Studio</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Live Now</span></div>
+                        <div class="text-3xl font-black text-slate-900 mt-2">$0 <span class="text-xs font-medium text-slate-500">forever</span></div>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li><i class="fas fa-check text-emerald-500 mr-1.5"></i>All 32 Resume Styles &amp; Live A4 Fit</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-1.5"></i>Vector PDF, Word (.docx), PNG &amp; HTML Export</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-1.5"></i>Local AI Resume Doctor, JD Matcher &amp; Quizzes</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-1.5"></i>Job Tracker CRM, Cover Letters &amp; .json Backups</li>
+                        </ul>
+                    </div>
+                    <a href="resume-editor.html" class="mt-5 block text-center px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">Start Using Free</a>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between"><span class="text-sm font-extrabold text-slate-900">Self-Hosted Pro Cloud</span><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Open Flask Backend</span></div>
+                        <div class="text-3xl font-black text-slate-900 mt-2">BYO <span class="text-xs font-medium text-slate-500">Flask + SQLite</span></div>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li><i class="fas fa-check text-indigo-500 mr-1.5"></i>PBKDF2 User Auth &amp; CSRF Protection</li>
+                            <li><i class="fas fa-check text-indigo-500 mr-1.5"></i>SQLite Cross-Device Resume &amp; App Sync</li>
+                            <li><i class="fas fa-check text-indigo-500 mr-1.5"></i>Server-Side <code>OPENAI_API_KEY</code> Proxy (Keys stay off client)</li>
+                            <li><i class="fas fa-check text-indigo-500 mr-1.5"></i>Full Account Export &amp; One-Click Deletion</li>
+                        </ul>
+                    </div>
+                    <a href="resume-editor.html?view=settings" class="mt-5 block text-center px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">Configure Sync</a>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between"><span class="text-sm font-extrabold text-slate-900">Managed Team / Billing</span><span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Roadmap</span></div>
+                        <div class="text-3xl font-black text-slate-900 mt-2">Custom <span class="text-xs font-medium text-slate-500">self-deployable</span></div>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li><i class="fas fa-circle-info text-slate-400 mr-1.5"></i>Architecture includes user plan tiering &amp; admin overview API</li>
+                            <li><i class="fas fa-circle-info text-slate-400 mr-1.5"></i>No live credit-card billing is enabled on this public GitHub Pages demo</li>
+                            <li><i class="fas fa-circle-info text-slate-400 mr-1.5"></i>100% honest transparency: nothing paywalled locally</li>
+                        </ul>
+                    </div>
+                    <a href="resume-editor.html?view=help" class="mt-5 block text-center px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">View Docs</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section id="faq" class="mb-20" aria-labelledby="faqHeading">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 id="faqHeading" class="text-3xl font-extrabold text-slate-900 mb-2">Frequently Asked Questions</h2>
+                <p class="text-slate-500 text-sm">Clear answers on privacy, ATS reality, exports, and AI honesty.</p>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-3">
+                <details class="bg-white border border-slate-200 rounded-xl p-4" open>
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer">Does the AI invent experience or fake numbers on my resume?</summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">No. Both the built-in deterministic Resume Doctor and optional backend LLM prompts strictly improve phrasing and structure using only the facts you entered. Where measurable outcomes could strengthen a bullet, we highlight the prompt so you can supply your own verified metrics.</p>
+                </details>
+                <details class="bg-white border border-slate-200 rounded-xl p-4">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer">Does a high ATS score guarantee getting shortlisted?</summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">No tool can guarantee an ATS pass because different employers configure Greenhouse, Lever, Workday, or iCIMS with unique filters and human review criteria. Our ATS Readiness check verifies clean headings, selectable text, contact extraction, and keyword alignment transparently.</p>
+                </details>
+                <details class="bg-white border border-slate-200 rounded-xl p-4">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer">What export formats are included and do they work on Hindi / Bengali resumes?</summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">You can export Vector PDF (Ctrl+P selectable text), Canvas PDF, editable Microsoft Word (.docx), high-res PNG, standalone Portfolio HTML, and portable .json backups. Both Hindi (Devanagari) and Bengali Noto fonts are loaded for multilingual resumes and UI.</p>
+                </details>
             </div>
         </section>
 

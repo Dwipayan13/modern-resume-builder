@@ -8,31 +8,42 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4f46e5">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="js/career-data.js?v=2"></script>
+    <script src="js/ai-engine.js?v=2"></script>
+    <script src="js/exporter-docx.js?v=2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=32">
+    <link rel="stylesheet" href="css/main.css?v=33">
 </head>
 <body class="min-h-screen bg-slate-50 lg:overflow-hidden">
-    <div class="max-w-[1600px] mx-auto px-3 md:px-4 py-2.5 lg:py-3 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
+    <div class="max-w-[1760px] mx-auto px-3 md:px-4 py-2.5 lg:py-3 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
         <!-- Action Header Toolbar -->
         <header id="appHeader" class="mb-3 bg-white/95 rounded-xl shadow-sm border border-slate-200 px-3.5 py-2.5 shrink-0 z-40 backdrop-blur-md">
             <div class="flex flex-col md:flex-row justify-between items-center gap-2.5 md:gap-3">
-                <a href="index.html" class="flex items-center gap-2.5 text-slate-800 hover:text-indigo-600 transition self-start md:self-auto shrink-0 group" title="Back to Home">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-sm shrink-0 relative">
-                        <i class="fas fa-file-invoice text-white text-base group-hover:opacity-0 transition-opacity"></i>
-                        <i class="fas fa-arrow-left text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity absolute"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-base md:text-lg font-bold tracking-tight text-slate-800 leading-tight">Modern Resume Builder</h1>
-                        <p class="text-[11px] text-slate-500 font-medium leading-tight">Auto-saved locally • Click logo for Home</p>
-                    </div>
-                </a>
+                <div class="flex items-center gap-2.5 self-start md:self-auto shrink-0">
+                    <button type="button" id="mobileSidebarBtn" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 flex items-center justify-center transition" aria-label="Open platform navigation">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="index.html" class="flex items-center gap-2.5 text-slate-800 hover:text-indigo-600 transition group" title="Back to Home">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-sm shrink-0 relative">
+                            <i class="fas fa-file-invoice text-white text-base group-hover:opacity-0 transition-opacity"></i>
+                            <i class="fas fa-arrow-left text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity absolute"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-base md:text-lg font-bold tracking-tight text-slate-800 leading-tight flex items-center gap-2">
+                                <span>Modern Resume Studio</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/80 hidden sm:inline">2.0</span>
+                            </h1>
+                            <p class="text-[11px] text-slate-500 font-medium leading-tight">Auto-saved locally • AI Career Platform</p>
+                        </div>
+                    </a>
+                </div>
                 <div class="flex flex-wrap items-center justify-end gap-2 w-full md:w-auto">
                     <button type="button" id="themeToggleBtn" class="toolbar-ghost-btn w-8 h-8 border border-slate-200 bg-white text-slate-600 rounded-lg hover:bg-slate-100 transition flex items-center justify-center text-xs font-medium" title="Toggle Editor Dark Mode" aria-label="Toggle dark mode">
                         <i class="fas fa-moon" id="themeToggleIcon"></i>
@@ -165,6 +176,13 @@
                                     <div class="text-[11px] text-slate-500">Best for strict ATS parsers (Ctrl+P)</div>
                                 </div>
                             </button>
+                            <button type="button" id="downloadDocxBtn" class="w-full text-left px-3 py-2 hover:bg-slate-50 transition flex items-start gap-2.5">
+                                <i class="fas fa-file-word text-blue-600 mt-0.5"></i>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800">Microsoft Word (.docx)</div>
+                                    <div class="text-[11px] text-slate-500">Editable OpenXML ATS document</div>
+                                </div>
+                            </button>
                             <button type="button" id="downloadPngBtn" class="w-full text-left px-3 py-2 hover:bg-slate-50 transition flex items-start gap-2.5">
                                 <i class="fas fa-image text-emerald-500 mt-0.5"></i>
                                 <div>
@@ -193,10 +211,80 @@
             </div>
         </header>
 
-        <!-- Main Split Container -->
-        <div class="flex-1 min-h-0 flex flex-col lg:flex-row gap-4 items-stretch">
-            <!-- Form section -->
-            <section id="formSection" class="w-full lg:w-1/2 lg:h-full bg-white rounded-xl border border-slate-200 p-4 md:p-5 shadow-sm flex flex-col lg:overflow-hidden">
+        <!-- SaaS Platform Shell: 14-Module Sidebar + Workspace -->
+        <div id="workspaceShell" class="flex-1 min-h-0 flex gap-3.5 items-stretch relative">
+            <div id="mobileSidebarBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 lg:hidden"></div>
+
+            <!-- 14-Item Platform Sidebar -->
+            <aside id="appSidebar" class="hidden lg:flex flex-col w-56 shrink-0 bg-white border border-slate-200 rounded-xl shadow-sm p-2.5 z-50 lg:z-20 transition-all duration-200" aria-label="Career platform modules">
+                <div class="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-slate-100">
+                    <span class="sidebar-label text-[10px] font-bold uppercase tracking-wider text-slate-400">Workspace</span>
+                    <button type="button" id="sidebarCollapseBtn" class="w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 hidden lg:flex items-center justify-center transition text-xs" title="Collapse/Expand sidebar" aria-label="Toggle sidebar width">
+                        <i class="fas fa-angles-left"></i>
+                    </button>
+                    <button type="button" id="mobileSidebarCloseBtn" class="w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 lg:hidden flex items-center justify-center text-xs" aria-label="Close sidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav id="sidebarNavList" class="flex-1 overflow-y-auto space-y-0.5 pr-0.5 custom-scrollbar">
+                    <button type="button" data-view="dashboard" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-gauge-high w-4 text-center text-indigo-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.dashboard">Dashboard</span>
+                    </button>
+                    <button type="button" data-view="resumes" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-folder-tree w-4 text-center text-sky-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.resumes">My Resumes</span>
+                    </button>
+                    <button type="button" data-view="builder" class="sidebar-nav-btn active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition text-left">
+                        <i class="fas fa-pen-ruler w-4 text-center shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.builder">Resume Builder</span>
+                    </button>
+                    <button type="button" data-view="doctor" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-stethoscope w-4 text-center text-rose-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.doctor">AI Resume Doctor</span>
+                    </button>
+                    <button type="button" data-view="matcher" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-bullseye w-4 text-center text-emerald-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.matcher">JD Matcher</span>
+                    </button>
+                    <button type="button" data-view="cover-letter" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-envelope-open-text w-4 text-center text-sky-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.coverLetter">Cover Letter Studio</span>
+                    </button>
+                    <button type="button" data-view="interview" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-microphone-lines w-4 text-center text-purple-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.interview">AI Mock Interview</span>
+                    </button>
+                    <button type="button" data-view="gaps" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-road w-4 text-center text-amber-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.gaps">Career Gap Analyzer</span>
+                    </button>
+                    <button type="button" data-view="quiz" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-graduation-cap w-4 text-center text-teal-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.quiz">Skill Assessment</span>
+                    </button>
+                    <button type="button" data-view="portfolio" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-globe w-4 text-center text-cyan-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.portfolio">Portfolio Generator</span>
+                    </button>
+                    <button type="button" data-view="tracker" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-kanban w-4 text-center text-orange-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.tracker">Job Tracker</span>
+                    </button>
+                    <button type="button" data-view="analytics" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-chart-column w-4 text-center text-violet-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.analytics">Career Analytics</span>
+                    </button>
+                    <div class="my-1.5 border-t border-slate-100"></div>
+                    <button type="button" data-view="settings" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-gear w-4 text-center text-slate-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.settings">Settings</span>
+                    </button>
+                    <button type="button" data-view="help" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+                        <i class="fas fa-circle-question w-4 text-center text-slate-500 shrink-0"></i><span class="sidebar-label truncate" data-i18n="nav.help">Help &amp; Support</span>
+                    </button>
+                </nav>
+                <div class="pt-2 mt-1 border-t border-slate-100 px-1">
+                    <div id="sidebarAccountChip" class="text-[11px] text-slate-500 flex items-center justify-between gap-1.5">
+                        <span class="sidebar-label truncate"><i class="fas fa-database text-emerald-500 mr-1"></i>Local-First</span>
+                        <button type="button" data-view="settings" class="sidebar-nav-chip text-[10px] font-bold text-indigo-600 hover:underline shrink-0">Sync</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Active Workspace Stage -->
+            <div id="workspaceMainArea" class="flex-1 min-w-0 flex flex-col min-h-0">
+                <!-- Module 3: Original Live Resume Builder (Active by Default) -->
+                <div id="builderWorkspace" class="flex-1 min-h-0 flex flex-col lg:flex-row gap-4 items-stretch">
+                    <!-- Form section -->
+                    <section id="formSection" class="w-full lg:w-1/2 lg:h-full bg-white rounded-xl border border-slate-200 p-4 md:p-5 shadow-sm flex flex-col lg:overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
                     <div class="flex items-center gap-2">
                         <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -616,6 +704,22 @@
                                             <button type="button" data-density="airy" class="layout-density-btn px-2 py-1 rounded-md text-[11px] font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">Airy</button>
                                         </div>
                                     </div>
+                                    <div>
+                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1 flex justify-between">
+                                            <span>Page Margins</span><span id="customMarginVal">Auto</span>
+                                        </span>
+                                        <input type="range" id="customMarginRange" min="16" max="54" step="2" value="36" class="w-full accent-indigo-600">
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                                        <label class="flex items-center justify-between text-xs font-semibold text-slate-700 cursor-pointer">
+                                            <span>Center Header Layout</span>
+                                            <input type="checkbox" id="centerHeaderToggle" class="accent-indigo-600 rounded">
+                                        </label>
+                                        <label class="flex items-center justify-between text-xs font-semibold text-slate-700 cursor-pointer">
+                                            <span>Minimal Text-Only Contact (No Icons)</span>
+                                            <input type="checkbox" id="hideIconsToggle" class="accent-indigo-600 rounded">
+                                        </label>
+                                    </div>
                                     <div class="pt-2 border-t border-slate-100 space-y-1.5">
                                         <button type="button" id="skimTestBtn" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-between transition" aria-pressed="false">
                                             <span><i class="fas fa-eye text-amber-500 mr-1.5"></i>6s Recruiter Skim Test</span>
@@ -749,8 +853,44 @@
                     </div>
                 </div>
             </section>
+                </div>
+
+                <!-- Dynamic Platform Views Container (Modules 1,2,4..14) -->
+                <div id="platformViewContainer" class="hidden flex-1 min-h-0 overflow-y-auto pr-0.5 custom-scrollbar">
+                    <!-- Rendered dynamically by js/platform-views.js -->
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- Floating Conversational AI Career Assistant -->
+    <button type="button" id="aiAssistantToggleBtn" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold shadow-xl hover:brightness-110 transition flex items-center gap-2" title="Open AI Career Assistant">
+        <i class="fas fa-robot"></i>
+        <span class="hidden sm:inline">Career Assistant</span>
+    </button>
+
+    <aside id="aiAssistantDrawer" class="hidden fixed bottom-16 right-5 z-50 w-[92vw] max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden" style="height: 480px;" aria-label="AI Career Assistant chat">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-indigo-300 text-xs"><i class="fas fa-robot"></i></span>
+                <div>
+                    <div class="text-xs font-bold leading-tight">AI Career Assistant</div>
+                    <div class="text-[10px] text-slate-400 leading-tight">Reads your live resume • Zero fabrication</div>
+                </div>
+            </div>
+            <button type="button" id="closeAiDrawerBtn" class="text-slate-400 hover:text-white text-sm p-1" aria-label="Close Career Assistant"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50 text-xs"></div>
+        <div class="px-3 py-1.5 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+            <button type="button" data-ai-prompt="Review my resume" class="ai-quick-chip px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold hover:bg-indigo-100">Review Resume</button>
+            <button type="button" data-ai-prompt="What skills am I missing?" class="ai-quick-chip px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold hover:bg-emerald-100">Skill Gaps</button>
+            <button type="button" data-ai-prompt="How should I prep for interviews?" class="ai-quick-chip px-2 py-1 rounded-full bg-purple-50 text-purple-700 text-[10px] font-semibold hover:bg-purple-100">Interview Prep</button>
+        </div>
+        <form id="aiChatForm" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+            <input type="text" id="aiChatInput" class="form-input text-xs py-1.5" placeholder="Ask about your resume, gaps, or role...">
+            <button type="submit" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-xs font-semibold shrink-0"><i class="fas fa-paper-plane"></i></button>
+        </form>
+    </aside>
 
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -934,6 +1074,9 @@
                     <div class="flex items-center gap-2">
                         <button type="button" id="clPrintBtn" class="px-3 py-1.5 border border-indigo-200 bg-white text-indigo-700 rounded-lg hover:bg-indigo-50 transition text-xs font-semibold">
                             <i class="fas fa-print mr-1"></i> Vector PDF
+                        </button>
+                        <button type="button" id="clDownloadDocxBtn" class="px-3 py-1.5 border border-blue-200 bg-white text-blue-700 rounded-lg hover:bg-blue-50 transition text-xs font-semibold">
+                            <i class="fas fa-file-word mr-1"></i> DOCX
                         </button>
                         <button type="button" id="clDownloadPdfBtn" class="px-3.5 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-xs font-semibold shadow-sm">
                             <i class="fas fa-download mr-1"></i> Download PDF
@@ -1934,6 +2077,7 @@
             let currentPageMode = 'single';
             let currentDensity = 'balanced';
             let isPrivacyBlurred = false;
+            let customMarginPx = null;
             const FONT_PAIRINGS = ['font-sans-modern', 'font-serif-editorial', 'font-mono-tech'];
             const DENSITY_PRESETS = {
                 compact: { fontSize: 13, sectionMargin: 13, itemMargin: 9, padding: 26, lineHeight: 1.38 },
@@ -3042,7 +3186,7 @@
                 let fontSize = preset.fontSize;
                 let sectionMargin = preset.sectionMargin;
                 let itemMargin = preset.itemMargin;
-                let padding = preset.padding;
+                let padding = customMarginPx != null ? customMarginPx : preset.padding;
                 let lineHeight = preset.lineHeight;
 
                 function applyVars() {
@@ -6055,6 +6199,113 @@
                 renderAndDownloadCanvas(clone, 'pdf', 'cover_letter', this);
             });
 
+            document.getElementById('clDownloadDocxBtn').addEventListener('click', function() {
+                if (!window.CAREER_DOCX_EXPORTER) {
+                    showToast('DOCX exporter unavailable.', 'error');
+                    return;
+                }
+                const bytes = window.CAREER_DOCX_EXPORTER.generateCoverLetterDocxBytes({
+                    senderName: document.getElementById('fullName').value.trim(),
+                    senderTitle: document.getElementById('jobTitle').value.trim(),
+                    senderContact: [document.getElementById('email').value.trim(), document.getElementById('phone').value.trim()].filter(Boolean).join(' • '),
+                    date: clDate.value.trim(),
+                    recipient: clRecipient.value.trim(),
+                    company: clCompany.value.trim(),
+                    role: clRole.value.trim() || document.getElementById('jobTitle').value.trim(),
+                    body: clBody.value
+                }, currentAccentColor || '#4F46E5');
+                const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${toSafeFileSlug(clCompany.value.trim() || 'cover_letter', 'cover_letter')}.docx`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Cover Letter (.docx) downloaded!', 'success');
+            });
+
+            document.getElementById('downloadDocxBtn').addEventListener('click', function() {
+                exportMenuDropdown.classList.add('hidden');
+                if (!window.CAREER_DOCX_EXPORTER) {
+                    showToast('DOCX exporter unavailable.', 'error');
+                    return;
+                }
+                const data = collectResumeData();
+                const name = data.personalInfo.fullName.trim() || 'resume';
+                const bytes = window.CAREER_DOCX_EXPORTER.generateResumeDocxBytes(data, currentAccentColor || '#4F46E5');
+                const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${toSafeFileSlug(name, 'resume')}.docx`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Resume Word (.docx) downloaded!', 'success');
+            });
+
+            // Layout Customizations (Margins, Header Alignment, Contact Icons)
+            const customMarginRange = document.getElementById('customMarginRange');
+            const customMarginVal = document.getElementById('customMarginVal');
+            if (customMarginRange) {
+                customMarginRange.addEventListener('input', function() {
+                    customMarginPx = Number(this.value);
+                    if (customMarginVal) customMarginVal.textContent = `${customMarginPx}px`;
+                    fitPreviewToA4();
+                    resizePreview();
+                });
+            }
+            const centerHeaderToggle = document.getElementById('centerHeaderToggle');
+            if (centerHeaderToggle) {
+                centerHeaderToggle.addEventListener('change', function() {
+                    document.getElementById('resumePreview').classList.toggle('center-header', this.checked);
+                });
+            }
+            const hideIconsToggle = document.getElementById('hideIconsToggle');
+            if (hideIconsToggle) {
+                hideIconsToggle.addEventListener('change', function() {
+                    document.getElementById('resumePreview').classList.toggle('hide-contact-icons', this.checked);
+                });
+            }
+
+            // Expose clean bridge to modular Career Platform 2.0 views
+            window.ResumeStudioBridge = {
+                getData: () => collectResumeData(),
+                applyData: (d) => {
+                    recordHistorySnapshot();
+                    applyResumeData(d);
+                    scheduleDraftSave();
+                },
+                updatePreview: () => updatePreview(),
+                setStyle: (id) => setResumeStyle(id),
+                applyAccent: (hex) => applyAccentColor(hex),
+                getStyles: () => RESUME_STYLES,
+                getCurrentStyle: () => currentResumeStyle,
+                getAccentColor: () => currentAccentColor,
+                readStorage: (k, fb) => readStorageValue(k, fb),
+                writeStorage: (k, v) => writeStorageValue(k, v),
+                getSavedResumes: () => getSavedResumes(),
+                SAVED_RESUMES_KEY,
+                showToast: (m, t) => showToast(m, t),
+                getLocale: () => currentLocale,
+                setLocale: (loc) => applyHeadingLocale(loc),
+                openStyleModal: () => document.getElementById('openStyleModalBtn').click(),
+                openSavedModal: () => document.getElementById('showSavedResumesBtn').click(),
+                openAtsModal: () => document.getElementById('atsScoreBtn').click(),
+                openImportModal: () => document.getElementById('importTextBtn').click(),
+                openCoverLetterModal: () => document.getElementById('coverLetterBtn').click(),
+                openVersionDiffModal: () => document.getElementById('openVersionDiffBtn').click(),
+                toggleDarkTheme: () => document.getElementById('themeToggleBtn').click(),
+                resizePreview: () => resizePreview()
+            };
+
+            if (typeof window.initCareerPlatformViews === 'function') {
+                window.initCareerPlatformViews(window.ResumeStudioBridge);
+            }
+
             updateLiveMetrics();
             recordHistorySnapshot();
             resizePreview();
@@ -6065,5 +6316,6 @@
             }
         });
     </script>
+    <script src="js/platform-views.js?v=2"></script>
 </body>
 </html>

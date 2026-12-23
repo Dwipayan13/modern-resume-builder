@@ -1,10 +1,14 @@
-const CACHE_NAME = 'modern-resume-studio-v2';
+const CACHE_NAME = 'modern-resume-studio-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './resume-editor.html',
   './redirect.html',
-  './css/main.css?v=32',
+  './css/main.css?v=33',
+  './js/career-data.js?v=2',
+  './js/ai-engine.js?v=2',
+  './js/exporter-docx.js?v=2',
+  './js/platform-views.js?v=2',
   './favicon.svg',
   './manifest.json'
 ];
@@ -26,7 +30,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(event.request, { cache: 'no-cache' })

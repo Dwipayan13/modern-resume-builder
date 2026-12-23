@@ -1,7 +1,7 @@
 {
   "name": "Modern Resume Builder",
   "short_name": "Resume Studio",
-  "description": "Private, ATS-ready resume and cover letter studio with 12 templates, A4 auto-fit, and offline support.",
+  "description": "Private, ATS-ready AI career platform with 32 resume templates, Resume Doctor, JD Matcher, Mock Interviews, Trackers, and A4 PDF/DOCX export.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",

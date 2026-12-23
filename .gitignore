@@ -26,6 +26,11 @@ out/
 .env.local
 .env.*.local
 
+# Databases & local backups
+*.db
+*.sqlite
+*.sqlite3
+
 # Misc
 *.bak
 *.swp
