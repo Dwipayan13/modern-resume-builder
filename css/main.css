@@ -2084,6 +2084,9 @@ body {
         visibility: hidden;
     }
 
+    #workspaceShell,
+    #workspaceMainArea,
+    #builderWorkspace,
     #previewSection,
     #previewContainer,
     #resumePreviewWrapper {
@@ -2097,6 +2100,14 @@ body {
         background: white !important;
         border: none !important;
         box-shadow: none !important;
+    }
+
+    #appSidebar,
+    #platformViewContainer,
+    #mobilePreviewJumpBar,
+    #aiAssistantToggleBtn,
+    #aiAssistantDrawer {
+        display: none !important;
     }
 
     .resume-preview,
@@ -3324,6 +3335,59 @@ body.dark-editor #aiConfigPanel #aiConfigClearBtn {
     background-color: #1e293b !important;
     border-color: #334155 !important;
     color: #cbd5e1 !important;
+}
+
+/* Landing Page Dark Mode (Synced with editorTheme preference) */
+body.dark-landing {
+    background-color: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-landing header {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    border-color: #1f2937 !important;
+}
+
+body.dark-landing .text-slate-900,
+body.dark-landing .text-slate-800 {
+    color: #f8fafc !important;
+}
+
+body.dark-landing .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+
+body.dark-landing .text-slate-600,
+body.dark-landing .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.dark-landing .bg-white,
+body.dark-landing .bg-white\/85,
+body.dark-landing .bg-white\/90,
+body.dark-landing .glass-card,
+body.dark-landing details.bg-white {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+}
+
+body.dark-landing .bg-slate-50 {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+}
+
+body.dark-landing .bg-indigo-50,
+body.dark-landing .bg-purple-50,
+body.dark-landing .bg-emerald-50 {
+    background-color: rgba(79, 70, 229, 0.18) !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+    color: #c7d2fe !important;
+}
+
+body.dark-landing .border-slate-200,
+body.dark-landing .border-slate-200\/80,
+body.dark-landing .border-slate-200\/70 {
+    border-color: #1f2937 !important;
 }
 
 body.dark-editor #aiChatMessages {

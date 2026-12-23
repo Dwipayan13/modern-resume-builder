@@ -62,9 +62,11 @@
         // Interview state
         const interviewState = {
             category: 'Technical',
+            difficulty: 'all',
             idx: 0,
             seconds: 0,
             timerId: null,
+            showReport: false,
             transcript: [],
             recognition: null
         };
@@ -76,7 +78,7 @@
             qIdx: 0,
             score: 0,
             answered: false,
-            seconds: 0,
+            secondsLeft: 45,
             timerId: null,
             questions: []
         };
@@ -112,6 +114,10 @@
             if (activeView === 'interview' && viewId !== 'interview' && interviewState.timerId) {
                 clearInterval(interviewState.timerId);
                 interviewState.timerId = null;
+            }
+            if (activeView === 'quiz' && viewId !== 'quiz' && quizState.timerId) {
+                clearInterval(quizState.timerId);
+                quizState.timerId = null;
             }
             activeView = viewId;
             document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
@@ -850,28 +856,87 @@
 
             if (viewId === 'interview') {
                 const cats = Object.keys(DATA.INTERVIEW_BANK);
-                const list = DATA.INTERVIEW_BANK[interviewState.category] || DATA.INTERVIEW_BANK.Technical;
+                const rawList = DATA.INTERVIEW_BANK[interviewState.category] || DATA.INTERVIEW_BANK.Technical;
+                const filteredList = interviewState.difficulty === 'all'
+                    ? rawList
+                    : rawList.filter(q => q.difficulty === interviewState.difficulty);
+                const list = filteredList.length > 0 ? filteredList : rawList;
                 const currentQ = list[interviewState.idx % list.length];
                 const lastEval = interviewState.transcript[interviewState.transcript.length - 1];
+
+                if (interviewState.showReport) {
+                    if (interviewState.timerId) { clearInterval(interviewState.timerId); interviewState.timerId = null; }
+                    const count = interviewState.transcript.length;
+                    const avgRel = count ? Math.round(interviewState.transcript.reduce((a, t) => a + t.eval.relevance, 0) / count) : 0;
+                    const avgClar = count ? Math.round(interviewState.transcript.reduce((a, t) => a + t.eval.clarity, 0) / count) : 0;
+                    const avgTech = count ? Math.round(interviewState.transcript.reduce((a, t) => a + t.eval.technicalDepth, 0) / count) : 0;
+
+                    platformContainer.innerHTML = `
+                        <div class="space-y-4 pb-6">
+                            <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-xl font-extrabold text-slate-900">Final Mock Interview Session Report</h2>
+                                    <p class="text-xs text-slate-500">${count} question(s) evaluated • Practice rubric feedback only (not a hiring predictor).</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" id="ivResetSessionBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">New Session</button>
+                                    <button type="button" id="ivBackToPracticeBtn" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Back to Questions</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="platform-card bg-white border border-slate-200 rounded-xl p-4 text-center"><div class="text-2xl font-black text-indigo-600">${avgRel}%</div><div class="text-[11px] font-bold text-slate-500">Avg Relevance</div></div>
+                                <div class="platform-card bg-white border border-slate-200 rounded-xl p-4 text-center"><div class="text-2xl font-black text-emerald-600">${avgClar}%</div><div class="text-[11px] font-bold text-slate-500">Avg Clarity</div></div>
+                                <div class="platform-card bg-white border border-slate-200 rounded-xl p-4 text-center"><div class="text-2xl font-black text-purple-600">${avgTech}%</div><div class="text-[11px] font-bold text-slate-500">Avg Technical Depth</div></div>
+                            </div>
+                            <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                                ${count === 0 ? '<p class="text-xs text-slate-400">No questions answered yet in this session.</p>' : interviewState.transcript.map((item, idx) => `
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                                        <div class="font-bold text-slate-800">${idx + 1}. [${escapeHtml(item.category)}] ${escapeHtml(item.q)}</div>
+                                        <div class="text-slate-600 italic">"${escapeHtml(item.answer.slice(0, 260))}${item.answer.length > 260 ? '...' : ''}"</div>
+                                        <div class="font-semibold text-indigo-700">Scores: Relevance ${item.eval.relevance}% • Clarity ${item.eval.clarity}% • Technical ${item.eval.technicalDepth}%</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('ivBackToPracticeBtn')?.addEventListener('click', () => {
+                        interviewState.showReport = false;
+                        renderActivePlatformView('interview');
+                    });
+                    document.getElementById('ivResetSessionBtn')?.addEventListener('click', () => {
+                        interviewState.transcript = [];
+                        interviewState.idx = 0;
+                        interviewState.showReport = false;
+                        renderActivePlatformView('interview');
+                    });
+                    return;
+                }
 
                 platformContainer.innerHTML = `
                     <div class="space-y-4 pb-6">
                         <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-xl font-extrabold text-slate-900">AI Mock Interview Studio (14 Categories)</h2>
-                                <p class="text-xs text-slate-500">One-question-at-a-time timed practice with text or voice input, structured rubric evaluation, and follow-up prompts.</p>
+                                <p class="text-xs text-slate-500">Timed 1-question-at-a-time practice with text/voice answers, follow-up prompts &amp; session report.</p>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <select id="ivCatSelect" class="form-input w-auto text-xs py-1.5">
                                     ${cats.map(c => `<option value="${escapeHtml(c)}" ${c === interviewState.category ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
                                 </select>
+                                <select id="ivDiffSelect" class="form-input w-auto text-xs py-1.5">
+                                    <option value="all" ${interviewState.difficulty === 'all' ? 'selected' : ''}>All Levels</option>
+                                    <option value="Beginner" ${interviewState.difficulty === 'Beginner' ? 'selected' : ''}>Beginner</option>
+                                    <option value="Intermediate" ${interviewState.difficulty === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
+                                    <option value="Advanced" ${interviewState.difficulty === 'Advanced' ? 'selected' : ''}>Advanced</option>
+                                </select>
                                 <span id="ivTimerSpan" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono font-bold">00:00</span>
+                                <button type="button" id="ivFinishBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Finish &amp; Report (${interviewState.transcript.length})</button>
                             </div>
                         </div>
 
                         <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                             <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[11px] font-bold">${escapeHtml(interviewState.category)} • Question ${(interviewState.idx % list.length) + 1} of ${list.length}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[11px] font-bold">${escapeHtml(interviewState.category)} • ${escapeHtml(currentQ.difficulty || 'Intermediate')} • Q${(interviewState.idx % list.length) + 1}/${list.length}</span>
                                 <button type="button" id="ivNextQBtn" class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Next Question &rarr;</button>
                             </div>
                             <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(currentQ.q)}</h3>
@@ -916,6 +981,15 @@
                 document.getElementById('ivCatSelect')?.addEventListener('change', e => {
                     interviewState.category = e.target.value;
                     interviewState.idx = 0;
+                    renderActivePlatformView('interview');
+                });
+                document.getElementById('ivDiffSelect')?.addEventListener('change', e => {
+                    interviewState.difficulty = e.target.value;
+                    interviewState.idx = 0;
+                    renderActivePlatformView('interview');
+                });
+                document.getElementById('ivFinishBtn')?.addEventListener('click', () => {
+                    interviewState.showReport = true;
                     renderActivePlatformView('interview');
                 });
                 document.getElementById('ivNextQBtn')?.addEventListener('click', () => {
@@ -1008,19 +1082,22 @@
             }
 
             if (viewId === 'quiz') {
+                if (quizState.timerId) { clearInterval(quizState.timerId); quizState.timerId = null; }
                 const subjects = Object.keys(DATA.SKILL_QUIZZES);
                 const rawQs = DATA.SKILL_QUIZZES[quizState.category] || DATA.SKILL_QUIZZES.JavaScript;
                 quizState.questions = quizState.difficulty === 'all' ? rawQs : rawQs.filter(q => q.difficulty === quizState.difficulty);
                 if (quizState.questions.length === 0) quizState.questions = rawQs;
                 const finished = quizState.qIdx >= quizState.questions.length;
                 const qObj = !finished ? quizState.questions[quizState.qIdx] : null;
+                quizState.answered = false;
+                quizState.secondsLeft = 45;
 
                 platformContainer.innerHTML = `
                     <div class="space-y-4 pb-6">
                         <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-xl font-extrabold text-slate-900">Skill Assessment Platform (14 Verified Subjects)</h2>
-                                <p class="text-xs text-slate-500">Timed practice evaluations with explanations. Practice scores are self-benchmarks and not formal industry certifications.</p>
+                                <p class="text-xs text-slate-500">45s timed practice evaluations with verified explanations. Self-benchmarks only (not formal certifications).</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select id="quizSubjectSel" class="form-input w-auto text-xs py-1.5">
@@ -1032,6 +1109,7 @@
                                     <option value="Intermediate" ${quizState.difficulty === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
                                     <option value="Advanced" ${quizState.difficulty === 'Advanced' ? 'selected' : ''}>Advanced</option>
                                 </select>
+                                ${!finished ? '<span id="quizTimerSpan" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono font-bold">00:45</span>' : ''}
                             </div>
                         </div>
 
@@ -1063,6 +1141,29 @@
                     </div>
                 `;
 
+                if (!finished) {
+                    quizState.timerId = setInterval(() => {
+                        if (quizState.answered) return;
+                        quizState.secondsLeft -= 1;
+                        const tEl = document.getElementById('quizTimerSpan');
+                        if (tEl) {
+                            tEl.textContent = quizState.secondsLeft > 0 ? `00:${String(quizState.secondsLeft).padStart(2, '0')}` : 'Time Up';
+                        }
+                        if (quizState.secondsLeft <= 0) {
+                            clearInterval(quizState.timerId);
+                            quizState.timerId = null;
+                            quizState.answered = true;
+                            const exp = document.getElementById('quizExpBox');
+                            if (exp) {
+                                exp.className = 'p-3 rounded-xl text-xs bg-amber-50 border border-amber-200 text-amber-900';
+                                exp.innerHTML = `<strong>Time Expired.</strong> ${escapeHtml(qObj.exp)}`;
+                                exp.classList.remove('hidden');
+                            }
+                            document.getElementById('quizNextBtn')?.classList.remove('hidden');
+                        }
+                    }, 1000);
+                }
+
                 document.getElementById('quizSubjectSel')?.addEventListener('change', e => {
                     quizState.category = e.target.value;
                     quizState.qIdx = 0;
@@ -1083,6 +1184,7 @@
                 platformContainer.querySelectorAll('[data-q-opt]').forEach(btn => btn.addEventListener('click', () => {
                     if (quizState.answered) return;
                     quizState.answered = true;
+                    if (quizState.timerId) { clearInterval(quizState.timerId); quizState.timerId = null; }
                     const pick = Number(btn.dataset.qOpt);
                     const right = pick === qObj.ans;
                     if (right) quizState.score += 1;

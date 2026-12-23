@@ -1,17 +1,24 @@
-const CACHE_NAME = 'modern-resume-studio-v5';
+const CACHE_NAME = 'modern-resume-studio-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './resume-editor.html',
   './redirect.html',
-  './css/main.css?v=35',
-  './js/career-data.js?v=3',
+  './css/main.css?v=36',
+  './js/career-data.js?v=4',
   './js/ai-engine.js?v=4',
   './js/exporter-docx.js?v=3',
-  './js/platform-views.js?v=4',
+  './js/platform-views.js?v=5',
   './favicon.svg',
   './manifest.json'
 ];
+
+const CACHEABLE_CDN_HOSTS = new Set([
+  'cdn.tailwindcss.com',
+  'cdnjs.cloudflare.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+]);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,12 +37,16 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith('/api/')) return;
+  if (reqUrl.pathname.startsWith('/api/')) return;
+
+  const isSameOrigin = reqUrl.origin === self.location.origin;
+  const isAllowedCdn = CACHEABLE_CDN_HOSTS.has(reqUrl.hostname);
+  if (!isSameOrigin && !isAllowedCdn) return;
 
   event.respondWith(
-    fetch(event.request, { cache: 'no-cache' })
+    fetch(event.request, isSameOrigin ? { cache: 'no-cache' } : undefined)
       .then((res) => {
-        if (res && res.status === 200) {
+        if (res && (res.status === 200 || res.type === 'opaque')) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }

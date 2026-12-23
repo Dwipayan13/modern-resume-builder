@@ -238,50 +238,50 @@
     // Mock Interview Categories (14 Tracks)
     const INTERVIEW_BANK = {
         HR: [
-            { q: 'Walk me through your background and what drew you toward this role right now.', signals: ['background', 'role', 'project', 'team', 'goal', 'experience'], followUp: 'Which accomplishment from the last 12 months best shows how you operate day to day?' },
-            { q: 'Tell me about a time you received critical feedback. How did you respond?', signals: ['feedback', 'action', 'improved', 'learned', 'team', 'result'], followUp: 'What concrete habit did you keep after that situation?' }
+            { difficulty: 'Beginner', q: 'Walk me through your background and what drew you toward this role right now.', signals: ['background', 'role', 'project', 'team', 'goal', 'experience'], followUp: 'Which accomplishment from the last 12 months best shows how you operate day to day?' },
+            { difficulty: 'Intermediate', q: 'Tell me about a time you received critical feedback. How did you respond?', signals: ['feedback', 'action', 'improved', 'learned', 'team', 'result'], followUp: 'What concrete habit did you keep after that situation?' }
         ],
         Technical: [
-            { q: 'Explain the end-to-end architecture of a system or project you built from client request down to persistence.', signals: ['api', 'database', 'schema', 'auth', 'latency', 'cache', 'error', 'tradeoff'], followUp: 'If request volume increased 10x tomorrow, which component breaks first and why?' },
-            { q: 'Describe a production or complex bug you diagnosed. How did you isolate root cause?', signals: ['logs', 'reproduce', 'root cause', 'fix', 'test', 'regression', 'monitoring'], followUp: 'What safeguard did you add so the same bug class could not recur silently?' }
+            { difficulty: 'Intermediate', q: 'Explain the end-to-end architecture of a system or project you built from client request down to persistence.', signals: ['api', 'database', 'schema', 'auth', 'latency', 'cache', 'error', 'tradeoff'], followUp: 'If request volume increased 10x tomorrow, which component breaks first and why?' },
+            { difficulty: 'Advanced', q: 'Describe a production or complex bug you diagnosed. How did you isolate root cause?', signals: ['logs', 'reproduce', 'root cause', 'fix', 'test', 'regression', 'monitoring'], followUp: 'What safeguard did you add so the same bug class could not recur silently?' }
         ],
         Coding: [
-            { q: 'How would you design and test a rate limiter or deduplication filter for incoming API requests?', signals: ['sliding', 'window', 'token', 'hash', 'complexity', 'edge', 'concurrency', 'ttl'], followUp: 'What edge cases or race conditions happen under concurrent requests?' },
-            { q: 'Explain how you approach validating untrusted inputs and handling partial failures cleanly in code.', signals: ['validate', 'schema', 'sanitize', 'error', 'status', 'retry', 'test'], followUp: 'How would you unit-test boundary conditions without mocking away real bugs?' }
+            { difficulty: 'Intermediate', q: 'How would you design and test a rate limiter or deduplication filter for incoming API requests?', signals: ['sliding', 'window', 'token', 'hash', 'complexity', 'edge', 'concurrency', 'ttl'], followUp: 'What edge cases or race conditions happen under concurrent requests?' },
+            { difficulty: 'Beginner', q: 'Explain how you approach validating untrusted inputs and handling partial failures cleanly in code.', signals: ['validate', 'schema', 'sanitize', 'error', 'status', 'retry', 'test'], followUp: 'How would you unit-test boundary conditions without mocking away real bugs?' }
         ],
         Behavioral: [
-            { q: 'Describe a disagreement with a teammate or stakeholder over technical direction and how you resolved it.', signals: ['situation', 'tradeoff', 'listen', 'data', 'aligned', 'outcome'], followUp: 'Looking back, would you handle any part of that alignment conversation differently?' },
-            { q: 'Tell me about a tight deadline where scope or priorities changed mid-way.', signals: ['scope', 'prioritized', 'communicated', 'delivered', 'tradeoff', 'result'], followUp: 'How did you keep quality standards intact when cutting scope?' }
+            { difficulty: 'Intermediate', q: 'Describe a disagreement with a teammate or stakeholder over technical direction and how you resolved it.', signals: ['situation', 'tradeoff', 'listen', 'data', 'aligned', 'outcome'], followUp: 'Looking back, would you handle any part of that alignment conversation differently?' },
+            { difficulty: 'Beginner', q: 'Tell me about a tight deadline where scope or priorities changed mid-way.', signals: ['scope', 'prioritized', 'communicated', 'delivered', 'tradeoff', 'result'], followUp: 'How did you keep quality standards intact when cutting scope?' }
         ],
         'Project-Based': [
-            { q: 'Pick the flagship project on your resume. Why did you choose its stack and data model?', signals: ['stack', 'database', 'tradeoff', 'user', 'performance', 'alternative'], followUp: 'Which feature took the longest to build reliably and why?' }
+            { difficulty: 'Intermediate', q: 'Pick the flagship project on your resume. Why did you choose its stack and data model?', signals: ['stack', 'database', 'tradeoff', 'user', 'performance', 'alternative'], followUp: 'Which feature took the longest to build reliably and why?' }
         ],
         'Resume-Based': [
-            { q: 'Connect your top resume bullets directly to the responsibilities of your target position.', signals: ['experience', 'skill', 'impact', 'delivered', 'built', 'measured'], followUp: 'Which metric on your resume are you most proud of and how was it measured?' }
+            { difficulty: 'Beginner', q: 'Connect your top resume bullets directly to the responsibilities of your target position.', signals: ['experience', 'skill', 'impact', 'delivered', 'built', 'measured'], followUp: 'Which metric on your resume are you most proud of and how was it measured?' }
         ],
         'Full Stack': [
-            { q: 'How do authentication cookies, CSRF tokens, CORS, and backend validation work together in a web app?', signals: ['httponly', 'cookie', 'csrf', 'cors', 'validate', 'origin', 'token'], followUp: 'Why is client-side validation alone never enough for security?' }
+            { difficulty: 'Intermediate', q: 'How do authentication cookies, CSRF tokens, CORS, and backend validation work together in a web app?', signals: ['httponly', 'cookie', 'csrf', 'cors', 'validate', 'origin', 'token'], followUp: 'Why is client-side validation alone never enough for security?' }
         ],
         Java: [
-            { q: 'Compare `HashMap`, `ConcurrentHashMap`, and `TreeMap`, and when each is preferred.', signals: ['bucket', 'lock', 'thread', 'sorted', 'null', 'o(1)', 'o(log n)'], followUp: 'How does overriding `equals` without `hashCode` break hash-based collections?' }
+            { difficulty: 'Intermediate', q: 'Compare `HashMap`, `ConcurrentHashMap`, and `TreeMap`, and when each is preferred.', signals: ['bucket', 'lock', 'thread', 'sorted', 'null', 'o(1)', 'o(log n)'], followUp: 'How does overriding `equals` without `hashCode` break hash-based collections?' }
         ],
         Python: [
-            { q: 'Explain Python generators, decorators, and how the GIL affects CPU-bound vs I/O-bound workloads.', signals: ['yield', 'memory', 'wrapper', 'gil', 'threading', 'multiprocessing', 'async'], followUp: 'When would you choose `asyncio` vs `multiprocessing`?' }
+            { difficulty: 'Intermediate', q: 'Explain Python generators, decorators, and how the GIL affects CPU-bound vs I/O-bound workloads.', signals: ['yield', 'memory', 'wrapper', 'gil', 'threading', 'multiprocessing', 'async'], followUp: 'When would you choose `asyncio` vs `multiprocessing`?' }
         ],
         'C & C++': [
-            { q: 'Contrast stack vs heap allocation, RAII, and smart pointers (`unique_ptr` vs `shared_ptr`).', signals: ['stack', 'heap', 'destructor', 'raii', 'ownership', 'leak', 'cycle'], followUp: 'How does `std::weak_ptr` solve reference cycles?' }
+            { difficulty: 'Intermediate', q: 'Contrast stack vs heap allocation, RAII, and smart pointers (`unique_ptr` vs `shared_ptr`).', signals: ['stack', 'heap', 'destructor', 'raii', 'ownership', 'leak', 'cycle'], followUp: 'How does `std::weak_ptr` solve reference cycles?' }
         ],
         JavaScript: [
-            { q: 'Explain the JavaScript Event Loop, call stack, microtasks, and common async pitfalls.', signals: ['stack', 'microtask', 'promise', 'macrotask', 'settimeout', 'async', 'await'], followUp: 'How do you prevent stale closures or unhandled promise rejections?' }
+            { difficulty: 'Beginner', q: 'Explain the JavaScript Event Loop, call stack, microtasks, and common async pitfalls.', signals: ['stack', 'microtask', 'promise', 'macrotask', 'settimeout', 'async', 'await'], followUp: 'How do you prevent stale closures or unhandled promise rejections?' }
         ],
         React: [
-            { q: 'How do React reconciliation keys, `useEffect` dependencies, and memoization prevent wasted renders?', signals: ['key', 'virtual', 'effect', 'cleanup', 'dependency', 'memo', 'state'], followUp: 'When can overuse of `useMemo` or `useCallback` hurt readability without real benefit?' }
+            { difficulty: 'Intermediate', q: 'How do React reconciliation keys, `useEffect` dependencies, and memoization prevent wasted renders?', signals: ['key', 'virtual', 'effect', 'cleanup', 'dependency', 'memo', 'state'], followUp: 'When can overuse of `useMemo` or `useCallback` hurt readability without real benefit?' }
         ],
         SQL: [
-            { q: 'Compare `INNER JOIN`, `LEFT JOIN`, window functions (`ROW_NUMBER`), and B-Tree index tradeoffs.', signals: ['join', 'null', 'partition', 'order', 'index', 'write', 'select'], followUp: 'How do you diagnose a slow SQL query using `EXPLAIN`?' }
+            { difficulty: 'Intermediate', q: 'Compare `INNER JOIN`, `LEFT JOIN`, window functions (`ROW_NUMBER`), and B-Tree index tradeoffs.', signals: ['join', 'null', 'partition', 'order', 'index', 'write', 'select'], followUp: 'How do you diagnose a slow SQL query using `EXPLAIN`?' }
         ],
         'Data Structures & Algorithms': [
-            { q: 'Compare hash tables, balanced trees, heaps, and BFS vs DFS across practical engineering scenarios.', signals: ['complexity', 'hash', 'heap', 'bfs', 'dfs', 'shortest', 'memory'], followUp: 'When do worst-case bounds matter more than average complexity?' }
+            { difficulty: 'Advanced', q: 'Compare hash tables, balanced trees, heaps, and BFS vs DFS across practical engineering scenarios.', signals: ['complexity', 'hash', 'heap', 'bfs', 'dfs', 'shortest', 'memory'], followUp: 'When do worst-case bounds matter more than average complexity?' }
         ]
     };
 
@@ -304,7 +304,10 @@
                 settings: 'Settings',
                 help: 'Help & Support'
             },
+            steps: { profile: 'Profile', summary: 'Summary', experience: 'Experience', education: 'Education', projects: 'Projects', extras: 'Extras' },
             labels: {
+                editorTitle: 'Resume Editor',
+                greet: 'Dear',
                 welcomeTitle: 'Career Command Center',
                 language: 'Interface & Document Language',
                 disclaimer: 'Deterministic rule engine runs 100% locally in browser; external LLM is only called when explicitly configured on backend.'
@@ -327,7 +330,10 @@
                 settings: 'सेटिंग्स',
                 help: 'सहायता और समर्थन'
             },
+            steps: { profile: 'प्रोफ़ाइल', summary: 'सारांश', experience: 'अनुभव', education: 'शिक्षा', projects: 'प्रोजेक्ट्स', extras: 'अतिरिक्त' },
             labels: {
+                editorTitle: 'रेज़्यूमे एडिटर',
+                greet: 'प्रिय',
                 welcomeTitle: 'करियर कमांड सेंटर',
                 language: 'इंटरफ़ेस और दस्तावेज़ भाषा',
                 disclaimer: 'स्थानीय विश्लेषण इंजन पूरी तरह आपके ब्राउज़र में चलता है; बाहरी AI केवल सर्वर कॉन्फ़िगरेशन होने पर उपयोग होता है।'
@@ -350,7 +356,10 @@
                 settings: 'সেটিংস',
                 help: 'সহায়তা ও সাপোর্ট'
             },
+            steps: { profile: 'প্রোফাইল', summary: 'সারসংক্ষেপ', experience: 'অভিজ্ঞতা', education: 'শিক্ষা', projects: 'প্রকল্প', extras: 'অতিরিক্ত' },
             labels: {
+                editorTitle: 'রিজিউমে এডিটর',
+                greet: 'প্রিয়',
                 welcomeTitle: 'ক্যারিয়ার কমান্ড সেন্টার',
                 language: 'ইন্টারফেস ও ডকুমেন্ট ভাষা',
                 disclaimer: 'লোকাল অ্যানালাইসিস সম্পূর্ণ আপনার ব্রাউজারে চলে; এক্সটার্নাল AI শুধুমাত্র ব্যাকএন্ড কনফিগার করা থাকলে ব্যবহৃত হয়।'
