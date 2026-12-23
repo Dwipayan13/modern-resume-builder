@@ -458,17 +458,12 @@
                                         </div>
                                         <div id="qrSettingsContainer" class="hidden grid grid-cols-1 gap-2 pt-2 border-t border-slate-200/70">
                                             <div class="form-group">
-                                                <label for="qrTargetSource" class="text-[11px]">QR Link Source</label>
-                                                <select id="qrTargetSource" class="form-input text-xs">
-                                                    <option value="linkedin">LinkedIn URL</option>
-                                                    <option value="website">Website / Portfolio URL</option>
-                                                    <option value="github">GitHub URL</option>
-                                                    <option value="custom">Custom URL</option>
-                                                </select>
+                                                <label for="qrLabel" class="text-[11px]">Name / Label</label>
+                                                <input type="text" id="qrLabel" class="form-input text-xs" placeholder="e.g., Portfolio, Scan Me">
                                             </div>
-                                            <div class="form-group" id="qrCustomUrlWrap" style="display:none;">
-                                                <label for="qrCustomUrl" class="text-[11px]">Custom QR URL</label>
-                                                <input type="text" id="qrCustomUrl" class="form-input text-xs" placeholder="https://example.com">
+                                            <div class="form-group">
+                                                <label for="qrCustomUrl" class="text-[11px]">Link / URL</label>
+                                                <input type="text" id="qrCustomUrl" class="form-input text-xs" placeholder="https://your-link.com">
                                             </div>
                                         </div>
                                     </div>
@@ -768,6 +763,7 @@
                                         <div class="flex items-center gap-3 shrink-0">
                                             <div id="previewQrBox" class="hidden flex-col items-center bg-white p-1 rounded border border-slate-200 shadow-sm">
                                                 <img id="previewQrImg" src="" alt="QR Code" class="w-[4.6em] h-[4.6em] object-contain">
+                                                <span id="previewQrLabel" class="hidden text-[8.5px] font-bold text-slate-700 leading-tight mt-0.5 max-w-[6.2em] truncate text-center"></span>
                                             </div>
                                             <div id="previewPhoto" class="hidden overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
                                                 <img src="" alt="Profile Photo" class="w-full h-full object-cover">
@@ -2392,17 +2388,15 @@
             // QR Code Controls
             const includeQrCheckbox = document.getElementById('includeQrCode');
             const qrSettingsContainer = document.getElementById('qrSettingsContainer');
-            const qrTargetSourceSelect = document.getElementById('qrTargetSource');
-            const qrCustomUrlWrap = document.getElementById('qrCustomUrlWrap');
+            const qrLabelInput = document.getElementById('qrLabel');
             const qrCustomUrlInput = document.getElementById('qrCustomUrl');
 
             function syncQrUi() {
                 qrSettingsContainer.classList.toggle('hidden', !includeQrCheckbox.checked);
-                qrCustomUrlWrap.style.display = qrTargetSourceSelect.value === 'custom' ? 'block' : 'none';
             }
 
             includeQrCheckbox.addEventListener('change', () => { syncQrUi(); updatePreview(); scheduleDraftSave(); });
-            qrTargetSourceSelect.addEventListener('change', () => { syncQrUi(); updatePreview(); scheduleDraftSave(); });
+            qrLabelInput.addEventListener('input', () => { updatePreview(); scheduleDraftSave(); });
             qrCustomUrlInput.addEventListener('input', () => { updatePreview(); scheduleDraftSave(); });
 
             // Vector PDF / Print
@@ -3306,15 +3300,10 @@
                 // QR Code handling
                 const qrBox = document.getElementById('previewQrBox');
                 const qrImg = document.getElementById('previewQrImg');
+                const qrLabelEl = document.getElementById('previewQrLabel');
                 let showQr = false;
                 if (includeQrCheckbox.checked && typeof window.qrcode === 'function') {
-                    const source = qrTargetSourceSelect.value;
-                    let rawTarget = '';
-                    if (source === 'linkedin') rawTarget = linkedin;
-                    else if (source === 'website') rawTarget = website;
-                    else if (source === 'github') rawTarget = github;
-                    else rawTarget = qrCustomUrlInput.value.trim();
-
+                    const rawTarget = qrCustomUrlInput.value.trim();
                     const normalizedQrUrl = normalizeExternalUrl(rawTarget);
                     if (normalizedQrUrl) {
                         try {
@@ -3322,6 +3311,11 @@
                             qr.addData(normalizedQrUrl);
                             qr.make();
                             qrImg.setAttribute('src', qr.createDataURL(3, 1));
+                            const labelTxt = qrLabelInput.value.trim();
+                            if (qrLabelEl) {
+                                qrLabelEl.textContent = labelTxt;
+                                qrLabelEl.classList.toggle('hidden', !labelTxt);
+                            }
                             showQr = true;
                         } catch {
                             showQr = false;
@@ -3654,7 +3648,7 @@
                     photoFrameStyle: frameStyleEl ? frameStyleEl.value : 'passport',
                     photoData: includePhotoCheckbox.checked ? (previewPhotoImg.getAttribute('src') || '') : '',
                     includeQrCode: includeQrCheckbox.checked,
-                    qrTargetSource: qrTargetSourceSelect.value,
+                    qrLabel: qrLabelInput.value,
                     qrCustomUrl: qrCustomUrlInput.value,
                     personalInfo: {
                         fullName: document.getElementById('fullName').value,
@@ -3784,8 +3778,22 @@
                 }
 
                 includeQrCheckbox.checked = Boolean(data.includeQrCode);
-                qrTargetSourceSelect.value = data.qrTargetSource || 'linkedin';
-                qrCustomUrlInput.value = data.qrCustomUrl || '';
+                let resolvedQrUrl = data.qrCustomUrl || '';
+                let resolvedQrLabel = data.qrLabel || '';
+                if (!resolvedQrUrl && data.qrTargetSource && data.personalInfo) {
+                    if (data.qrTargetSource === 'linkedin' && data.personalInfo.linkedin) {
+                        resolvedQrUrl = data.personalInfo.linkedin;
+                        resolvedQrLabel = resolvedQrLabel || 'LinkedIn';
+                    } else if (data.qrTargetSource === 'github' && data.personalInfo.github) {
+                        resolvedQrUrl = data.personalInfo.github;
+                        resolvedQrLabel = resolvedQrLabel || 'GitHub';
+                    } else if (data.qrTargetSource === 'website' && data.personalInfo.website) {
+                        resolvedQrUrl = data.personalInfo.website;
+                        resolvedQrLabel = resolvedQrLabel || 'Portfolio';
+                    }
+                }
+                qrLabelInput.value = resolvedQrLabel;
+                qrCustomUrlInput.value = resolvedQrUrl;
                 syncQrUi();
 
                 if (Array.isArray(data.sectionOrder) && data.sectionOrder.length > 0) {
@@ -4444,7 +4452,8 @@
                     photoFrameStyle: raw.photoFrameStyle === 'circle' ? 'circle' : 'passport',
                     photoData: safePhoto,
                     includeQrCode: Boolean(raw.includeQrCode),
-                    qrTargetSource: ['linkedin', 'website', 'github', 'custom'].includes(raw.qrTargetSource) ? raw.qrTargetSource : 'linkedin',
+                    qrLabel: toStr(raw.qrLabel),
+                    qrTargetSource: ['linkedin', 'website', 'github', 'custom'].includes(raw.qrTargetSource) ? raw.qrTargetSource : 'custom',
                     qrCustomUrl: toStr(raw.qrCustomUrl),
                     personalInfo: {
                         fullName: toStr(p.fullName),
