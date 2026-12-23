@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create beautiful, ATS-friendly resumes in minutes with 12 live templates, job-keyword matching, contact QR codes, and instant A4 Vector PDF export.">
+    <meta name="description" content="Create beautiful, ATS-friendly resumes in minutes with 32 live templates, job-keyword matching, contact QR codes, and instant A4 Vector PDF export.">
     <title>Modern Resume Builder - Build Job-Winning Resumes in Minutes</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4f46e5">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/main.css">
     <style>
@@ -126,7 +126,7 @@
                 </h1>
 
                 <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                    Switch between <strong class="text-slate-800">12 curated templates</strong>, match keywords against any job description, add a scannable Contact QR code, and export crisp Vector PDFs — right inside your browser.
+                    Switch between <strong class="text-slate-800">32 curated templates</strong>, match keywords against any job description, add a scannable Contact QR code, and export crisp Vector PDFs — right inside your browser.
                 </p>
 
                 <!-- Hero Buttons -->
@@ -141,11 +141,16 @@
                         <span>Try Sample Resume</span>
                     </a>
                 </div>
+                <div class="text-center lg:text-left">
+                    <a href="resume-editor.html?import=1" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                        <i class="fas fa-file-arrow-up"></i> Already have a resume? Upload .pdf / .docx to auto-fill &rarr;
+                    </a>
+                </div>
 
                 <!-- Quick Highlight Metrics -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-xl mx-auto lg:mx-0">
                     <div class="bg-white/85 border border-slate-200/80 rounded-xl px-3 py-2.5 shadow-sm">
-                        <div class="text-lg font-extrabold text-indigo-600 leading-tight">12</div>
+                        <div class="text-lg font-extrabold text-indigo-600 leading-tight">32</div>
                         <div class="text-[11px] font-semibold text-slate-500">Pro &amp; Casual Styles</div>
                     </div>
                     <div class="bg-white/85 border border-slate-200/80 rounded-xl px-3 py-2.5 shadow-sm">
@@ -252,7 +257,7 @@
                         <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow-sm">1</div>
                         <div>
                             <h3 class="font-bold text-slate-900 text-base mb-1">Choose Style &amp; Career Level</h3>
-                            <p class="text-slate-500 text-sm leading-relaxed">Select <strong>Fresher</strong> or <strong>Experienced</strong>, pick from 12 layouts, and customize your accent color anytime.</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">Select <strong>Fresher</strong> or <strong>Experienced</strong>, pick from 32 layouts, and customize your accent color anytime.</p>
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
@@ -273,15 +278,15 @@
             </div>
         </section>
 
-        <!-- Interactive 12-Template Showcase -->
+        <!-- Interactive 32-Template Showcase -->
         <section id="templates" class="mb-20" aria-labelledby="showcaseHeading">
             <div class="text-center max-w-2xl mx-auto mb-8">
-                <span class="px-3 py-1 bg-purple-50 border border-purple-200/70 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">12 Built-In Templates</span>
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/70 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">32 Built-In Templates</span>
                 <h2 id="showcaseHeading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">Choose a Style That Fits Your Career</h2>
                 <p class="text-slate-500 text-sm md:text-base">Click any template below to launch the editor with that exact layout pre-loaded.</p>
             </div>
             <div class="flex flex-wrap justify-center gap-2 mb-8" id="landingStyleFilters">
-                <button type="button" data-filter="all" class="landing-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">All (12)</button>
+                <button type="button" data-filter="all" class="landing-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">All (32)</button>
                 <button type="button" data-filter="Modern" class="landing-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Modern</button>
                 <button type="button" data-filter="Professional" class="landing-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Professional</button>
                 <button type="button" data-filter="Casual" class="landing-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Casual</button>
@@ -358,7 +363,7 @@
                     <ul class="space-y-2.5 text-sm text-slate-700">
                         <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>Dynamic A4 spacing automatically fits everything cleanly onto 1 page</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>Built-in live ATS meter, keyword matcher, starters &amp; impact bullets</span></li>
-                        <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>Switch across 12 layouts, font pairings &amp; accent colors in 1 click</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>Switch across 32 layouts, font pairings &amp; accent colors in 1 click</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-1 shrink-0"></i><span>100% free Vector PDF export, Contact QR code &amp; portable .json saves</span></li>
                     </ul>
                 </div>
@@ -407,7 +412,27 @@
                 { id: 'tech-mono', name: 'Developer Mono', category: 'Modern', layout: 'single', badge: 'bg-emerald-50 text-emerald-700' },
                 { id: 'casual-coral', name: 'Warm Casual', category: 'Casual', layout: 'single', badge: 'bg-orange-50 text-orange-700' },
                 { id: 'creative-mint', name: 'Creative Studio', category: 'Creative', layout: 'two-col-left', badge: 'bg-emerald-50 text-emerald-700' },
-                { id: 'bento-casual', name: 'Bento Cards', category: 'Casual', layout: 'single', badge: 'bg-violet-50 text-violet-700' }
+                { id: 'bento-casual', name: 'Bento Cards', category: 'Casual', layout: 'single', badge: 'bg-violet-50 text-violet-700' },
+                { id: 'swiss-grid', name: 'Swiss Precision', category: 'Modern', layout: 'single', badge: 'bg-rose-50 text-rose-700' },
+                { id: 'tokyo-minimal', name: 'Tokyo Zen', category: 'Modern', layout: 'single', badge: 'bg-red-50 text-red-700' },
+                { id: 'linear-slate', name: 'Linear Dark Header', category: 'Modern', layout: 'single', badge: 'bg-cyan-50 text-cyan-700' },
+                { id: 'cobalt-split', name: 'Cobalt Split', category: 'Modern', layout: 'two-col-right', badge: 'bg-blue-50 text-blue-700' },
+                { id: 'emerald-metric', name: 'Product Growth', category: 'Modern', layout: 'single', badge: 'bg-emerald-50 text-emerald-700' },
+                { id: 'clean-nordic', name: 'Scandi Crisp', category: 'Modern', layout: 'two-col-left', badge: 'bg-stone-100 text-stone-700' },
+                { id: 'oxford-ivy', name: 'Oxford Academic', category: 'Professional', layout: 'single', badge: 'bg-slate-100 text-slate-800' },
+                { id: 'manhattan-law', name: 'Manhattan Legal', category: 'Professional', layout: 'single', badge: 'bg-neutral-100 text-neutral-800' },
+                { id: 'charcoal-sidebar', name: 'Obsidian Sidebar', category: 'Professional', layout: 'full-sidebar-left', badge: 'bg-amber-50 text-amber-800' },
+                { id: 'sapphire-band', name: 'Sapphire Executive', category: 'Professional', layout: 'single', badge: 'bg-indigo-50 text-indigo-800' },
+                { id: 'royal-burgundy', name: 'Burgundy Diplomat', category: 'Professional', layout: 'two-col-left', badge: 'bg-rose-50 text-rose-800' },
+                { id: 'compact-two-tier', name: 'Dense Two-Column', category: 'Professional', layout: 'two-col-right', badge: 'bg-slate-100 text-slate-700' },
+                { id: 'terracotta-warm', name: 'Terracotta Warm', category: 'Casual', layout: 'single', badge: 'bg-orange-50 text-orange-700' },
+                { id: 'ocean-wave', name: 'Ocean Breeze', category: 'Casual', layout: 'two-col-left', badge: 'bg-sky-50 text-sky-700' },
+                { id: 'matcha-soft', name: 'Matcha Paper', category: 'Casual', layout: 'single', badge: 'bg-lime-50 text-lime-800' },
+                { id: 'sunrise-card', name: 'Sunrise Amber', category: 'Casual', layout: 'single', badge: 'bg-amber-50 text-amber-800' },
+                { id: 'cyber-terminal', name: 'Terminal Dark-Bar', category: 'Creative', layout: 'single', badge: 'bg-zinc-900 text-green-400' },
+                { id: 'magazine-noir', name: 'Editorial Noir', category: 'Creative', layout: 'two-col-right', badge: 'bg-pink-50 text-pink-700' },
+                { id: 'architect-blueprint', name: 'Blueprint Grid', category: 'Creative', layout: 'full-sidebar-left', badge: 'bg-blue-50 text-blue-800' },
+                { id: 'plum-ribbon', name: 'Plum Designer', category: 'Creative', layout: 'two-col-left', badge: 'bg-fuchsia-50 text-fuchsia-700' }
             ];
 
             let heroStyleId = 'modern-indigo';
@@ -623,10 +648,10 @@
                     id: 'styles-fonts',
                     icon: 'fa-palette',
                     color: 'text-indigo-400',
-                    title: '12 Styles, Accents & Fonts',
+                    title: '32 Styles, Accents & Fonts',
                     shortDesc: 'Custom palettes & typography',
                     badge: 'Visual Customization',
-                    desc: 'Mix and match 12 Modern, Professional, Casual & Creative layouts with 8 curated accent presets (or any custom hex color) and 4 font pairings (Default, Modern Sans, Editorial Serif, Tech Mono).',
+                    desc: 'Mix and match 32 Modern, Professional, Casual & Creative layouts with 8 curated accent presets (or any custom hex color) and 4 font pairings (Default, Modern Sans, Editorial Serif, Tech Mono).',
                     ctaHref: 'resume-editor.html?style=nordic-dark-sidebar',
                     renderPreview: () => `
                         <div class="space-y-3">

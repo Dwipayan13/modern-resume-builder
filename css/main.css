@@ -939,6 +939,986 @@ body {
 }
 
 /* ==========================================================================
+   20 Additional Unique Resume Styles (#13 - #32)
+   ========================================================================== */
+
+/* 13. Swiss Precision (Modern Single — Crisp Top Rule & Sharp Monolith Grid) */
+.resume-preview.template-swiss-grid {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #111827;
+}
+
+.resume-preview.template-swiss-grid .header {
+    border-top: 5px solid #111827;
+    border-bottom: 1.5px solid #111827;
+    padding: 0.7em 0 0.65em;
+    margin-bottom: 0.85em !important;
+}
+
+.resume-preview.template-swiss-grid .header h1 {
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    font-size: 2.05em !important;
+    color: #09090b;
+}
+
+.resume-preview.template-swiss-grid .header p,
+.resume-preview.template-swiss-grid .contact-info i,
+.resume-preview.template-swiss-grid .contact-info a,
+.resume-preview.template-swiss-grid .company,
+.resume-preview.template-swiss-grid .institution,
+.resume-preview.template-swiss-grid .project-tools {
+    color: #e11d48;
+}
+
+.resume-preview.template-swiss-grid .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #111827;
+    border-left: 4px solid #e11d48;
+    border-bottom: 1px solid #e5e7eb;
+    padding-left: 0.55em;
+    padding-bottom: 0.2em;
+}
+
+.resume-preview.template-swiss-grid .skill-tag {
+    border-radius: 0;
+    background: #ffffff;
+    border: 1px solid #111827;
+    color: #111827;
+    font-weight: 600;
+}
+
+/* 14. Tokyo Zen (Modern Single — Airy Minimalist & Vermilion Dot Markers) */
+.resume-preview.template-tokyo-minimal {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #27272a;
+}
+
+.resume-preview.template-tokyo-minimal .header {
+    border-bottom: 1px dashed #d4d4d8;
+    padding-bottom: 0.8em;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-tokyo-minimal .header h1 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: -0.025em;
+}
+
+.resume-preview.template-tokyo-minimal .header p,
+.resume-preview.template-tokyo-minimal .contact-info i,
+.resume-preview.template-tokyo-minimal .contact-info a,
+.resume-preview.template-tokyo-minimal .company,
+.resume-preview.template-tokyo-minimal .institution,
+.resume-preview.template-tokyo-minimal .project-tools {
+    color: #dc2626;
+}
+
+.resume-preview.template-tokyo-minimal .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #18181b;
+    border-bottom: 1px solid #f4f4f5;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+}
+
+.resume-preview.template-tokyo-minimal .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 999px;
+    background: #dc2626;
+    flex-shrink: 0;
+}
+
+.resume-preview.template-tokyo-minimal .skill-tag {
+    background: #fafafa;
+    border-color: #e4e4e7;
+    color: #27272a;
+    border-radius: 4px;
+}
+
+/* 15. Linear Dark Header (Modern Single — Geometric Dark Top Block & Cyan Line) */
+.resume-preview.template-linear-slate {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #18181b;
+}
+
+.resume-preview.template-linear-slate .header {
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    color: #ffffff;
+    padding: 1.15em 1.3em;
+    border-radius: 8px;
+    border-bottom: 3px solid #06b6d4;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-linear-slate .header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #ffffff;
+}
+
+.resume-preview.template-linear-slate .header p {
+    color: #22d3ee;
+}
+
+.resume-preview.template-linear-slate .contact-info i,
+.resume-preview.template-linear-slate .contact-info a,
+.resume-preview.template-linear-slate .company,
+.resume-preview.template-linear-slate .institution,
+.resume-preview.template-linear-slate .project-tools,
+.resume-preview.template-linear-slate .section-title {
+    color: #0891b2;
+}
+
+.resume-preview.template-linear-slate .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    border-bottom: 1.5px solid #cffafe;
+}
+
+.resume-preview.template-linear-slate .skill-tag {
+    background: #ecfeff;
+    border-color: #a5f3fc;
+    color: #155e75;
+    border-radius: 6px;
+}
+
+/* 16. Cobalt Split (Modern 2-Col Right — Cool Blue Right Rail) */
+.resume-preview.template-cobalt-split {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-cobalt-split .preview-two-col {
+    flex-direction: row-reverse;
+}
+
+.resume-preview.template-cobalt-split .preview-left-col {
+    width: 34%;
+    background: #eff6ff;
+    padding: 0.95em;
+    border-radius: 8px;
+    border-top: 3px solid #1d4ed8;
+}
+
+.resume-preview.template-cobalt-split .header {
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 0.65em;
+    margin-bottom: 1.05em !important;
+}
+
+.resume-preview.template-cobalt-split .header p,
+.resume-preview.template-cobalt-split .contact-info i,
+.resume-preview.template-cobalt-split .contact-info a,
+.resume-preview.template-cobalt-split .company,
+.resume-preview.template-cobalt-split .institution,
+.resume-preview.template-cobalt-split .project-tools,
+.resume-preview.template-cobalt-split .section-title {
+    color: #1d4ed8;
+}
+
+.resume-preview.template-cobalt-split .section-title {
+    border-bottom: 1.5px solid #dbeafe;
+}
+
+.resume-preview.template-cobalt-split .skill-tag {
+    background: #ffffff;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 5px;
+}
+
+/* 17. Product Growth (Modern Single — Soft Emerald Header & Left-Bar Titles) */
+.resume-preview.template-emerald-metric {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-emerald-metric .header {
+    background: #ecfdf5;
+    border-left: 5px solid #059669;
+    padding: 0.95em 1.15em;
+    border-radius: 6px;
+    border-bottom: none;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-emerald-metric .header h1 {
+    color: #064e3b;
+}
+
+.resume-preview.template-emerald-metric .header p,
+.resume-preview.template-emerald-metric .contact-info i,
+.resume-preview.template-emerald-metric .contact-info a,
+.resume-preview.template-emerald-metric .company,
+.resume-preview.template-emerald-metric .institution,
+.resume-preview.template-emerald-metric .project-tools {
+    color: #059669;
+}
+
+.resume-preview.template-emerald-metric .section-title {
+    color: #065f46;
+    border-bottom: none;
+    border-left: 3.5px solid #10b981;
+    background: #f0fdf4;
+    padding: 0.22em 0.6em;
+    border-radius: 0 4px 4px 0;
+}
+
+.resume-preview.template-emerald-metric .skill-tag {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+/* 18. Scandi Crisp (Modern 2-Col Left — Transparent Hairline Rail & Stone Gray) */
+.resume-preview.template-clean-nordic {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #292524;
+}
+
+.resume-preview.template-clean-nordic .header {
+    border-bottom: 1px solid #d6d3d1;
+    padding-bottom: 0.7em;
+    margin-bottom: 1.05em !important;
+}
+
+.resume-preview.template-clean-nordic .header h1 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1c1917;
+}
+
+.resume-preview.template-clean-nordic .header p,
+.resume-preview.template-clean-nordic .contact-info i,
+.resume-preview.template-clean-nordic .contact-info a,
+.resume-preview.template-clean-nordic .company,
+.resume-preview.template-clean-nordic .institution,
+.resume-preview.template-clean-nordic .project-tools,
+.resume-preview.template-clean-nordic .section-title {
+    color: #57534e;
+}
+
+.resume-preview.template-clean-nordic .preview-left-col {
+    width: 31%;
+    border-right: 1px solid #e7e5e4;
+    padding-right: 1.05em;
+}
+
+.resume-preview.template-clean-nordic .section-title {
+    font-size: 0.85em !important;
+    letter-spacing: 0.14em;
+    border-bottom: 1px solid #e7e5e4;
+}
+
+.resume-preview.template-clean-nordic .skill-tag {
+    background: #f5f5f4;
+    border-color: #e7e5e4;
+    color: #44403c;
+    border-radius: 3px;
+}
+
+/* 19. Oxford Academic (Professional Single — Cormorant Garamond Double-Rule CV) */
+.resume-preview.template-oxford-ivy {
+    font-family: 'Lora', 'Merriweather', Georgia, serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-oxford-ivy .header {
+    text-align: center;
+    border-bottom: 3px double #1e293b;
+    padding-bottom: 0.75em;
+    margin-bottom: 0.85em !important;
+}
+
+.resume-preview.template-oxford-ivy .header > div {
+    justify-content: center;
+}
+
+.resume-preview.template-oxford-ivy .header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.35em !important;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.resume-preview.template-oxford-ivy .header p {
+    color: #475569;
+    font-style: italic;
+}
+
+.resume-preview.template-oxford-ivy .contact-info {
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.resume-preview.template-oxford-ivy .contact-info i,
+.resume-preview.template-oxford-ivy .contact-info a,
+.resume-preview.template-oxford-ivy .company,
+.resume-preview.template-oxford-ivy .institution,
+.resume-preview.template-oxford-ivy .project-tools {
+    color: #334155;
+}
+
+.resume-preview.template-oxford-ivy .section-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.05em !important;
+    letter-spacing: 0.1em;
+    color: #0f172a;
+    border-bottom: 1px solid #334155;
+}
+
+.resume-preview.template-oxford-ivy .skill-tag {
+    background: transparent;
+    border: none;
+    border-right: 1px solid #cbd5e1;
+    border-radius: 0;
+    padding: 0 0.55em 0 0;
+    color: #1e293b;
+}
+
+/* 20. Manhattan Legal (Professional Single — High-Authority Monochrome Prestige) */
+.resume-preview.template-manhattan-law {
+    font-family: 'Lora', Georgia, serif;
+    color: #171717;
+}
+
+.resume-preview.template-manhattan-law .header {
+    border-top: 6px solid #171717;
+    border-bottom: 1px solid #171717;
+    padding: 0.7em 0 0.55em;
+    margin-bottom: 0.75em !important;
+}
+
+.resume-preview.template-manhattan-law .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.9em !important;
+    color: #0a0a0a;
+}
+
+.resume-preview.template-manhattan-law .header p,
+.resume-preview.template-manhattan-law .contact-info i,
+.resume-preview.template-manhattan-law .contact-info a,
+.resume-preview.template-manhattan-law .company,
+.resume-preview.template-manhattan-law .institution,
+.resume-preview.template-manhattan-law .project-tools {
+    color: #404040;
+}
+
+.resume-preview.template-manhattan-law .section-title {
+    color: #0a0a0a;
+    border-bottom: 2px solid #171717;
+    letter-spacing: 0.08em;
+}
+
+.resume-preview.template-manhattan-law .skill-tag {
+    background: #f5f5f5;
+    border: 1px solid #d4d4d4;
+    border-radius: 2px;
+    color: #171717;
+}
+
+/* 21. Obsidian Sidebar (Professional Full-Height Sidebar — Charcoal & Warm Gold) */
+.resume-preview.template-charcoal-sidebar {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1c1917;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col {
+    width: 34%;
+    background: #1c1917;
+    color: #f5f5f4;
+    padding: 1.15em 1em;
+    border-radius: 4px;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col .section-title {
+    color: #f59e0b;
+    border-bottom-color: rgba(245, 158, 11, 0.35);
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col .contact-info {
+    color: #d6d3d1;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col .contact-info i,
+.resume-preview.template-charcoal-sidebar .preview-left-col .contact-info a {
+    color: #fbbf24;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col h3 {
+    color: #fafaf9;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col .text-slate-500 {
+    color: #a8a29e !important;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-left-col .skill-tag {
+    background: #292524;
+    border-color: #44403c;
+    color: #fafaf9;
+    border-radius: 4px;
+}
+
+.resume-preview.template-charcoal-sidebar .header {
+    border-bottom: 2px solid #d97706;
+    padding-bottom: 0.65em;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-charcoal-sidebar .header p,
+.resume-preview.template-charcoal-sidebar .preview-right-col .section-title,
+.resume-preview.template-charcoal-sidebar .company,
+.resume-preview.template-charcoal-sidebar .institution,
+.resume-preview.template-charcoal-sidebar .project-tools {
+    color: #b45309;
+}
+
+.resume-preview.template-charcoal-sidebar .preview-right-col .section-title {
+    border-bottom-color: #d97706;
+}
+
+/* 22. Sapphire Executive (Professional Single — Deep Navy Header Band & Gold Rule) */
+.resume-preview.template-sapphire-band {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-sapphire-band .header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 1.2em 1.4em;
+    border-bottom: 4px solid #eab308;
+    border-radius: 4px 4px 0 0;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-sapphire-band .header h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+}
+
+.resume-preview.template-sapphire-band .header p {
+    color: #fde047;
+}
+
+.resume-preview.template-sapphire-band .contact-info i,
+.resume-preview.template-sapphire-band .contact-info a,
+.resume-preview.template-sapphire-band .company,
+.resume-preview.template-sapphire-band .institution,
+.resume-preview.template-sapphire-band .project-tools {
+    color: #1e3a8a;
+}
+
+.resume-preview.template-sapphire-band .section-title {
+    color: #0f172a;
+    border-bottom: 2px solid #eab308;
+}
+
+.resume-preview.template-sapphire-band .skill-tag {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+/* 23. Burgundy Diplomat (Professional 2-Col Left — Rose-Stone Sidebar & Serif Heads) */
+.resume-preview.template-royal-burgundy {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1f2937;
+}
+
+.resume-preview.template-royal-burgundy .header {
+    border-bottom: 2px solid #881337;
+    padding-bottom: 0.65em;
+    margin-bottom: 1.05em !important;
+}
+
+.resume-preview.template-royal-burgundy .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #4c0519;
+}
+
+.resume-preview.template-royal-burgundy .header p,
+.resume-preview.template-royal-burgundy .contact-info i,
+.resume-preview.template-royal-burgundy .contact-info a,
+.resume-preview.template-royal-burgundy .company,
+.resume-preview.template-royal-burgundy .institution,
+.resume-preview.template-royal-burgundy .project-tools,
+.resume-preview.template-royal-burgundy .section-title {
+    color: #881337;
+}
+
+.resume-preview.template-royal-burgundy .preview-left-col {
+    background: #fff1f2;
+    padding: 0.95em;
+    border-radius: 6px;
+}
+
+.resume-preview.template-royal-burgundy .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    border-bottom: 1.5px solid #fecdd3;
+}
+
+.resume-preview.template-royal-burgundy .skill-tag {
+    background: #ffffff;
+    border-color: #fecdd3;
+    color: #881337;
+    border-radius: 4px;
+}
+
+/* 24. Dense Two-Column (Professional 2-Col Right — Compact Finance/Eng Split) */
+.resume-preview.template-compact-two-tier {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-compact-two-tier .preview-two-col {
+    flex-direction: row-reverse;
+}
+
+.resume-preview.template-compact-two-tier .preview-left-col {
+    width: 32%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.85em;
+    border-radius: 4px;
+}
+
+.resume-preview.template-compact-two-tier .header {
+    border-left: 5px solid #334155;
+    padding-left: 0.85em;
+    margin-bottom: 0.95em !important;
+}
+
+.resume-preview.template-compact-two-tier .header h1 {
+    font-size: 1.95em !important;
+    color: #0f172a;
+}
+
+.resume-preview.template-compact-two-tier .header p,
+.resume-preview.template-compact-two-tier .contact-info i,
+.resume-preview.template-compact-two-tier .contact-info a,
+.resume-preview.template-compact-two-tier .company,
+.resume-preview.template-compact-two-tier .institution,
+.resume-preview.template-compact-two-tier .project-tools,
+.resume-preview.template-compact-two-tier .section-title {
+    color: #334155;
+}
+
+.resume-preview.template-compact-two-tier .section-title {
+    border-bottom: 1.5px solid #94a3b8;
+    font-size: 0.88em !important;
+}
+
+.resume-preview.template-compact-two-tier .skill-tag {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #334155;
+    border-radius: 3px;
+}
+
+/* 25. Terracotta Warm (Casual Single — Clay Wash Header & Pill Section Badges) */
+.resume-preview.template-terracotta-warm {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #292524;
+}
+
+.resume-preview.template-terracotta-warm .header {
+    background: #fff7ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: 14px;
+    padding: 1.05em 1.25em;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-terracotta-warm .header h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #7c2d12;
+}
+
+.resume-preview.template-terracotta-warm .header p,
+.resume-preview.template-terracotta-warm .contact-info i,
+.resume-preview.template-terracotta-warm .contact-info a,
+.resume-preview.template-terracotta-warm .company,
+.resume-preview.template-terracotta-warm .institution,
+.resume-preview.template-terracotta-warm .project-tools {
+    color: #c2410c;
+}
+
+.resume-preview.template-terracotta-warm .section-title {
+    display: inline-block;
+    background: #ffedd5;
+    color: #9a3412;
+    border-bottom: none;
+    padding: 0.2em 0.8em;
+    border-radius: 999px;
+}
+
+.resume-preview.template-terracotta-warm .skill-tag {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #9a3412;
+}
+
+/* 26. Ocean Breeze (Casual 2-Col Left — Lagoon Gradient Banner & Sky Sidebar) */
+.resume-preview.template-ocean-wave {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-ocean-wave .header {
+    background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.15em 1.3em;
+    border-bottom: none;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-ocean-wave .header h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #ffffff;
+}
+
+.resume-preview.template-ocean-wave .header p {
+    color: #bae6fd;
+}
+
+.resume-preview.template-ocean-wave .preview-left-col {
+    background: #f0f9ff;
+    padding: 0.95em;
+    border-radius: 10px;
+}
+
+.resume-preview.template-ocean-wave .contact-info i,
+.resume-preview.template-ocean-wave .contact-info a,
+.resume-preview.template-ocean-wave .company,
+.resume-preview.template-ocean-wave .institution,
+.resume-preview.template-ocean-wave .project-tools,
+.resume-preview.template-ocean-wave .section-title {
+    color: #0369a1;
+}
+
+.resume-preview.template-ocean-wave .section-title {
+    border-bottom: 2px solid #bae6fd;
+}
+
+.resume-preview.template-ocean-wave .skill-tag {
+    background: #ffffff;
+    border-color: #7dd3fc;
+    color: #0369a1;
+}
+
+/* 27. Matcha Paper (Casual Single — Organic Botanical Sage & Warm Sand Cards) */
+.resume-preview.template-matcha-soft {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1f2937;
+}
+
+.resume-preview.template-matcha-soft .header {
+    background: #f7fee7;
+    border-bottom: 2.5px solid #65a30d;
+    border-radius: 10px;
+    padding: 1em 1.2em;
+    margin-bottom: 0.85em !important;
+}
+
+.resume-preview.template-matcha-soft .header h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #365314;
+}
+
+.resume-preview.template-matcha-soft .header p,
+.resume-preview.template-matcha-soft .contact-info i,
+.resume-preview.template-matcha-soft .contact-info a,
+.resume-preview.template-matcha-soft .company,
+.resume-preview.template-matcha-soft .institution,
+.resume-preview.template-matcha-soft .project-tools {
+    color: #4d7c0f;
+}
+
+.resume-preview.template-matcha-soft .section-title {
+    color: #365314;
+    border-bottom: 1.5px dashed #bef264;
+}
+
+.resume-preview.template-matcha-soft .skill-tag {
+    background: #ecfccb;
+    border-color: #bef264;
+    color: #365314;
+}
+
+/* 28. Sunrise Amber (Casual Single — Golden Top Bar & Warm Rounded Pill Tags) */
+.resume-preview.template-sunrise-card {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-sunrise-card .header {
+    border-top: 6px solid #f59e0b;
+    background: #fffbeb;
+    padding: 0.9em 1.15em;
+    border-radius: 0 0 12px 12px;
+    border-bottom: 1px solid #fde68a;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-sunrise-card .header h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #78350f;
+}
+
+.resume-preview.template-sunrise-card .header p,
+.resume-preview.template-sunrise-card .contact-info i,
+.resume-preview.template-sunrise-card .contact-info a,
+.resume-preview.template-sunrise-card .company,
+.resume-preview.template-sunrise-card .institution,
+.resume-preview.template-sunrise-card .project-tools {
+    color: #d97706;
+}
+
+.resume-preview.template-sunrise-card .section-title {
+    color: #92400e;
+    border-bottom: 2px solid #fcd34d;
+}
+
+.resume-preview.template-sunrise-card .skill-tag {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+/* 29. Terminal Dark-Bar (Creative Single — Hacker Terminal Banner & Neon Lime) */
+.resume-preview.template-cyber-terminal {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #09090b;
+}
+
+.resume-preview.template-cyber-terminal .header {
+    background: #09090b;
+    color: #fafafa;
+    border-left: 5px solid #22c55e;
+    padding: 1.05em 1.25em;
+    border-radius: 6px;
+    margin-bottom: 0.9em !important;
+}
+
+.resume-preview.template-cyber-terminal .header h1 {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    color: #ffffff;
+}
+
+.resume-preview.template-cyber-terminal .header p {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    color: #4ade80;
+}
+
+.resume-preview.template-cyber-terminal .contact-info i,
+.resume-preview.template-cyber-terminal .contact-info a,
+.resume-preview.template-cyber-terminal .company,
+.resume-preview.template-cyber-terminal .institution,
+.resume-preview.template-cyber-terminal .project-tools {
+    color: #16a34a;
+}
+
+.resume-preview.template-cyber-terminal .section-title {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    color: #09090b;
+    border-bottom: 1.5px solid #22c55e;
+}
+
+.resume-preview.template-cyber-terminal .section-title::before {
+    content: ">_ ";
+    color: #16a34a;
+}
+
+.resume-preview.template-cyber-terminal .skill-tag {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    background: #18181b;
+    border-color: #27272a;
+    color: #4ade80;
+    border-radius: 4px;
+}
+
+/* 30. Editorial Noir (Creative 2-Col Right — High-Contrast Black & Rose) */
+.resume-preview.template-magazine-noir {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #18181b;
+}
+
+.resume-preview.template-magazine-noir .preview-two-col {
+    flex-direction: row-reverse;
+}
+
+.resume-preview.template-magazine-noir .preview-left-col {
+    width: 34%;
+    background: #fdf2f8;
+    border-left: 2px solid #db2777;
+    padding: 0.95em;
+}
+
+.resume-preview.template-magazine-noir .header {
+    background: #18181b;
+    color: #ffffff;
+    padding: 1.15em 1.3em;
+    border-bottom: none;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-magazine-noir .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #ffffff;
+    font-size: 2.2em !important;
+}
+
+.resume-preview.template-magazine-noir .header p {
+    color: #f472b6;
+}
+
+.resume-preview.template-magazine-noir .contact-info i,
+.resume-preview.template-magazine-noir .contact-info a,
+.resume-preview.template-magazine-noir .company,
+.resume-preview.template-magazine-noir .institution,
+.resume-preview.template-magazine-noir .project-tools,
+.resume-preview.template-magazine-noir .section-title {
+    color: #be185d;
+}
+
+.resume-preview.template-magazine-noir .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    border-bottom: 1.5px solid #18181b;
+}
+
+.resume-preview.template-magazine-noir .skill-tag {
+    background: #ffffff;
+    border-color: #f9a8d4;
+    color: #9d174d;
+    border-radius: 3px;
+}
+
+/* 31. Blueprint Grid (Creative Full-Height Sidebar — Drafting Cobalt & Mono Tags) */
+.resume-preview.template-architect-blueprint {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    color: #0f172a;
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col {
+    width: 34%;
+    background: #1e3a8a;
+    color: #eff6ff;
+    padding: 1.15em 1em;
+    border-radius: 4px;
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col .section-title {
+    color: #93c5fd;
+    border-bottom-color: rgba(147, 197, 253, 0.35);
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col .contact-info {
+    color: #dbeafe;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col .contact-info i,
+.resume-preview.template-architect-blueprint .preview-left-col .contact-info a {
+    color: #bfdbfe;
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col h3 {
+    color: #ffffff;
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col .text-slate-500 {
+    color: #bfdbfe !important;
+}
+
+.resume-preview.template-architect-blueprint .preview-left-col .skill-tag {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(191, 219, 254, 0.4);
+    color: #ffffff;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.resume-preview.template-architect-blueprint .header {
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 0.65em;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-architect-blueprint .header p,
+.resume-preview.template-architect-blueprint .preview-right-col .section-title,
+.resume-preview.template-architect-blueprint .company,
+.resume-preview.template-architect-blueprint .institution,
+.resume-preview.template-architect-blueprint .project-tools {
+    color: #1d4ed8;
+}
+
+.resume-preview.template-architect-blueprint .preview-right-col .section-title {
+    border-bottom-color: #93c5fd;
+}
+
+/* 32. Plum Designer (Creative 2-Col Left — Plum Gradient Ribbon & Lilac Sidebar) */
+.resume-preview.template-plum-ribbon {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    color: #1e293b;
+}
+
+.resume-preview.template-plum-ribbon .header {
+    background: linear-gradient(135deg, #581c87 0%, #be185d 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 1.15em 1.3em;
+    border-bottom: none;
+    margin-bottom: 1em !important;
+}
+
+.resume-preview.template-plum-ribbon .header h1 {
+    color: #ffffff;
+}
+
+.resume-preview.template-plum-ribbon .header p {
+    color: #f5d0fe;
+}
+
+.resume-preview.template-plum-ribbon .preview-left-col {
+    background: #fdf4ff;
+    padding: 0.95em;
+    border-radius: 10px;
+}
+
+.resume-preview.template-plum-ribbon .contact-info i,
+.resume-preview.template-plum-ribbon .contact-info a,
+.resume-preview.template-plum-ribbon .company,
+.resume-preview.template-plum-ribbon .institution,
+.resume-preview.template-plum-ribbon .project-tools,
+.resume-preview.template-plum-ribbon .section-title {
+    color: #7e22ce;
+}
+
+.resume-preview.template-plum-ribbon .section-title {
+    border-bottom: 2px solid #f0abfc;
+}
+
+.resume-preview.template-plum-ribbon .skill-tag {
+    background: #ffffff;
+    border-color: #e879f9;
+    color: #6b21a8;
+}
+
+/* ==========================================================================
    Style Picker Cards & Scaled Live A4 Miniatures
    ========================================================================== */
 .style-option-card {
@@ -1045,14 +2025,30 @@ body {
     border-color: var(--resume-accent) !important;
 }
 
-.resume-preview.has-custom-accent.template-creative-mint .header p {
-    color: var(--resume-accent) !important;
+.resume-preview.has-custom-accent.template-creative-mint .header p,
+.resume-preview.has-custom-accent.template-linear-slate .header p,
+.resume-preview.has-custom-accent.template-sapphire-band .header p,
+.resume-preview.has-custom-accent.template-ocean-wave .header p,
+.resume-preview.has-custom-accent.template-cyber-terminal .header p,
+.resume-preview.has-custom-accent.template-magazine-noir .header p,
+.resume-preview.has-custom-accent.template-plum-ribbon .header p {
+    color: #e2e8f0 !important;
 }
 
 .resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .section-title,
 .resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .contact-info i,
-.resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .contact-info a {
+.resume-preview.has-custom-accent.template-nordic-dark-sidebar .preview-left-col .contact-info a,
+.resume-preview.has-custom-accent.template-charcoal-sidebar .preview-left-col .section-title,
+.resume-preview.has-custom-accent.template-charcoal-sidebar .preview-left-col .contact-info i,
+.resume-preview.has-custom-accent.template-charcoal-sidebar .preview-left-col .contact-info a,
+.resume-preview.has-custom-accent.template-architect-blueprint .preview-left-col .section-title,
+.resume-preview.has-custom-accent.template-architect-blueprint .preview-left-col .contact-info i,
+.resume-preview.has-custom-accent.template-architect-blueprint .preview-left-col .contact-info a {
     color: var(--resume-accent) !important;
+}
+
+.resume-preview.has-custom-accent.template-tokyo-minimal .section-title::before {
+    background: var(--resume-accent) !important;
 }
 
 .resume-preview.has-custom-accent.template-timeline-pro .timeline-list > div::before,
@@ -1062,7 +2058,8 @@ body {
     background: var(--resume-accent) !important;
 }
 
-.resume-preview.has-custom-accent.template-tech-mono .section-title::before {
+.resume-preview.has-custom-accent.template-tech-mono .section-title::before,
+.resume-preview.has-custom-accent.template-cyber-terminal .section-title::before {
     color: var(--resume-accent) !important;
 }
 

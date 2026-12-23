@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4f46e5">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -841,13 +841,13 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-slate-100">
                     <div>
                         <h2 id="styleGalleryTitle" class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fas fa-palette text-indigo-600"></i> Choose Resume Style
+                            <i class="fas fa-palette text-indigo-600"></i> Choose Resume Style <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">32 Styles</span>
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">Live miniature A4 previews — click any style or pick a custom accent color</p>
                     </div>
                     <div class="flex items-center justify-between sm:justify-end gap-3">
                         <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-0.5 rounded-lg" id="modalStyleFilterBar" role="group" aria-label="Filter gallery styles">
-                            <button type="button" data-modal-filter="all" class="modal-style-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">All</button>
+                            <button type="button" data-modal-filter="all" class="modal-style-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">All (32)</button>
                             <button type="button" data-modal-filter="Modern" class="modal-style-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Modern</button>
                             <button type="button" data-modal-filter="Professional" class="modal-style-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Professional</button>
                             <button type="button" data-modal-filter="Casual" class="modal-style-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Casual</button>
@@ -1130,7 +1130,7 @@
                 </div>
                 <p class="text-xs text-slate-500 mb-3">Drag the image to center your face, adjust zoom, or apply Corporate B&amp;W.</p>
                 <div class="flex justify-center mb-4">
-                    <canvas id="photoCropCanvas" width="240" height="240" class="rounded-xl border-2 border-indigo-200 cursor-grab bg-slate-100"></canvas>
+                    <canvas id="photoCropCanvas" width="240" height="240" class="rounded-xl border-2 border-indigo-200 cursor-grab bg-slate-100 touch-none"></canvas>
                 </div>
                 <div class="space-y-3 mb-5">
                     <div>
@@ -1383,7 +1383,7 @@
                 }
             });
 
-            // Resume Styles / Templates Registry (12 distinct layouts & visual systems)
+            // Resume Styles / Templates Registry (32 distinct layouts & visual systems)
             const RESUME_STYLES = [
                 {
                     id: 'modern-indigo',
@@ -1480,6 +1480,166 @@
                     desc: 'Modern rounded violet cards per section',
                     layout: 'single',
                     badgeClass: 'bg-violet-50 text-violet-700'
+                },
+                {
+                    id: 'swiss-grid',
+                    name: 'Swiss Precision',
+                    category: 'Modern',
+                    desc: 'Bold top monolith rule & square skill chips',
+                    layout: 'single',
+                    badgeClass: 'bg-rose-50 text-rose-700'
+                },
+                {
+                    id: 'tokyo-minimal',
+                    name: 'Tokyo Zen',
+                    category: 'Modern',
+                    desc: 'Airy minimalist layout with vermilion markers',
+                    layout: 'single',
+                    badgeClass: 'bg-red-50 text-red-700'
+                },
+                {
+                    id: 'linear-slate',
+                    name: 'Linear Dark Header',
+                    category: 'Modern',
+                    desc: 'Dark slate header card & cyan hairline',
+                    layout: 'single',
+                    badgeClass: 'bg-cyan-50 text-cyan-700'
+                },
+                {
+                    id: 'cobalt-split',
+                    name: 'Cobalt Split',
+                    category: 'Modern',
+                    desc: 'Cool ice-blue right rail & cobalt accents',
+                    layout: 'two-col-right',
+                    badgeClass: 'bg-blue-50 text-blue-700'
+                },
+                {
+                    id: 'emerald-metric',
+                    name: 'Product Growth',
+                    category: 'Modern',
+                    desc: 'Emerald left-accent header & metric banners',
+                    layout: 'single',
+                    badgeClass: 'bg-emerald-50 text-emerald-700'
+                },
+                {
+                    id: 'clean-nordic',
+                    name: 'Scandi Crisp',
+                    category: 'Modern',
+                    desc: 'Hairline left rail & warm neutral stone grid',
+                    layout: 'two-col-left',
+                    badgeClass: 'bg-stone-100 text-stone-700'
+                },
+                {
+                    id: 'oxford-ivy',
+                    name: 'Oxford Academic',
+                    category: 'Professional',
+                    desc: 'Cormorant serif masthead & double rules',
+                    layout: 'single',
+                    badgeClass: 'bg-slate-100 text-slate-800'
+                },
+                {
+                    id: 'manhattan-law',
+                    name: 'Manhattan Legal',
+                    category: 'Professional',
+                    desc: 'High-authority monochrome serif prestige',
+                    layout: 'single',
+                    badgeClass: 'bg-neutral-100 text-neutral-800'
+                },
+                {
+                    id: 'charcoal-sidebar',
+                    name: 'Obsidian Sidebar',
+                    category: 'Professional',
+                    desc: 'Full-height charcoal sidebar & warm gold',
+                    layout: 'full-sidebar-left',
+                    badgeClass: 'bg-amber-50 text-amber-800'
+                },
+                {
+                    id: 'sapphire-band',
+                    name: 'Sapphire Executive',
+                    category: 'Professional',
+                    desc: 'Deep navy header band & gold trim',
+                    layout: 'single',
+                    badgeClass: 'bg-indigo-50 text-indigo-800'
+                },
+                {
+                    id: 'royal-burgundy',
+                    name: 'Burgundy Diplomat',
+                    category: 'Professional',
+                    desc: 'Wine-red serif headers & rose-tint sidebar',
+                    layout: 'two-col-left',
+                    badgeClass: 'bg-rose-50 text-rose-800'
+                },
+                {
+                    id: 'compact-two-tier',
+                    name: 'Dense Two-Column',
+                    category: 'Professional',
+                    desc: 'High-density right rail built for finance/eng',
+                    layout: 'two-col-right',
+                    badgeClass: 'bg-slate-100 text-slate-700'
+                },
+                {
+                    id: 'terracotta-warm',
+                    name: 'Terracotta Warm',
+                    category: 'Casual',
+                    desc: 'Warm sand header & rounded pill headings',
+                    layout: 'single',
+                    badgeClass: 'bg-orange-50 text-orange-700'
+                },
+                {
+                    id: 'ocean-wave',
+                    name: 'Ocean Breeze',
+                    category: 'Casual',
+                    desc: 'Lagoon gradient banner & sky-tint sidebar',
+                    layout: 'two-col-left',
+                    badgeClass: 'bg-sky-50 text-sky-700'
+                },
+                {
+                    id: 'matcha-soft',
+                    name: 'Matcha Paper',
+                    category: 'Casual',
+                    desc: 'Soft botanical sage palette & dashed dividers',
+                    layout: 'single',
+                    badgeClass: 'bg-lime-50 text-lime-800'
+                },
+                {
+                    id: 'sunrise-card',
+                    name: 'Sunrise Amber',
+                    category: 'Casual',
+                    desc: 'Golden top bar & friendly rounded tags',
+                    layout: 'single',
+                    badgeClass: 'bg-amber-50 text-amber-800'
+                },
+                {
+                    id: 'cyber-terminal',
+                    name: 'Terminal Dark-Bar',
+                    category: 'Creative',
+                    desc: 'CLI dark banner with neon green >_ prompts',
+                    layout: 'single',
+                    badgeClass: 'bg-zinc-900 text-green-400'
+                },
+                {
+                    id: 'magazine-noir',
+                    name: 'Editorial Noir',
+                    category: 'Creative',
+                    desc: 'Bold black masthead & rose-pink right rail',
+                    layout: 'two-col-right',
+                    badgeClass: 'bg-pink-50 text-pink-700'
+                },
+                {
+                    id: 'architect-blueprint',
+                    name: 'Blueprint Grid',
+                    category: 'Creative',
+                    desc: 'Drafting cobalt full sidebar & mono tags',
+                    layout: 'full-sidebar-left',
+                    badgeClass: 'bg-blue-50 text-blue-800'
+                },
+                {
+                    id: 'plum-ribbon',
+                    name: 'Plum Designer',
+                    category: 'Creative',
+                    desc: 'Plum gradient banner & lilac left column',
+                    layout: 'two-col-left',
+                    badgeClass: 'bg-fuchsia-50 text-fuchsia-700'
                 }
             ];
 
@@ -1697,16 +1857,17 @@
                 const projEl = block('projects');
                 const certEl = block('certifications');
                 const intEl = block('interests');
+                const customEl = block('custom');
 
                 if (layout === 'full-sidebar-left') {
                     twoColWrapper.classList.remove('hidden');
                     [contactEl, skillsEl, certEl, intEl].forEach(el => { if (el) leftCol.appendChild(el); });
-                    [previewHeader, summaryEl, expEl, eduEl, projEl].forEach(el => { if (el) rightCol.appendChild(el); });
+                    [previewHeader, summaryEl, expEl, eduEl, projEl, customEl].forEach(el => { if (el) rightCol.appendChild(el); });
                 } else if (layout === 'two-col-left' || layout === 'two-col-right') {
                     contentWrapper.prepend(previewHeader);
                     twoColWrapper.classList.remove('hidden');
                     [contactEl, skillsEl, certEl, intEl].forEach(el => { if (el) leftCol.appendChild(el); });
-                    [summaryEl, expEl, eduEl, projEl].forEach(el => { if (el) rightCol.appendChild(el); });
+                    [summaryEl, expEl, eduEl, projEl, customEl].forEach(el => { if (el) rightCol.appendChild(el); });
                 } else {
                     contentWrapper.prepend(previewHeader);
                     twoColWrapper.classList.add('hidden');
@@ -2155,7 +2316,11 @@
                 preview.style.position = 'relative';
                 preview.style.top = '';
                 preview.style.left = '';
+                preview.style.marginBottom = '';
                 wrapper.style.height = '';
+                wrapper.style.overflow = '';
+                wrapper.style.overflowX = '';
+                wrapper.style.overflowY = '';
 
                 const isDesktop = window.innerWidth >= 1024;
                 const availW = Math.max(200, (wrapper.clientWidth || container.clientWidth) - 12);
@@ -2177,16 +2342,29 @@
                     return;
                 }
 
-                wrapper.style.overflow = 'hidden';
                 if (isDesktop && wrapper.clientHeight > 0) {
-                    const availH = Math.max(240, wrapper.clientHeight - 8);
-                    const scale = Math.min(scaleX, availH / targetHeight, 1);
-                    preview.style.position = 'absolute';
-                    preview.style.top = '50%';
-                    preview.style.left = '50%';
-                    preview.style.transformOrigin = 'center center';
-                    preview.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                    if (currentPageMode === 'multi') {
+                        const scale = Math.min(scaleX, 0.96);
+                        wrapper.style.overflowX = 'hidden';
+                        wrapper.style.overflowY = 'auto';
+                        preview.style.position = 'absolute';
+                        preview.style.top = '10px';
+                        preview.style.left = '50%';
+                        preview.style.marginBottom = '20px';
+                        preview.style.transformOrigin = 'top center';
+                        preview.style.transform = `translateX(-50%) scale(${scale})`;
+                    } else {
+                        wrapper.style.overflow = 'hidden';
+                        const availH = Math.max(240, wrapper.clientHeight - 8);
+                        const scale = Math.min(scaleX, availH / targetHeight, 1);
+                        preview.style.position = 'absolute';
+                        preview.style.top = '50%';
+                        preview.style.left = '50%';
+                        preview.style.transformOrigin = 'center center';
+                        preview.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                    }
                 } else {
+                    wrapper.style.overflow = 'hidden';
                     const scale = Math.min(scaleX, 1);
                     wrapper.style.justifyContent = 'center';
                     preview.style.transformOrigin = 'top center';
@@ -2406,7 +2584,13 @@
             }
 
             function bindAccordionEvents(element, removeBtnSelector, onChange) {
-                element.setAttribute('draggable', 'true');
+                element.draggable = false;
+                const dragHandle = element.querySelector('.drag-handle');
+                if (dragHandle) {
+                    dragHandle.addEventListener('pointerdown', () => { element.draggable = true; });
+                    dragHandle.addEventListener('pointerup', () => { element.draggable = false; });
+                }
+                element.addEventListener('dragend', () => { element.draggable = false; });
                 const header = element.querySelector('.accordion-header');
                 const content = element.querySelector('.accordion-content');
                 const arrow = element.querySelector('.accordion-arrow');
@@ -3682,7 +3866,12 @@
                 const sharePayload = { ...data, includePhoto: false, photoData: '' };
                 try {
                     const jsonStr = JSON.stringify(sharePayload);
-                    const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+                    const utf8Bytes = new TextEncoder().encode(jsonStr);
+                    let binStr = '';
+                    for (let i = 0; i < utf8Bytes.length; i += 0x8000) {
+                        binStr += String.fromCharCode.apply(null, utf8Bytes.subarray(i, i + 0x8000));
+                    }
+                    const encoded = btoa(binStr);
                     const shareUrl = `${window.location.origin}${window.location.pathname}#resume=${encoded}`;
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         await navigator.clipboard.writeText(shareUrl);
@@ -4933,17 +5122,21 @@
                 }
             });
 
-            // Initialize: Restore shared URL hash (#resume=...) or auto-saved draft, and honor ?style=, ?accent=, ?sample=1
+            // Initialize: Restore shared URL hash (#resume=...) or auto-saved draft, and honor ?style=, ?accent=, ?sample=1, ?import=1
             let restoredDraft = false;
             const urlParams = new URLSearchParams(window.location.search);
             const requestedStyle = urlParams.get('style');
             const requestedAccent = urlParams.get('accent');
             const requestedSample = urlParams.get('sample') === '1';
+            const requestedImport = urlParams.get('import') === '1';
 
             if (window.location.hash && window.location.hash.startsWith('#resume=')) {
                 try {
                     const encoded = window.location.hash.slice('#resume='.length);
-                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
+                    const binStr = atob(encoded);
+                    const utf8Bytes = new Uint8Array(binStr.length);
+                    for (let i = 0; i < binStr.length; i++) utf8Bytes[i] = binStr.charCodeAt(i);
+                    const jsonStr = new TextDecoder().decode(utf8Bytes);
                     const rawShared = JSON.parse(jsonStr);
                     const cleanShared = sanitizeImportedResumeData(rawShared);
                     if (cleanShared) {
@@ -4998,6 +5191,13 @@
                 if (requestedAccent) {
                     applyAccentColor(requestedAccent, true);
                 }
+            }
+
+            if (requestedImport) {
+                setTimeout(() => {
+                    document.getElementById('importTextModal').classList.remove('hidden');
+                    document.getElementById('importRawTextInput').focus();
+                }, 80);
             }
 
             // Enhanced Resume Parser + File Uploader (.pdf, .docx, .txt)
@@ -5275,11 +5475,26 @@
                 if (!btn || !this._reposCache) return;
                 const repo = this._reposCache[Number(btn.dataset.ghIdx)];
                 if (!repo) return;
+                const existingProjects = Array.from(document.querySelectorAll('.project-item'));
+                if (existingProjects.some(item => item.querySelector('.project-title-input')?.value.trim().toLowerCase() === (repo.name || '').trim().toLowerCase())) {
+                    showToast(`"${repo.name}" is already in your Projects section.`, 'info');
+                    return;
+                }
                 recordHistorySnapshot();
                 const descLines = [
                     repo.description ? `- ${repo.description}` : '- Open-source software repository built and maintained on GitHub.',
                     repo.stargazers_count > 0 ? `- Earned ${repo.stargazers_count} GitHub stars (${repo.forks_count || 0} forks).` : ''
                 ].filter(Boolean).join('\n');
+
+                if (existingProjects.length === 1) {
+                    const first = existingProjects[0];
+                    const t = first.querySelector('.project-title-input');
+                    const tl = first.querySelector('.project-tools-input');
+                    const d = first.querySelector('.project-description-input');
+                    if (t && !t.value.trim() && (!tl || !tl.value.trim()) && (!d || !d.value.trim())) {
+                        first.remove();
+                    }
+                }
                 addProjectItem({
                     title: repo.name,
                     tools: repo.language || 'Git, GitHub',
@@ -5375,25 +5590,44 @@
             let cropDragStartX = 0;
             let cropDragStartY = 0;
 
-            function drawPhotoCropCanvas() {
-                const ctx = photoCropCanvas.getContext('2d');
-                ctx.clearRect(0, 0, photoCropCanvas.width, photoCropCanvas.height);
+            function renderCropImageToCtx(ctx, size, showGuide) {
+                ctx.clearRect(0, 0, size, size);
                 if (!cropSourceImg) return;
 
                 const zoom = Number(photoCropZoom.value) || 1;
-                document.getElementById('photoCropZoomVal').textContent = `${zoom.toFixed(1)}x`;
-                const baseScale = Math.max(photoCropCanvas.width / cropSourceImg.width, photoCropCanvas.height / cropSourceImg.height);
+                const ratio = size / photoCropCanvas.width;
+                const baseScale = Math.max(size / cropSourceImg.width, size / cropSourceImg.height);
                 const drawW = cropSourceImg.width * baseScale * zoom;
                 const drawH = cropSourceImg.height * baseScale * zoom;
-                const x = (photoCropCanvas.width - drawW) / 2 + cropPanX;
-                const y = (photoCropCanvas.height - drawH) / 2 + cropPanY;
+                const x = (size - drawW) / 2 + cropPanX * ratio;
+                const y = (size - drawH) / 2 + cropPanY * ratio;
 
                 ctx.save();
                 ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, photoCropCanvas.width, photoCropCanvas.height);
+                ctx.fillRect(0, 0, size, size);
                 ctx.filter = photoCropGray.checked ? 'grayscale(100%) contrast(1.06)' : 'none';
                 ctx.drawImage(cropSourceImg, x, y, drawW, drawH);
                 ctx.restore();
+
+                if (showGuide) {
+                    const selectedShape = document.querySelector('input[name="photoFrameStyle"]:checked')?.value || 'passport';
+                    if (selectedShape === 'circle') {
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(79, 70, 229, 0.78)';
+                        ctx.lineWidth = 2;
+                        ctx.setLineDash([5, 4]);
+                        ctx.beginPath();
+                        ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+
+            function drawPhotoCropCanvas() {
+                const zoom = Number(photoCropZoom.value) || 1;
+                document.getElementById('photoCropZoomVal').textContent = `${zoom.toFixed(1)}x`;
+                renderCropImageToCtx(photoCropCanvas.getContext('2d'), photoCropCanvas.width, true);
             }
 
             function openPhotoCropStudio(dataUrl) {
@@ -5410,18 +5644,22 @@
                 img.src = dataUrl;
             }
 
-            photoCropCanvas.addEventListener('mousedown', e => {
+            photoCropCanvas.addEventListener('pointerdown', e => {
                 isDraggingCrop = true;
                 cropDragStartX = e.clientX - cropPanX;
                 cropDragStartY = e.clientY - cropPanY;
+                if (photoCropCanvas.setPointerCapture) {
+                    try { photoCropCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+                }
             });
-            window.addEventListener('mousemove', e => {
+            window.addEventListener('pointermove', e => {
                 if (!isDraggingCrop) return;
                 cropPanX = e.clientX - cropDragStartX;
                 cropPanY = e.clientY - cropDragStartY;
                 drawPhotoCropCanvas();
             });
-            window.addEventListener('mouseup', () => { isDraggingCrop = false; });
+            window.addEventListener('pointerup', () => { isDraggingCrop = false; });
+            window.addEventListener('pointercancel', () => { isDraggingCrop = false; });
             photoCropZoom.addEventListener('input', drawPhotoCropCanvas);
             photoCropGray.addEventListener('change', drawPhotoCropCanvas);
 
@@ -5432,11 +5670,11 @@
             document.getElementById('closePhotoCropBtn').addEventListener('click', () => closeModal('photoCropModal'));
             document.getElementById('cancelPhotoCropBtn').addEventListener('click', () => closeModal('photoCropModal'));
             document.getElementById('applyPhotoCropBtn').addEventListener('click', function() {
+                if (!cropSourceImg) return;
                 const exportCanvas = document.createElement('canvas');
                 exportCanvas.width = 420;
                 exportCanvas.height = 420;
-                const ctx = exportCanvas.getContext('2d');
-                ctx.drawImage(photoCropCanvas, 0, 0, 420, 420);
+                renderCropImageToCtx(exportCanvas.getContext('2d'), 420, false);
                 const resultUrl = exportCanvas.toDataURL('image/jpeg', 0.88);
                 previewPhotoImg.setAttribute('src', resultUrl);
                 previewPhotoContainer.classList.remove('hidden');
@@ -5669,7 +5907,24 @@
                 const name = data.personalInfo.fullName.trim() || 'Resume';
                 const accent = currentAccentColor || '#4f46e5';
                 const sheetHtml = document.getElementById('previewContentWrapper').innerHTML;
-                const webHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${escapeHtml(name)} — Interactive Resume</title><script src="https://cdn.tailwindcss.com"><\/script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#1e293b;margin:0;padding:24px;}body.dark{background:#0f172a;color:#e2e8f0;}.sheet{max-width:840px;margin:0 auto;background:#fff;color:#1e293b;padding:42px;border-radius:14px;box-shadow:0 20px 45px rgba(15,23,42,.12);}.section-title{color:${accent};border-bottom:2px solid #e2e8f0;padding-bottom:4px;margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.92rem;}.skill-tag{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 10px;border-radius:999px;font-size:.82rem;margin:2px 4px 2px 0;}.toolbar{max-width:840px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px;}.btn{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:12px;}@media print{.toolbar{display:none;}body{background:#fff;padding:0;}.sheet{box-shadow:none;padding:0;}}</style></head><body><div class="toolbar"><button class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="document.body.classList.toggle('dark')">Toggle Theme</button><button class="btn" style="background:${accent};color:#fff;" onclick="window.print()">Print / Save PDF</button></div><main class="sheet resume-preview template-${escapeHtml(currentResumeStyle)}">${sheetHtml}</main></body></html>`;
+
+                let extractedTemplateCss = '';
+                try {
+                    for (const sheet of Array.from(document.styleSheets)) {
+                        let rules;
+                        try { rules = sheet.cssRules; } catch (_) { continue; }
+                        if (!rules) continue;
+                        for (const rule of Array.from(rules)) {
+                            const txt = rule.cssText || '';
+                            if (/\.resume-preview|\.template-|\.preview-two-col|\.preview-left-col|\.preview-right-col|\.resume-bullets|\.skill-tag|\.contact-info/.test(txt)) {
+                                extractedTemplateCss += txt + '\n';
+                            }
+                        }
+                    }
+                } catch (_) {}
+
+                const styleAttr = currentAccentColor ? ` style="--resume-accent:${escapeHtml(currentAccentColor)};"` : '';
+                const webHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${escapeHtml(name)} — Interactive Resume</title><script src="https://cdn.tailwindcss.com"><\/script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#1e293b;margin:0;padding:24px;}body.dark{background:#0f172a;color:#e2e8f0;}.toolbar{max-width:840px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px;}.btn{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:12px;}${extractedTemplateCss}.sheet.resume-preview{width:100%;max-width:840px;min-height:auto;margin:0 auto;background:#fff;color:#1e293b;padding:40px;border-radius:14px;box-shadow:0 20px 45px rgba(15,23,42,.12);font-size:15px;}@media print{.toolbar{display:none;}body{background:#fff;padding:0;}.sheet.resume-preview{box-shadow:none;border-radius:0;max-width:none;}}</style></head><body><div class="toolbar"><button class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="document.body.classList.toggle('dark')">Toggle Theme</button><button class="btn" style="background:${escapeHtml(accent)};color:#fff;" onclick="window.print()">Print / Save PDF</button></div><main class="sheet resume-preview template-${escapeHtml(currentResumeStyle)}"${styleAttr}>${sheetHtml}</main></body></html>`;
 
                 const blob = new Blob([webHtml], { type: 'text/html' });
                 const url = URL.createObjectURL(blob);
