@@ -3340,29 +3340,73 @@ body.dark-editor #aiConfigPanel #aiConfigClearBtn {
 /* Landing Page Dark Mode (Synced with editorTheme preference) */
 body.dark-landing {
     background-color: #0b1120 !important;
+    background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px) !important;
     color: #e2e8f0 !important;
 }
 
+body.dark-landing .glow-shape {
+    opacity: 0.16;
+}
+
 body.dark-landing header {
-    background-color: rgba(15, 23, 42, 0.88) !important;
+    background-color: rgba(15, 23, 42, 0.9) !important;
     border-color: #1f2937 !important;
 }
 
-body.dark-landing .text-slate-900,
-body.dark-landing .text-slate-800 {
+body.dark-landing #landingThemeToggle {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fbbf24 !important;
+}
+
+/* Keep miniature A4 sheets & mock paper previews crisp white with dark ink */
+body.dark-landing .style-mini-frame,
+body.dark-landing .style-mini-sheet,
+body.dark-landing #featurePreviewStage .bg-white {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+body.dark-landing .style-mini-sheet .text-slate-900,
+body.dark-landing .style-mini-sheet .text-slate-800,
+body.dark-landing #featurePreviewStage .bg-white .text-slate-900,
+body.dark-landing #featurePreviewStage .bg-white .text-slate-800 {
+    color: #0f172a !important;
+}
+
+body.dark-landing .style-mini-sheet .text-slate-700,
+body.dark-landing .style-mini-sheet .text-slate-600,
+body.dark-landing #featurePreviewStage .bg-white .text-slate-600 {
+    color: #334155 !important;
+}
+
+body.dark-landing .style-mini-sheet .text-slate-500,
+body.dark-landing #featurePreviewStage .bg-white .text-slate-500,
+body.dark-landing #featurePreviewStage .bg-white .text-slate-400 {
+    color: #64748b !important;
+}
+
+body.dark-landing .text-slate-900:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *),
+body.dark-landing .text-slate-800:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *) {
     color: #f8fafc !important;
 }
 
-body.dark-landing .text-slate-700 {
+body.dark-landing .text-slate-700:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *) {
     color: #cbd5e1 !important;
 }
 
-body.dark-landing .text-slate-600,
-body.dark-landing .text-slate-500 {
+body.dark-landing .text-slate-600:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *),
+body.dark-landing .text-slate-500:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *) {
     color: #94a3b8 !important;
 }
 
-body.dark-landing .bg-white,
+body.dark-landing .text-indigo-600:not(.style-mini-sheet *):not(#featurePreviewStage .bg-white *) {
+    color: #818cf8 !important;
+}
+
+body.dark-landing .bg-white:not(#featurePreviewStage .bg-white):not(.style-mini-sheet *),
+body.dark-landing .bg-white\/75,
+body.dark-landing .bg-white\/80,
 body.dark-landing .bg-white\/85,
 body.dark-landing .bg-white\/90,
 body.dark-landing .glass-card,
@@ -3371,23 +3415,91 @@ body.dark-landing details.bg-white {
     border-color: #1f2937 !important;
 }
 
-body.dark-landing .bg-slate-50 {
-    background-color: #162032 !important;
-    border-color: #293548 !important;
+body.dark-landing .glass-card:hover {
+    background-color: #1a2436 !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 18px 36px rgba(2, 6, 23, 0.55) !important;
 }
 
-body.dark-landing .bg-indigo-50,
+body.dark-landing .float-badge {
+    background-color: rgba(15, 23, 42, 0.96) !important;
+    border-color: #334155 !important;
+}
+
+body.dark-landing .comparison-pro-card {
+    background-image: linear-gradient(135deg, rgba(49, 46, 129, 0.42), rgba(15, 23, 42, 0.95), rgba(88, 28, 135, 0.34)) !important;
+    background-color: #111827 !important;
+    border-color: rgba(129, 140, 248, 0.38) !important;
+}
+
+body.dark-landing .bg-slate-50,
+body.dark-landing .bg-slate-100:not(#featurePreviewStage .bg-white *) {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-landing a.hover\:bg-slate-50:hover,
+body.dark-landing button.hover\:bg-slate-50:hover,
+body.dark-landing #featureOptionsGrid button:not([aria-selected="true"]):hover {
+    background-color: #1e293b !important;
+    border-color: #4f46e5 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-landing #featureOptionsGrid button[aria-selected="true"] {
+    background-color: #4f46e5 !important;
+    border-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+body.dark-landing .bg-indigo-50:not(#featureOptionsGrid button *),
 body.dark-landing .bg-purple-50,
 body.dark-landing .bg-emerald-50 {
-    background-color: rgba(79, 70, 229, 0.18) !important;
+    background-color: rgba(79, 70, 229, 0.22) !important;
     border-color: rgba(129, 140, 248, 0.35) !important;
     color: #c7d2fe !important;
+}
+
+body.dark-landing .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.18) !important;
+    color: #fda4af !important;
+}
+
+body.dark-landing .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    color: #fcd34d !important;
+}
+
+body.dark-landing #landingStyleFilters .landing-filter-btn.bg-indigo-600 {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
 }
 
 body.dark-landing .border-slate-200,
 body.dark-landing .border-slate-200\/80,
 body.dark-landing .border-slate-200\/70 {
     border-color: #1f2937 !important;
+}
+
+/* Protect miniature sheets inside Editor Style Gallery & Mobile Jump Bar in Dark Mode */
+body.dark-editor #mobilePreviewJumpBar {
+    background-color: #111827 !important;
+    border-color: #1f2937 !important;
+}
+
+body.dark-editor #mobilePreviewJumpBar a.bg-slate-100 {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor .style-mini-sheet .text-slate-700,
+body.dark-editor .style-mini-sheet .text-slate-600 {
+    color: #334155 !important;
+}
+
+body.dark-editor .style-mini-sheet .text-slate-500 {
+    color: #64748b !important;
 }
 
 body.dark-editor #aiChatMessages {
