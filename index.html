@@ -11,7 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/main.css?v=32">
     <style>
         html {
             scroll-behavior: smooth;
@@ -605,8 +605,10 @@
             });
 
             window.addEventListener('resize', () => requestAnimationFrame(scaleThumbs));
+            window.addEventListener('load', () => requestAnimationFrame(scaleThumbs));
             renderHeroPreview();
             renderGrid('all');
+            setTimeout(scaleThumbs, 120);
 
             // Interactive 14-Feature Explorer Showcase
             const LANDING_FEATURES = [

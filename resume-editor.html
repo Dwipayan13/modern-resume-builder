@@ -16,7 +16,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/main.css?v=32">
 </head>
 <body class="min-h-screen bg-slate-50 lg:overflow-hidden">
     <div class="max-w-[1600px] mx-auto px-3 md:px-4 py-2.5 lg:py-3 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
@@ -1924,6 +1924,7 @@
             document.getElementById('openStyleModalBtn').addEventListener('click', function() {
                 document.getElementById('styleGalleryModal').classList.remove('hidden');
                 renderStyleGrid('styleModalGrid', activeModalStyleFilter);
+                setTimeout(scaleStyleThumbnails, 50);
             });
 
             document.getElementById('closeStyleGalleryBtn').addEventListener('click', () => closeModal('styleGalleryModal'));
