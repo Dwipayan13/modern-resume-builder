@@ -437,35 +437,161 @@
         };
     }
 
-    function generateConversationalGuidance(message, resumeData, targetRoleObj) {
-        const msg = String(message || '').trim().toLowerCase();
-        const name = resumeData?.personalInfo?.fullName || 'there';
-        const role = targetRoleObj?.name || resumeData?.personalInfo?.jobTitle || 'your target role';
-        const skillsCount = (resumeData?.skills || []).length;
+    function generateConversationalGuidance(message, resumeData, targetRoleObj, history = [], jdText = '') {
+        const rawMsg = String(message || '').trim();
+        const msg = rawMsg.toLowerCase();
+        const p = resumeData?.personalInfo || {};
+        const name = p.fullName || 'there';
+        const role = targetRoleObj?.name || p.jobTitle || 'your target role';
+        const skills = Array.isArray(resumeData?.skills) ? resumeData.skills : [];
+        const exp = (resumeData?.experience || []).filter(e => e.jobTitle || e.company);
+        const proj = (resumeData?.projects || []).filter(pr => pr.title);
+        const edu = (resumeData?.education || []).filter(ed => ed.degree || ed.institution);
         const doctor = analyzeResumeDoctor(resumeData);
-        const gaps = analyzeCareerGaps(resumeData, targetRoleObj);
+        const gaps = analyzeCareerGaps(resumeData, targetRoleObj, jdText);
+        const ats = analyzeAtsDeep(resumeData, jdText);
 
-        if (/\b(improve|doctor|review|feedback|resume|fix|weak)\b/.test(msg)) {
-            const topTip = doctor.rewriteSuggestions[0];
+        const prevBotTexts = new Set(
+            (Array.isArray(history) ? history : [])
+                .filter(m => m && m.role === 'assistant' && m.text)
+                .map(m => String(m.text).trim())
+        );
+
+        const isFollowUp = /\b(more|else|another|next|again|continue|details|other|anything)\b/.test(msg);
+
+        const buildSummaryCandidate = () => {
+            const topSk = skills.slice(0, 5).map(s => (s.includes(':') ? s.split(':')[1].trim() : s)).join(', ');
+            const expPart = exp.length > 0
+                ? `with hands-on experience as ${exp[0].jobTitle || 'a team contributor'}${exp[0].company ? ` at ${exp[0].company}` : ''}`
+                : (edu.length > 0 ? `holding a ${edu[0].degree || 'technical background'}${edu[0].institution ? ` from ${edu[0].institution}` : ''}` : 'focused on practical problem solving');
+            const projPart = proj.length > 0 ? ` Built projects including ${proj[0].title}${proj[0].tools ? ` (${proj[0].tools})` : ''}.` : '';
             return [
-                `Here is an immediate diagnostic on your current resume for ${role} (Health: ${doctor.healthScore}/100):`,
-                topTip ? `• Upgrade bullet in "${topTip.section}": replace "${topTip.before}" with "${topTip.after}"` : '• Your active bullet phrasing looks crisp — focus next on adding factual scope metrics where possible.',
-                doctor.quantificationPrompts[0] ? `• Metric opportunity: "${doctor.quantificationPrompts[0].text}" — add measured impact numbers you actually achieved.` : '',
-                `• Completeness check: ${skillsCount} skills, ${(resumeData?.experience || []).length} experience entries, ${(resumeData?.projects || []).length} projects.`
-            ].filter(Boolean).join('\n');
-        }
-        if (/\b(gap|skill|learn|roadmap|missing|prepare)\b/.test(msg)) {
+                `**Honest Tailored Summary Draft** (grounded strictly in your fields):`,
+                `"Results-focused ${role} ${expPart}${topSk ? `, skilled in ${topSk}` : ''}.${projPart} Committed to clean execution, reliability, and clear communication."`,
+                `Tip: Paste this into Step 2 (Summary) and refine with specific outcomes you directly delivered.`
+            ].join('\n');
+        };
+
+        const buildBulletCandidate = () => {
+            const quoted = rawMsg.match(/["']([^"']{10,})["']/);
+            const candidate = quoted
+                ? quoted[1]
+                : (rawMsg.length > 22 && /\b(made|built|worked|created|responsible|helped|did|using)\b/i.test(rawMsg)
+                    ? rawMsg.replace(/^(?:can you\s+|please\s+)?(?:rewrite|improve|rephrase)\s*(?:this|my)?\s*(?:bullet|sentence)?[:\-]?\s*/i, '')
+                    : (doctor.rewriteSuggestions[0]?.before || ''));
+            if (!candidate) {
+                return `Paste any plain bullet in quotes (e.g., **"I made a website using HTML CSS and JavaScript"**) and I will generate 3 concise, honest action-verb upgrades without adding fake metrics.`;
+            }
             return [
-                `Target benchmark analysis for ${role} (${gaps.readinessPercent}% core coverage):`,
-                gaps.missingCore.length ? `• Core skills to build next: ${gaps.missingCore.join(', ')}` : '• Great coverage of core foundational skills!',
-                gaps.suggestedProjects[0] ? `• Recommended portfolio project: ${gaps.suggestedProjects[0].title} — ${gaps.suggestedProjects[0].desc}` : '',
-                '• Open Career Gap Analyzer in the sidebar to track weekly milestones.'
-            ].filter(Boolean).join('\n');
+                `**Safe Bullet Rewrites** for: "${candidate}"`,
+                `• **Standard:** ${rewriteBulletSafely(candidate, 'standard')}`,
+                `• **Concise:** ${rewriteBulletSafely(candidate, 'concise')}`,
+                `• **Technical:** ${rewriteBulletSafely(candidate, 'technical')}`
+            ].join('\n');
+        };
+
+        const buildDoctorCandidate = () => {
+            const findings = [];
+            doctor.grammarIssues.forEach(g => findings.push(`• **Typo (${g.section}):** ${g.issue}`));
+            doctor.rewriteSuggestions.forEach(rw => findings.push(`• **Bullet Upgrade (${rw.section}):** Replace "${rw.before}" → "${rw.after}"`));
+            doctor.actionVerbWarnings.forEach(w => findings.push(`• **Verb Variety:** ${w}`));
+            doctor.quantificationPrompts.slice(0, 2).forEach(q => findings.push(`• **Add Verified Scope (${q.section}):** "${q.text}" — ${q.advice}`));
+            const fresh = findings.filter(line => !Array.from(prevBotTexts).some(prev => prev.includes(line)));
+            const chosen = (fresh.length > 0 ? fresh : findings).slice(0, 3);
+            if (chosen.length === 0) {
+                return `Your resume prose scored **${doctor.healthScore}/100** cleanly with zero typos or weak verbs detected across ${skills.length} skills, ${exp.length} jobs, and ${proj.length} projects.`;
+            }
+            return [`**Resume Diagnostic for ${role} (${doctor.healthScore}/100):**`, ...chosen].join('\n');
+        };
+
+        const buildAtsCandidate = () => [
+            `**ATS Readiness Assessment (${ats.readinessPercent}%):**`,
+            ...ats.checks.map(c => `• ${c.ok ? 'Pass' : 'Review'}: ${c.label}`),
+            ...(ats.warnings.slice(0, 2).map(w => `• **Warning:** ${w}`)),
+            ats.jdAnalysis ? `• **JD Keyword Match:** ${ats.jdAnalysis.coveragePercent}% (Missing: ${ats.jdAnalysis.missingSkills.slice(0, 5).join(', ') || 'None'})` : '• Paste a target job description in **JD Matcher** to compare required vs. missing keywords.'
+        ].join('\n');
+
+        const buildGapCandidate = () => [
+            `**Skill Gap & Roadmap (${role} — ${gaps.readinessPercent}% Core Alignment):**`,
+            gaps.missingCore.length ? `• **Core Skills to Learn Next:** ${gaps.missingCore.join(', ')}` : '• Strong coverage across all core role skills!',
+            gaps.missingPreferred.length ? `• **Nice-to-Have Skills:** ${gaps.missingPreferred.slice(0, 4).join(', ')}` : '',
+            gaps.suggestedProjects[0] ? `• **Suggested Build:** ${gaps.suggestedProjects[0].title} — ${gaps.suggestedProjects[0].desc}` : ''
+        ].filter(Boolean).join('\n');
+
+        const buildInterviewCandidate = () => {
+            const expHook = exp[0] ? `your role as **${exp[0].jobTitle}** at **${exp[0].company}**` : `your core ${role} fundamentals`;
+            const projHook = proj[0] ? `**${proj[0].title}** (${proj[0].tools || 'stack'})` : 'your flagship project';
+            return [
+                `**Interview STAR Prep Based on Your Resume:**`,
+                `1. **Ownership Story:** Explain ${expHook} — what concrete bottleneck existed, what options you compared, and the measured outcome.`,
+                `2. **Architecture Deep-Dive:** Walk through how you built ${projHook} and what you would change at 10x traffic.`,
+                `• Use **AI Mock Interview** in the left sidebar for timed practice and difficulty filtering.`
+            ].join('\n');
+        };
+
+        const buildCoverLetterCandidate = () => [
+            `**Cover Letter Opening Draft for ${name}:**`,
+            `"Dear Hiring Manager, I am applying for the ${role} opening. My background combines practical work in ${skills.slice(0, 4).join(', ') || role}${proj[0] ? ` and hands-on builds like ${proj[0].title}` : ''}. I welcome the chance to contribute reliably to your team."`,
+            `• Open **Cover Letter Studio** in the sidebar to customize company name and export PDF or Word (.docx).`
+        ].join('\n');
+
+        const buildExperienceProjCandidate = () => [
+            `**Experience & Project Check (${exp.length} jobs, ${proj.length} projects):**`,
+            exp.length ? `• Lead Experience: **${exp[0].jobTitle || 'Role'}**${exp[0].company ? ` at ${exp[0].company}` : ''}. Ensure every bullet begins with a strong action verb.` : '• No Work Experience entries added yet — highlight Projects and Certifications cleanly using the Fresher profile.',
+            proj.length ? `• Flagship Project: **${proj[0].title}** — verify live URL/GitHub tools and clear outcomes are visible.` : '• Add 2–3 hands-on projects in Step 5 (or fetch repos directly from GitHub).'
+        ].join('\n');
+
+        let chosen = '';
+        if (!isFollowUp) {
+            if (/\b(rewrite|rephrase|phrase|sentence|wording|i made|i built|worked on|responsible for)\b/.test(msg) || /["'][^"']{10,}["']/.test(rawMsg)) {
+                chosen = buildBulletCandidate();
+            } else if (/\b(summary|bio|headline|objective|about me|tailor)\b/.test(msg)) {
+                chosen = buildSummaryCandidate();
+            } else if (/\b(cover letter|cover|letter|apply email)\b/.test(msg)) {
+                chosen = buildCoverLetterCandidate();
+            } else if (/\b(ats|score|format|keyword|jd|job description|match)\b/.test(msg)) {
+                chosen = buildAtsCandidate();
+            } else if (/\b(gap|skill|learn|roadmap|missing|prepare|cert)\b/.test(msg)) {
+                chosen = buildGapCandidate();
+            } else if (/\b(interview|question|star|prep|behavioral|coding)\b/.test(msg)) {
+                chosen = buildInterviewCandidate();
+            } else if (/\b(project|experience|education|degree|gpa|portfolio|github)\b/.test(msg)) {
+                chosen = buildExperienceProjCandidate();
+            } else if (/\b(improve|doctor|review|feedback|resume|fix|weak|grammar|typo|audit|check|mistake)\b/.test(msg)) {
+                chosen = buildDoctorCandidate();
+            }
         }
-        if (/\b(interview|question|star|prep)\b/.test(msg)) {
-            return `For ${role}, focus on 3 repeatable stories: (1) highest-impact technical delivery from your projects, (2) a tricky bug or bottleneck you isolated, and (3) a cross-team tradeoff. Open AI Mock Interview in the sidebar to practice one question at a time with timer & rubric scoring.`;
+
+        // Rotation pool prevents EVER repeating the exact same message twice (for "hi", "more", or open-ended prompts)
+        const pool = [
+            buildDoctorCandidate,
+            buildSummaryCandidate,
+            buildGapCandidate,
+            buildAtsCandidate,
+            buildInterviewCandidate,
+            buildExperienceProjCandidate,
+            buildCoverLetterCandidate
+        ];
+
+        if (!chosen || prevBotTexts.has(chosen.trim())) {
+            for (const fn of pool) {
+                const candidate = fn();
+                if (!prevBotTexts.has(candidate.trim())) {
+                    chosen = candidate;
+                    break;
+                }
+            }
         }
-        return `Hi ${name}! I can analyze your live resume (${doctor.healthScore}/100 prose health, ${skillsCount} listed skills), identify skill gaps for ${role} (${gaps.readinessPercent}% readiness), rewrite weak bullets safely without inventing claims, or suggest interview stories. Try asking: "Review my resume", "What skills am I missing?", or "How should I prep for interviews?"`;
+
+        if (!chosen || prevBotTexts.has(chosen.trim())) {
+            chosen = `You have explored all local rule-based checks for **${name}** (${doctor.healthScore}/100 health, ${ats.readinessPercent}% ATS readiness).\n\n**Tip for open-ended AI chat:** Click **Connect AI** in the top bar of this chat to connect a free **Google Gemini**, **Groq**, **OpenAI**, or local **Ollama** model for full conversational answers to "${rawMsg}".`;
+        }
+
+        if (/^(hi|hello|hey|hii|yo|namaste)\b/i.test(rawMsg) && prevBotTexts.size === 0) {
+            return `Hi ${name}! I see your live resume (**${doctor.healthScore}/100** prose health, **${skills.length}** skills) targeted at **${role}**.\n\nAsk me things like:\n• "Review my resume"\n• "Write a summary"\n• "Rewrite: I built a site with React"\n• "Check ATS" or click **Connect AI** above for Gemini / Groq / Ollama!`;
+        }
+
+        return chosen;
     }
 
     const AI_BOT_CONFIG_KEY = 'career_ai_bot_config_v1';
@@ -655,11 +781,11 @@
             }
         }
 
-        // 3. Built-in Local Deterministic Career Engine Fallback
+        // 3. Built-in Local Deterministic Career Engine Fallback (with anti-repetition history)
         return {
             ok: true,
             providerUsed: 'local-deterministic',
-            reply: generateConversationalGuidance(cleanMsg, resumeData, targetRoleObj)
+            reply: generateConversationalGuidance(cleanMsg, resumeData, targetRoleObj, history, jdText)
         };
     }
 
