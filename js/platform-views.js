@@ -1555,7 +1555,7 @@
                                 </p>
                             ` : currentUser ? `
                                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span>Signed in as <strong>${escapeHtml(currentUser.email)}</strong> (${escapeHtml(currentUser.plan)} plan)</span>
+                                    <span>Signed in as <strong>${escapeHtml(currentUser.email)}</strong></span>
                                     <div class="flex gap-2">
                                         <button type="button" id="pvCloudPushBtn" class="px-3 py-1 rounded bg-indigo-600 text-white font-semibold">Push Resumes to Cloud</button>
                                         <button type="button" id="pvLogoutBtn" class="px-3 py-1 rounded bg-white border border-slate-200 text-slate-700 font-semibold">Logout</button>
