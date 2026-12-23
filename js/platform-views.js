@@ -109,6 +109,10 @@
         }
 
         function setView(viewId) {
+            if (activeView === 'interview' && viewId !== 'interview' && interviewState.timerId) {
+                clearInterval(interviewState.timerId);
+                interviewState.timerId = null;
+            }
             activeView = viewId;
             document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
                 const isActive = btn.dataset.view === viewId;
@@ -376,7 +380,7 @@
                 document.getElementById('pvCompareBtn')?.addEventListener('click', () => bridge.openVersionDiffModal());
                 document.getElementById('pvManageModalBtn')?.addEventListener('click', () => bridge.openSavedModal());
                 platformContainer.querySelectorAll('[data-load-res]').forEach(b => b.addEventListener('click', () => {
-                    const found = savedList.find(x => x.id === b.dataset.loadRes);
+                    const found = savedList.find(x => String(x.id) === String(b.dataset.loadRes));
                     if (found && found.data) {
                         bridge.applyData(found.data);
                         bridge.showToast(`Loaded "${found.name}" into Editor.`, 'success');
@@ -384,7 +388,7 @@
                     }
                 }));
                 platformContainer.querySelectorAll('[data-dup-res]').forEach(b => b.addEventListener('click', async () => {
-                    const found = savedList.find(x => x.id === b.dataset.dupRes);
+                    const found = savedList.find(x => String(x.id) === String(b.dataset.dupRes));
                     if (!found) return;
                     const updated = [{ ...found, id: `dup-${Date.now()}`, name: `${found.name} (Copy)`, date: new Date().toLocaleDateString() }, ...savedList];
                     await bridge.writeStorage(bridge.SAVED_RESUMES_KEY, updated);
@@ -392,7 +396,7 @@
                     renderActivePlatformView('resumes');
                 }));
                 platformContainer.querySelectorAll('[data-del-res]').forEach(b => b.addEventListener('click', async () => {
-                    const remaining = savedList.filter(x => x.id !== b.dataset.delRes);
+                    const remaining = savedList.filter(x => String(x.id) !== String(b.dataset.delRes));
                     await bridge.writeStorage(bridge.SAVED_RESUMES_KEY, remaining);
                     bridge.showToast('Saved resume deleted.', 'info');
                     renderActivePlatformView('resumes');
@@ -1033,7 +1037,7 @@
                             </div>
                         </div>
                         <div class="platform-card bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
-                            ${portHtml}
+                            <div class="portfolio-preview-sandbox">${portHtml}</div>
                         </div>
                     </div>
                 `;
@@ -1058,11 +1062,79 @@
             }
 
             if (viewId === 'tracker') {
-                const filtered = apps.filter(a => {
-                    const okStatus = trackerStatusFilter === 'all' || a.status === trackerStatusFilter;
-                    const okSearch = !trackerSearch || `${a.company} ${a.role} ${a.notes}`.toLowerCase().includes(trackerSearch.toLowerCase());
-                    return okStatus && okSearch;
-                });
+                function buildTrackerBodyHtml(list) {
+                    const filtered = list.filter(a => {
+                        const okStatus = trackerStatusFilter === 'all' || a.status === trackerStatusFilter;
+                        const okSearch = !trackerSearch || `${a.company} ${a.role} ${a.notes}`.toLowerCase().includes(trackerSearch.toLowerCase());
+                        return okStatus && okSearch;
+                    });
+                    if (trackerMode === 'kanban') {
+                        return `
+                            <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3 pb-2">
+                                ${APP_STATUSES.map(st => {
+                                    const colItems = filtered.filter(a => a.status === st);
+                                    return `
+                                        <div class="platform-card bg-white border border-slate-200 rounded-xl p-3 space-y-2 min-h-[160px]">
+                                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 pb-1.5 border-b border-slate-100">
+                                                <span>${escapeHtml(st)}</span>
+                                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px]">${colItems.length}</span>
+                                            </div>
+                                            ${colItems.map(a => `
+                                                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                                                    <div class="font-bold text-slate-800">${escapeHtml(a.company)}</div>
+                                                    <div class="text-[11px] text-indigo-700 font-semibold">${escapeHtml(a.role)}</div>
+                                                    ${a.interviewDate ? `<div class="text-[10px] text-amber-700"><i class="far fa-calendar mr-1"></i>${escapeHtml(a.interviewDate)}</div>` : ''}
+                                                    <div class="flex items-center justify-between gap-1 pt-1">
+                                                        <select data-tr-move="${a.id}" class="text-[10px] border border-slate-200 rounded px-1 py-0.5 bg-white">
+                                                            ${APP_STATUSES.map(opt => `<option value="${opt}" ${a.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                                                        </select>
+                                                        <button type="button" data-tr-del="${a.id}" class="text-rose-500 hover:text-rose-700 text-[11px]"><i class="fas fa-trash"></i></button>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                    }
+                    if (trackerMode === 'list') {
+                        return `
+                            <div class="platform-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-2">Company</th><th>Role</th><th>Status</th><th>Interview</th><th>Notes</th><th></th></tr></thead>
+                                    <tbody>
+                                        ${filtered.map(a => `
+                                            <tr class="border-b border-slate-100">
+                                                <td class="py-2 font-bold">${escapeHtml(a.company)}</td>
+                                                <td>${escapeHtml(a.role)}</td>
+                                                <td>
+                                                    <select data-tr-move="${a.id}" class="text-xs border border-slate-200 rounded px-1.5 py-0.5">
+                                                        ${APP_STATUSES.map(opt => `<option value="${opt}" ${a.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                                                    </select>
+                                                </td>
+                                                <td>${escapeHtml(a.interviewDate || '—')}</td>
+                                                <td class="text-slate-500">${escapeHtml(a.notes || '')}</td>
+                                                <td><button type="button" data-tr-del="${a.id}" class="text-rose-500"><i class="fas fa-trash"></i></button></td>
+                                            </tr>
+                                        `).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400">No tracked applications yet.</td></tr>'}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+                            <h3 class="text-sm font-bold text-slate-800">Scheduled Interviews &amp; Follow-up Timeline</h3>
+                            ${filtered.filter(a => a.interviewDate).sort((a, b) => a.interviewDate.localeCompare(b.interviewDate)).map(a => `
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                                    <div><strong>${escapeHtml(a.interviewDate)}</strong> — ${escapeHtml(a.company)} (${escapeHtml(a.role)})</div>
+                                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px]">${escapeHtml(a.status)}</span>
+                                </div>
+                            `).join('') || '<p class="text-xs text-slate-400">Set an Interview / Follow-up Date on any application to populate your calendar timeline.</p>'}
+                        </div>
+                    `;
+                }
 
                 platformContainer.innerHTML = `
                     <div class="space-y-4 pb-6">
@@ -1097,69 +1169,30 @@
                                 </select>
                             </div>
                         </div>
-
-                        ${trackerMode === 'kanban' ? `
-                            <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3 overflow-x-auto pb-2">
-                                ${APP_STATUSES.slice(0, 5).concat(['Shortlisted', 'Offer Received', 'Rejected']).map(st => {
-                                    const colItems = filtered.filter(a => a.status === st);
-                                    return `
-                                        <div class="platform-card bg-white border border-slate-200 rounded-xl p-3 space-y-2 min-h-[180px]">
-                                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 pb-1.5 border-b border-slate-100">
-                                                <span>${escapeHtml(st)}</span>
-                                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px]">${colItems.length}</span>
-                                            </div>
-                                            ${colItems.map(a => `
-                                                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-                                                    <div class="font-bold text-slate-800">${escapeHtml(a.company)}</div>
-                                                    <div class="text-[11px] text-indigo-700 font-semibold">${escapeHtml(a.role)}</div>
-                                                    ${a.interviewDate ? `<div class="text-[10px] text-amber-700"><i class="far fa-calendar mr-1"></i>${escapeHtml(a.interviewDate)}</div>` : ''}
-                                                    <div class="flex items-center justify-between gap-1 pt-1">
-                                                        <select data-tr-move="${a.id}" class="text-[10px] border border-slate-200 rounded px-1 py-0.5 bg-white">
-                                                            ${APP_STATUSES.map(opt => `<option value="${opt}" ${a.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
-                                                        </select>
-                                                        <button type="button" data-tr-del="${a.id}" class="text-rose-500 hover:text-rose-700 text-[11px]"><i class="fas fa-trash"></i></button>
-                                                    </div>
-                                                </div>
-                                            `).join('')}
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        ` : trackerMode === 'list' ? `
-                            <div class="platform-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm overflow-x-auto">
-                                <table class="w-full text-left text-xs">
-                                    <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-2">Company</th><th>Role</th><th>Status</th><th>Interview</th><th>Notes</th><th></th></tr></thead>
-                                    <tbody>
-                                        ${filtered.map(a => `
-                                            <tr class="border-b border-slate-100">
-                                                <td class="py-2 font-bold">${escapeHtml(a.company)}</td>
-                                                <td>${escapeHtml(a.role)}</td>
-                                                <td>
-                                                    <select data-tr-move="${a.id}" class="text-xs border border-slate-200 rounded px-1.5 py-0.5">
-                                                        ${APP_STATUSES.map(opt => `<option value="${opt}" ${a.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
-                                                    </select>
-                                                </td>
-                                                <td>${escapeHtml(a.interviewDate || '—')}</td>
-                                                <td class="text-slate-500">${escapeHtml(a.notes || '')}</td>
-                                                <td><button type="button" data-tr-del="${a.id}" class="text-rose-500"><i class="fas fa-trash"></i></button></td>
-                                            </tr>
-                                        `).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400">No tracked applications yet.</td></tr>'}
-                                    </tbody>
-                                </table>
-                            </div>
-                        ` : `
-                            <div class="platform-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2.5">
-                                <h3 class="text-sm font-bold text-slate-800">Scheduled Interviews &amp; Follow-up Timeline</h3>
-                                ${filtered.filter(a => a.interviewDate).sort((a, b) => a.interviewDate.localeCompare(b.interviewDate)).map(a => `
-                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                                        <div><strong>${escapeHtml(a.interviewDate)}</strong> — ${escapeHtml(a.company)} (${escapeHtml(a.role)})</div>
-                                        <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px]">${escapeHtml(a.status)}</span>
-                                    </div>
-                                `).join('') || '<p class="text-xs text-slate-400">Set an Interview / Follow-up Date on any application to populate your calendar timeline.</p>'}
-                            </div>
-                        `}
+                        <div id="trResultsContainer">${buildTrackerBodyHtml(apps)}</div>
                     </div>
                 `;
+
+                function refreshTrackerResults() {
+                    const currentApps = readJson(KEYS.APPLICATIONS, []);
+                    const host = document.getElementById('trResultsContainer');
+                    if (host) host.innerHTML = buildTrackerBodyHtml(currentApps);
+                }
+
+                const resultsHost = document.getElementById('trResultsContainer');
+                resultsHost?.addEventListener('change', e => {
+                    const sel = e.target.closest('select[data-tr-move]');
+                    if (!sel) return;
+                    const updated = readJson(KEYS.APPLICATIONS, []).map(a => String(a.id) === String(sel.dataset.trMove) ? { ...a, status: sel.value } : a);
+                    writeJson(KEYS.APPLICATIONS, updated);
+                    refreshTrackerResults();
+                });
+                resultsHost?.addEventListener('click', e => {
+                    const btn = e.target.closest('button[data-tr-del]');
+                    if (!btn) return;
+                    writeJson(KEYS.APPLICATIONS, readJson(KEYS.APPLICATIONS, []).filter(a => String(a.id) !== String(btn.dataset.trDel)));
+                    refreshTrackerResults();
+                });
 
                 platformContainer.querySelectorAll('[data-tr-mode]').forEach(b => b.addEventListener('click', () => {
                     trackerMode = b.dataset.trMode;
@@ -1167,11 +1200,11 @@
                 }));
                 document.getElementById('trSearchInp')?.addEventListener('input', e => {
                     trackerSearch = e.target.value;
-                    renderActivePlatformView('tracker');
+                    refreshTrackerResults();
                 });
                 document.getElementById('trFilterSel')?.addEventListener('change', e => {
                     trackerStatusFilter = e.target.value;
-                    renderActivePlatformView('tracker');
+                    refreshTrackerResults();
                 });
                 document.getElementById('trAddForm')?.addEventListener('submit', e => {
                     e.preventDefault();
@@ -1188,18 +1221,10 @@
                     bridge.showToast(`Added ${entry.company} to tracker!`, 'success');
                     renderActivePlatformView('tracker');
                 });
-                platformContainer.querySelectorAll('[data-tr-move]').forEach(s => s.addEventListener('change', () => {
-                    const updated = readJson(KEYS.APPLICATIONS, []).map(a => a.id === s.dataset.trMove ? { ...a, status: s.value } : a);
-                    writeJson(KEYS.APPLICATIONS, updated);
-                    renderActivePlatformView('tracker');
-                }));
-                platformContainer.querySelectorAll('[data-tr-del]').forEach(b => b.addEventListener('click', () => {
-                    writeJson(KEYS.APPLICATIONS, readJson(KEYS.APPLICATIONS, []).filter(a => a.id !== b.dataset.trDel));
-                    renderActivePlatformView('tracker');
-                }));
                 document.getElementById('trExportCsvBtn')?.addEventListener('click', () => {
+                    const latestApps = readJson(KEYS.APPLICATIONS, []);
                     const rows = [['Company', 'Role', 'Status', 'AppliedDate', 'InterviewDate', 'Notes']].concat(
-                        apps.map(a => [a.company, a.role, a.status, a.appliedDate || '', a.interviewDate || '', a.notes || ''])
+                        latestApps.map(a => [a.company, a.role, a.status, a.appliedDate || '', a.interviewDate || '', a.notes || ''])
                     );
                     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
                     const blob = new Blob([csv], { type: 'text/csv' });

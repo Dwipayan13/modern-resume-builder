@@ -3246,6 +3246,39 @@ body.dark-editor #platformViewContainer .platform-card {
     color: #e2e8f0 !important;
 }
 
+body.dark-editor #mobileSidebarBtn,
+body.dark-editor #sidebarCollapseBtn,
+body.dark-editor #mobileSidebarCloseBtn,
+body.dark-editor #clDownloadDocxBtn {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #mobileSidebarBtn:hover,
+body.dark-editor #sidebarCollapseBtn:hover,
+body.dark-editor #clDownloadDocxBtn:hover {
+    background-color: #263348 !important;
+    color: #ffffff !important;
+}
+
+body.dark-editor #appHeader .bg-indigo-50,
+body.dark-editor #liveAtsMiniScore.bg-indigo-50 {
+    background-color: rgba(79, 70, 229, 0.22) !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+    color: #c7d2fe !important;
+}
+
+body.dark-editor #appSidebar [class*="border-slate-"],
+body.dark-editor #manageMenuDropdown [class*="border-"] {
+    border-color: #1f2937 !important;
+}
+
+body.dark-editor #appSidebar .text-slate-400,
+body.dark-editor #appSidebar .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
 body.dark-editor #appSidebar .sidebar-nav-btn:not(.active) {
     color: #cbd5e1 !important;
 }
@@ -3255,26 +3288,135 @@ body.dark-editor #appSidebar .sidebar-nav-btn:not(.active):hover {
     color: #f8fafc !important;
 }
 
-body.dark-editor #platformViewContainer .bg-white,
-body.dark-editor #aiChatMessages {
-    background-color: #0f172a !important;
+body.dark-editor #githubReposResults > div {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+}
+
+body.dark-editor #githubReposResults .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+
+body.dark-editor #githubReposResults .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+/* AI Assistant Drawer Dark Surface */
+body.dark-editor #aiAssistantDrawer .bg-white,
+body.dark-editor #aiAssistantDrawer form {
+    background-color: #111827 !important;
     border-color: #1f2937 !important;
+}
+
+body.dark-editor #aiChatMessages {
+    background-color: #0b1120 !important;
+}
+
+body.dark-editor #aiChatMessages .bg-white {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
     color: #e2e8f0 !important;
 }
 
-body.dark-editor #platformViewContainer .bg-slate-50 {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
+body.dark-editor #aiAssistantDrawer .ai-quick-chip {
+    background-color: rgba(79, 70, 229, 0.2) !important;
+    color: #c7d2fe !important;
+    border: 1px solid rgba(129, 140, 248, 0.3);
 }
 
-body.dark-editor #platformViewContainer .text-slate-800,
-body.dark-editor #platformViewContainer .text-slate-900 {
+/* Platform Views Dark Mode Surfaces, Badges & Borders (excluding isolated portfolio preview) */
+body.dark-editor #platformViewContainer .bg-white:not(.portfolio-preview-sandbox *) {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-editor #platformViewContainer button.bg-white:hover,
+body.dark-editor #platformViewContainer button[class*="hover:bg-slate-"]:hover {
+    background-color: #263348 !important;
+    color: #ffffff !important;
+}
+
+body.dark-editor #platformViewContainer .bg-slate-50:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer [class*="bg-slate-50/"]:not(.portfolio-preview-sandbox *) {
+    background-color: #162032 !important;
+    border-color: #293548 !important;
+}
+
+body.dark-editor #platformViewContainer .bg-slate-100:not(.portfolio-preview-sandbox *) {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #platformViewContainer [class*="border-slate-"]:not(.portfolio-preview-sandbox *) {
+    border-color: #293548 !important;
+}
+
+body.dark-editor #platformViewContainer .text-slate-800:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-slate-900:not(.portfolio-preview-sandbox *) {
     color: #f8fafc !important;
 }
 
-body.dark-editor #platformViewContainer .text-slate-500,
-body.dark-editor #platformViewContainer .text-slate-600 {
+body.dark-editor #platformViewContainer .text-slate-700:not(.portfolio-preview-sandbox *) {
+    color: #cbd5e1 !important;
+}
+
+body.dark-editor #platformViewContainer .text-slate-500:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-slate-600:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-slate-400:not(.portfolio-preview-sandbox *) {
     color: #94a3b8 !important;
+}
+
+body.dark-editor #platformViewContainer .bg-indigo-50:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer [class*="bg-indigo-50/"]:not(.portfolio-preview-sandbox *) {
+    background-color: rgba(79, 70, 229, 0.2) !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+    color: #c7d2fe !important;
+}
+
+body.dark-editor #platformViewContainer .bg-emerald-50:not(.portfolio-preview-sandbox *) {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    color: #6ee7b7 !important;
+}
+
+body.dark-editor #platformViewContainer .bg-rose-50:not(.portfolio-preview-sandbox *) {
+    background-color: rgba(244, 63, 94, 0.16) !important;
+    border-color: rgba(244, 63, 94, 0.35) !important;
+    color: #fda4af !important;
+}
+
+body.dark-editor #platformViewContainer .bg-amber-50:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer [class*="bg-amber-50/"]:not(.portfolio-preview-sandbox *) {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fcd34d !important;
+}
+
+body.dark-editor #platformViewContainer .bg-purple-50:not(.portfolio-preview-sandbox *) {
+    background-color: rgba(168, 85, 247, 0.18) !important;
+    border-color: rgba(192, 132, 252, 0.35) !important;
+    color: #e9d5ff !important;
+}
+
+body.dark-editor #platformViewContainer .text-indigo-700:not(.portfolio-preview-sandbox *) {
+    color: #a5b4fc !important;
+}
+
+body.dark-editor #platformViewContainer .text-emerald-700:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-emerald-800:not(.portfolio-preview-sandbox *) {
+    color: #6ee7b7 !important;
+}
+
+body.dark-editor #platformViewContainer .text-rose-700:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-rose-800:not(.portfolio-preview-sandbox *) {
+    color: #fda4af !important;
+}
+
+body.dark-editor #platformViewContainer .text-amber-700:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-amber-800:not(.portfolio-preview-sandbox *),
+body.dark-editor #platformViewContainer .text-amber-900:not(.portfolio-preview-sandbox *) {
+    color: #fcd34d !important;
 }
 
 body.dark-editor #platformViewContainer input,
@@ -3284,4 +3426,11 @@ body.dark-editor #aiChatInput {
     background-color: #1e293b !important;
     border-color: #334155 !important;
     color: #f1f5f9 !important;
+}
+
+body.dark-editor #platformViewContainer code {
+    background-color: #1e293b;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    color: #93c5fd;
 }

@@ -225,7 +225,7 @@
             resumeData.customSections.forEach(cs => {
                 if (!cs.title) return;
                 parts.push(wPara(cs.title.toUpperCase(), { size: 11, bold: true, color: accent, bottomBorder: true, spaceBefore: 120, spaceAfter: 80 }));
-                String(cs.description || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+                String(cs.content || cs.description || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
                     parts.push(wPara(`• ${line.replace(/^[-*•▪]\s*/, '')}`, { size: 9.5, bullet: true }));
                 });
             });

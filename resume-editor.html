@@ -15,11 +15,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-    <script src="js/career-data.js?v=2"></script>
-    <script src="js/ai-engine.js?v=2"></script>
-    <script src="js/exporter-docx.js?v=2"></script>
+    <script src="js/career-data.js?v=3"></script>
+    <script src="js/ai-engine.js?v=3"></script>
+    <script src="js/exporter-docx.js?v=3"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=33">
+    <link rel="stylesheet" href="css/main.css?v=34">
 </head>
 <body class="min-h-screen bg-slate-50 lg:overflow-hidden">
     <div class="max-w-[1760px] mx-auto px-3 md:px-4 py-2.5 lg:py-3 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
@@ -637,6 +637,8 @@
                                 <div class="flex items-center gap-2">
                                     <select id="resumeLocaleSelect" class="form-input text-xs py-1 px-2 w-auto" aria-label="Resume section heading language">
                                         <option value="en">English Headings</option>
+                                        <option value="hi">हिन्दी (Hindi)</option>
+                                        <option value="bn">বাংলা (Bengali)</option>
                                         <option value="es">Español Headings</option>
                                         <option value="fr">Français Headings</option>
                                         <option value="de">Deutsch Headings</option>
@@ -3607,6 +3609,8 @@
             // Localized Section Headings Support
             const HEADING_LOCALES = {
                 en: { summary: 'Summary', skills: 'Skills', experience: 'Work Experience', education: 'Education', projects: 'Projects', certifications: 'Certifications', interests: 'Interests' },
+                hi: { summary: 'पेशेवर सारांश', skills: 'कौशल', experience: 'कार्य अनुभव', education: 'शिक्षा', projects: 'प्रोजेक्ट्स', certifications: 'प्रमाणपत्र', interests: 'रुचियां' },
+                bn: { summary: 'পেশাগত সারসংক্ষেপ', skills: 'দক্ষতা', experience: 'কর্মঅভিজ্ঞতা', education: 'শিক্ষাগত যোগ্যতা', projects: 'প্রকল্পসমূহ', certifications: 'সনদপত্র', interests: 'আগ্রহ' },
                 es: { summary: 'Perfil Profesional', skills: 'Habilidades', experience: 'Experiencia Laboral', education: 'Educación', projects: 'Proyectos', certifications: 'Certificaciones', interests: 'Intereses' },
                 fr: { summary: 'Profil', skills: 'Compétences', experience: 'Expérience Professionnelle', education: 'Formation', projects: 'Projets', certifications: 'Certifications', interests: 'Centres d’intérêt' },
                 de: { summary: 'Kurzprofil', skills: 'Kompetenzen', experience: 'Berufserfahrung', education: 'Ausbildung', projects: 'Projekte', certifications: 'Zertifikate', interests: 'Interessen' },
@@ -4671,10 +4675,10 @@
             document.getElementById('savedResumesList').addEventListener('change', async function(e) {
                 const fieldEl = e.target.closest('[data-crm-field]');
                 if (!fieldEl) return;
-                const resumeId = Number(fieldEl.dataset.id);
+                const resumeId = String(fieldEl.dataset.id);
                 const fieldName = fieldEl.dataset.crmField;
                 const savedResumes = await getSavedResumes();
-                const target = savedResumes.find(r => r.id === resumeId);
+                const target = savedResumes.find(r => String(r.id) === resumeId);
                 if (!target) return;
                 target[fieldName] = fieldEl.value;
                 await writeStorageValue(SAVED_RESUMES_KEY, savedResumes);
@@ -4693,11 +4697,11 @@
                 const btn = e.target.closest('button[data-action]');
                 if (!btn) return;
                 const action = btn.dataset.action;
-                const resumeId = Number(btn.dataset.id);
+                const resumeId = String(btn.dataset.id);
 
                 if (action === 'load') {
                     const savedResumes = await getSavedResumes();
-                    const resume = savedResumes.find(r => r.id === resumeId);
+                    const resume = savedResumes.find(r => String(r.id) === resumeId);
                     if (resume) {
                         applyResumeData(resume.data);
                         scheduleDraftSave();
@@ -4706,7 +4710,7 @@
                     }
                 } else if (action === 'export') {
                     const savedResumes = await getSavedResumes();
-                    const resume = savedResumes.find(r => r.id === resumeId);
+                    const resume = savedResumes.find(r => String(r.id) === resumeId);
                     if (resume) {
                         exportSingleResumeJson(resume.name, resume.data);
                         showToast(`Downloaded backup for "${resume.name}".`, 'success');
@@ -4714,7 +4718,7 @@
                 } else if (action === 'delete') {
                     if (confirm('Are you sure you want to delete this saved resume?')) {
                         const savedResumes = await getSavedResumes();
-                        const filtered = savedResumes.filter(r => r.id !== resumeId);
+                        const filtered = savedResumes.filter(r => String(r.id) !== resumeId);
                         await writeStorageValue(SAVED_RESUMES_KEY, filtered);
                         await renderSavedResumesList();
                         showToast('Saved resume deleted.', 'info');
@@ -6325,6 +6329,6 @@
             }
         });
     </script>
-    <script src="js/platform-views.js?v=2"></script>
+    <script src="js/platform-views.js?v=3"></script>
 </body>
 </html>
